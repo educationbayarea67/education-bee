@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<script src="app/platform.js?v=8"></script>
+<script src="app/platform.js?v=9"></script>
 <meta name="claude:search" content="A 500-word multiple-choice vocabulary quiz for grade 4 readers. Two drills: pick the meaning of a word, or pick the meaning of a word underlined in a sentence using context clues. A spelling bee section reads each word aloud, offers definition, sentence and part-of-speech clues, and has a large on-screen letter keyboard. A green Start button runs through sets of 25 back to back, earlier answers stay as small cards, a filter practices only incorrect words, and a tracker counts correct and incorrect words, styled in calm sage and off-white with a small strip of original cartoon critters in the header.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
@@ -106,6 +106,14 @@ body.running .bee .fbx .check{min-height:clamp(48px,7dvh,64px);font-size:20px}
 /* ---- tip: bar showing when it moves on */
 .tipbar{height:5px;margin-top:10px;border-radius:3px;background:#e0a800;transform-origin:left;animation:tipbar linear forwards}
 @keyframes tipbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* ---- yellow: right after a miss; turns green after another right answer at least an hour later */
+.tbar i.y,.chip .m i.y{background:#e0a800}
+.ycount{color:#d49a00}
+.strip.yel{border-color:#e0a800}.strip.yel .mk{color:#d49a00}
+.typed.yel{box-shadow:0 0 0 3px rgba(224,168,0,.6)}
+.snote{margin-top:6px;font-weight:700;font-size:15px}
+.snote.y{color:light-dark(#9a6b00,#f2c14e)}.snote.g{color:light-dark(#1f7a45,#7fd3a0)}
 </style>
 </head>
 <body>
@@ -132,7 +140,7 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px
 </div>
 <div class="row">
 <label for="pool">Words:</label>
-<select id="pool"><option value="all">All 500 words</option><option value="test">Words from the practice tests</option><option value="miss">Only my incorrect words</option></select>
+<select id="pool"><option value="all">All 500 words</option><option value="test">Words from the practice tests</option><option value="miss">Only my incorrect and yellow words</option></select>
 <label for="set">Start at:</label>
 <select id="set"></select>
 </div>
@@ -479,7 +487,26 @@ for(const k in P){const r=P[k];if(r.l===undefined)r.l=r.c>r.x?1:0}
 const save=()=>{try{localStorage.setItem('iseeVocabP',JSON.stringify(P));localStorage.setItem('iseeVocabS',JSON.stringify({drill:S.drill,pool:S.pool,set:S.set,say:!!S.say}))}catch(e){}};
 const R=(w,d=S.drill)=>P[d+':'+w];
 const isBad=x=>{const r=R(x.w);return !!r&&r.l===0};
-const poolList=()=>S.pool==='test'?W.filter(x=>x.t):S.pool==='miss'?W.filter(isBad):W;
+// red → right answer → yellow; yellow stays at least an hour, then one more right answer → green
+const HOUR=36e5;
+const isWeak=x=>{const r=R(x.w);return !!r&&(r.l===0||r.l===2)};
+function grade(r,right){
+  const now=Date.now();
+  if(!right){r.pl=(r.c||r.x)?r.l:-1;r.py=r.y||0;r.x++;r.l=0;r.y=0;return 'red'}
+  const fresh=!r.c&&!r.x;r.c++;
+  if(fresh||r.l===1){r.l=1;return 'green'}
+  if(r.l===0){r.l=2;r.y=now;return 'yellow'}
+  if(now-(r.y||0)>=HOUR){r.l=1;r.y=0;return 'nowgreen'}
+  return 'still';
+}
+const mins=r=>Math.max(1,Math.ceil((HOUR-(Date.now()-(r.y||0)))/6e4));
+function stateNote(st,r){
+  if(st==='yellow')return `<div class="snote y">🟡 Yellow for now. Get it right again after an hour to turn it green.</div>`;
+  if(st==='still')return `<div class="snote y">🟡 Still yellow. Green unlocks in ${mins(r)} min.</div>`;
+  if(st==='nowgreen')return `<div class="snote g">🟢 Now green!</div>`;
+  return '';
+}
+const poolList=()=>S.pool==='test'?W.filter(x=>x.t):S.pool==='miss'?W.filter(isWeak):W;
 const sets=()=>{const L=poolList(),out=[];for(let i=0;i<L.length;i+=SIZE)out.push(L.slice(i,i+SIZE));return out};
 
 let run=null; // {q:[{x,si}],i,ok,bad,answered,choice,opts}
@@ -494,7 +521,7 @@ let lastOk=0,lastErr='',lastSeen=0,dbState='starting';
 let DB=null,sync='local',flushing=false,retryT=null,firstLive={1:false,2:false,3:false},pushedOld=false;
 const allLive=()=>firstLive[1]&&firstLive[2]&&firstLive[3];
 function setSync(s){if(sync===s)return;sync=s;tracker()}
-function queue(key){const r=P[key];OUT[docId(key)]={k:key,d:+key.split(':')[0],w:key.split(':')[1],c:r.c,x:r.x,l:r.l,at:r.at||1};saveOut();flush()}
+function queue(key){const r=P[key];OUT[docId(key)]={k:key,d:+key.split(':')[0],w:key.split(':')[1],c:r.c,x:r.x,l:r.l,y:r.y||0,at:r.at||1};saveOut();flush()}
 // a write that never answers must not block every later write
 const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),ms))]);
 async function flush(){
@@ -502,7 +529,7 @@ async function flush(){
   flushing=true;if(sync!=='readonly')setSync('saving');
   try{
     for(const id of ids){const rec=OUT[id];if(!rec)continue;
-      await withTimeout(DB.collection('marks').doc(id).set({d:rec.d,w:rec.w,c:rec.c,x:rec.x,l:rec.l,at:rec.at}),15000);
+      await withTimeout(DB.collection('marks').doc(id).set({d:rec.d,w:rec.w,c:rec.c,x:rec.x,l:rec.l,y:rec.y||0,at:rec.at}),15000);
       if(OUT[id]===rec){delete OUT[id];saveOut()}lastOk=Date.now();lastErr='';
       if(sync==='readonly')setSync('saving');}
     flushing=false;setSync('synced');if(Object.keys(OUT).length)flush();
@@ -521,7 +548,7 @@ function merge(snap,d){
     const key=d+':'+v.w;if(!W.some(x=>x.w===v.w))continue;
     if(OUT[docId(key)])continue; // our unsent answer is newer
     const loc=P[key],at=+v.at||0;
-    if(!loc||at>=(loc.at||0)){const n={c:+v.c||0,x:+v.x||0,l:v.l?1:0,at};if(!loc||loc.c!==n.c||loc.x!==n.x||loc.l!==n.l||loc.at!==n.at){P[key]=n;changed=true}}
+    if(!loc||at>=(loc.at||0)){const n={c:+v.c||0,x:+v.x||0,l:+v.l===2?2:v.l?1:0,y:+v.y||0,at};if(!loc||loc.c!==n.c||loc.x!==n.x||loc.l!==n.l||loc.y!==n.y||loc.at!==n.at){P[key]=n;changed=true}}
   }
   if(!snap.metadata.fromCache&&!firstLive[d]){firstLive[d]=true;
     // first time online: send answers saved only on this device
@@ -642,12 +669,12 @@ const waiting=()=>{const n=Object.keys(OUT).length;return n?` (${n} waiting)`:''
 const SYNCMSG={local:'Saved on this device only',loading:'Connecting to shared progress…',synced:'✓ Shared progress synced across devices',saving:'Saving to shared progress…',offline:'Offline: answers are kept here and will sync when you reconnect',readonly:'Not syncing: this account can only view. Answers are kept on this device. Ask the owner to share the page with this account as Editor',full:'Shared progress is full, so answers are kept on this device'};
 function tracker(){
   // one compact line beside the Start button: right, wrong, percent, words left, and a small sync icon
-  let g=0,r=0;for(const x of W){const q=R(x.w);if(q)q.l?g++:r++}
-  const n=W.length,u=n-g-r,pct=g+r?Math.round(g/(g+r)*100):0;
+  let g=0,y=0,r=0;for(const x of W){const q=R(x.w);if(q)q.l===1?g++:q.l===2?y++:r++}
+  const n=W.length,u=n-g-y-r,pct=g+y+r?Math.round((g+y)/(g+y+r)*100):0;
   const bad=sync==='readonly'||sync==='offline'||sync==='full'||sync==='local';
   const icon=sync==='synced'?'☁︎✓':sync==='saving'||sync==='loading'?'☁︎…':'☁︎!';
-  $('trk').innerHTML=`<div class="nums"><span title="correct">✓ <b>${g}</b></span><span title="incorrect">✗ <b>${r}</b></span><span title="correct of tried"><b>${pct}%</b></span><span class="left"><b>${u}</b> left</span><button class="cloud${bad?' bad':''}" id="syncinfo" aria-label="Sync status: ${esc(SYNCMSG[sync]||'')}">${icon}</button></div>
-  <div class="tbar" role="img" aria-label="${g} correct, ${r} incorrect, ${u} not tried out of ${n}"><i class="g" style="width:${g/n*100}%"></i><i class="r" style="width:${r/n*100}%"></i></div>
+  $('trk').innerHTML=`<div class="nums"><span title="correct">✓ <b>${g}</b></span>${y?`<span class="ycount" title="yellow: right after a miss, green after another right answer an hour later">● <b>${y}</b></span>`:''}<span title="incorrect">✗ <b>${r}</b></span><span title="correct of tried"><b>${pct}%</b></span><span class="left"><b>${u}</b> left</span><button class="cloud${bad?' bad':''}" id="syncinfo" aria-label="Sync status: ${esc(SYNCMSG[sync]||'')}">${icon}</button></div>
+  <div class="tbar" role="img" aria-label="${g} green, ${y} yellow, ${r} incorrect, ${u} not tried out of ${n}"><i class="g" style="width:${g/n*100}%"></i><i class="y" style="width:${y/n*100}%"></i><i class="r" style="width:${r/n*100}%"></i></div>
   ${sync==='readonly'?`<div class="sync warn">${esc(SYNCMSG.readonly)}</div>`:''}
   ${showInfo?`<div class="syncinfo">${esc(SYNCMSG[sync]||'')}${waiting()}<br>Shared database: ${esc(dbState)}<br>Answers waiting to send: ${Object.keys(OUT).length}<br>Last answer sent: ${lastOk?new Date(lastOk).toLocaleTimeString():'none yet this visit'}<br>Last update received: ${lastSeen?new Date(lastSeen).toLocaleTimeString():'none yet'}${lastErr?'<br>Last problem: '+esc(lastErr):''}<br><button class="syncbtn" id="syncnow">Sync now</button></div>`:''}`;
   if($('syncnow'))$('syncnow').onclick=()=>{clearTimeout(retryT);if(sync==='readonly')sync='saving';flush();tracker()};
@@ -655,8 +682,8 @@ function tracker(){
 }
 function grid(){
   const ss=sets();
-  $('grid').innerHTML=ss.map((s,i)=>{let g=0,r=0;s.forEach(x=>{const q=R(x.w);if(q)q.l?g++:r++});
-    return `<button class="chip${i===S.set?' cur':''}" data-i="${i}">Set ${i+1}<span>${esc(s[0].w)} – ${esc(s[s.length-1].w)}</span><div class="m"><i class="g" style="width:${g/s.length*100}%"></i><i class="r" style="width:${r/s.length*100}%"></i></div></button>`}).join('')||'<p>No words in this list yet.</p>';
+  $('grid').innerHTML=ss.map((s,i)=>{let g=0,y=0,r=0;s.forEach(x=>{const q=R(x.w);if(q)q.l===1?g++:q.l===2?y++:r++});
+    return `<button class="chip${i===S.set?' cur':''}" data-i="${i}">Set ${i+1}<span>${esc(s[0].w)} – ${esc(s[s.length-1].w)}</span><div class="m"><i class="g" style="width:${g/s.length*100}%"></i><i class="y" style="width:${y/s.length*100}%"></i><i class="r" style="width:${r/s.length*100}%"></i></div></button>`}).join('')||'<p>No words in this list yet.</p>';
   $('grid').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(run)return;unlockAudio();skip=new Set();S.set=+b.dataset.i;save();ui();begin()});
 }
 function ui(){
@@ -730,11 +757,11 @@ function pick(k){
   if(!run||run.answered)return;run.answered=true;run.choice=k;
   const x=run.q[run.i].x,o=run.opts,right=o[k]===x;
   const key=S.drill+':'+x.w,r=P[key]||(P[key]={c:0,x:0,l:0});
-  if(right){r.c++;r.l=1;run.ok++}else{r.x++;r.l=0;run.bad++;run.missed.push(x)}
+  const st=grade(r,right);run.st=st;if(right)run.ok++;else{run.bad++;run.missed.push(x)}
   r.at=Date.now();save();queue(key);
   document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(o[j]===x)b.classList.add('ok');else if(j===k)b.classList.add('bad')});
   const fb=$('fb');fb.classList.add('on');
-  fb.innerHTML=`<strong>${right?'Correct!':'Not quite.'} ${esc(x.w)} means “${esc(x.m)}.”</strong>${S.drill===1?'Example: '+plain(x):'Clue: read the words around it.'}`;
+  fb.innerHTML=`<strong>${right?'Correct!':'Not quite.'} ${esc(x.w)} means “${esc(x.m)}.”</strong>${S.drill===1?'Example: '+plain(x):'Clue: read the words around it.'}${stateNote(st,r)}`;
   sayThen(right?x.m:`${x.w} means ${x.m}`,afterAns,right?[C.mean(x)]:[C.word(x),C.ph('means'),C.mean(x)]);
   const n=$('next');n.classList.add('on');n.textContent=run.i+1<run.q.length?(run.q[run.i+1].si!==run.q[run.i].si?`Next: Set ${run.q[run.i+1].si+1} →`:'Next →'):'Finish';
   n.focus({preventScroll:true});
@@ -835,11 +862,11 @@ function reveal(){
 function selfMark(right){
   if(!run||run.answered)return;run.answered=true;run.right=right;run.typed=right?run.q[run.i].x.w:'(spelled aloud)';
   const x=run.q[run.i].x,key='3:'+x.w,r=P[key]||(P[key]={c:0,x:0,l:0});
-  if(right){r.c++;r.l=1;run.ok++}else{r.x++;r.l=0;run.bad++;run.missed.push(x)}
+  const st=grade(r,right);run.st=st;if(right)run.ok++;else{run.bad++;run.missed.push(x)}
   r.at=Date.now();save();queue(key);
   $('self').querySelectorAll('button').forEach(b=>b.disabled=true);
   $('typed').classList.add(right?'ok':'bad');
-  const fb=$('fb');fb.classList.add('on');fb.innerHTML=`<strong>${right?'Great!':'Keep practising this one.'} ${esc(x.w)}</strong>${esc(x.m)}`;
+  const fb=$('fb');fb.classList.add('on');fb.innerHTML=`<strong>${right?'Great!':'Keep practising this one.'} ${esc(x.w)}</strong>${esc(x.m)}${stateNote(st,r)}`;
   sayThen(x.m,afterAns,[C.mean(x)]);
   tracker();grid();
 }
@@ -858,25 +885,28 @@ function beeCheck(){
   if(!run||run.answered||!run.typed)return;run.answered=true;
   const x=run.q[run.i].x,want=x.w.toLowerCase(),got=run.typed,right=got===want;run.right=right;
   const key='3:'+x.w,r=P[key]||(P[key]={c:0,x:0,l:0});
-  if(right){r.c++;r.l=1;run.ok++}else{r.x++;r.l=0;run.bad++;run.missed.push(x)}
+  const st=grade(r,right);run.st=st;if(right)run.ok++;else{run.bad++;run.missed.push(x)}
   r.at=Date.now();save();queue(key);
   document.querySelectorAll('#kb button').forEach(b=>b.disabled=true);
   if($('check'))$('check').hidden=true;
   // show his letters, red where they differ from the right spelling
   const n=Math.max(got.length,want.length);let diff='';
   for(let i=0;i<n;i++){const g=got[i],w=want[i];diff+=g===undefined?`<span class="tile miss">_</span>`:`<span class="tile ${g===w?'good':'wrong'}">${esc(g)}</span>`}
-  $('typed').innerHTML=diff;$('typed').classList.add(right?'ok':'bad');
+  $('typed').innerHTML=diff;$('typed').classList.add(right?(st==='yellow'||st==='still'?'yel':'ok'):'bad');
   const fb=$('fb');fb.classList.add('on');
-  fb.innerHTML=right?`<strong>Correct! ${esc(x.w)}</strong>${esc(x.m)}`:`<strong>Not quite. It is spelled: <span class="right">${esc(want.split('').join(' '))}</span></strong>${esc(x.w)} means “${esc(x.m)}.”`;
+  fb.innerHTML=right?`<strong>Correct! ${esc(x.w)}</strong>${esc(x.m)}${stateNote(st,r)}`:`<strong>Not quite. It is spelled: <span class="right">${esc(want.split('').join(' '))}</span></strong>${esc(x.w)} means “${esc(x.m)}.”`;
   sayThen(right?x.m:`${x.w} is spelled ${want.split('').join(', ')}. ${x.w}.`,afterAns,right?[C.mean(x)]:[C.word(x),C.ph('is-spelled'),...want.split('').filter(c=>/[a-z]/.test(c)).map(C.letter),C.word(x)]);
   const nb=$('next');nb.classList.add('on');nb.textContent=run.i+1<run.q.length?(run.q[run.i+1].si!==run.q[run.i].si?`Next: Set ${run.q[run.i+1].si+1} →`:'Next →'):'Finish';
   tracker();grid();
 }
 // a parent can override a wrong answer: mark the word correct in this drill
-function markRight(w){const key=S.drill+':'+w,r=P[key]||(P[key]={c:0,x:0,l:0});r.l=1;r.c++;r.at=Date.now();save();queue(key);tracker();grid()}
+function markRight(w){const key=S.drill+':'+w,r=P[key]||(P[key]={c:0,x:0,l:0});
+  if(r.pl===-1||r.pl===undefined){r.l=1;r.y=0;r.c++}
+  else{r.l=r.pl;r.y=r.py||0;const was={...r};r.c++;if(was.l===0){r.l=2;r.y=Date.now()}else if(was.l===2&&Date.now()-(was.y||0)>=HOUR){r.l=1;r.y=0}}
+  delete r.pl;delete r.py;r.at=Date.now();save();queue(key);tracker();grid();return r.l}
 const fixBtn=w=>`<button class="fix" data-w="${esc(w)}">✓ Mark as correct</button>`;
-document.addEventListener('click',e=>{const b=e.target.closest('.fix');if(!b)return;e.stopPropagation();markRight(b.dataset.w);
-  const s=b.closest('.strip');if(s){s.classList.replace('bad','ok');const m=s.querySelector('.mk');if(m)m.textContent='✓'}
+document.addEventListener('click',e=>{const b=e.target.closest('.fix');if(!b)return;e.stopPropagation();const nl=markRight(b.dataset.w);
+  const s=b.closest('.strip');if(s){s.classList.replace('bad',nl===2?'yel':'ok');const m=s.querySelector('.mk');if(m)m.textContent='✓'}
   const li=b.closest('li');if(li)li.classList.add('fixed');b.replaceWith(Object.assign(document.createElement('span'),{className:'fixed-note',textContent:'Marked correct'}))},true);
 // ---- word-part tips: a quick teaching moment after an answer (prefix, suffix, root or spelling trick).
 // Each tip shows at most twice in 7 days (tracked across devices); Skip moves straight on.
@@ -974,7 +1004,7 @@ function next(){
   const it=run.q[run.i],x=it.x,right=S.drill===3?run.right:run.opts[run.choice]===x;
   // incorrect-only practice keeps no earlier answers on screen, so each word starts fresh
   const fresh=S.pool==='miss';
-  const s=document.createElement('div');s.setAttribute('role','button');s.tabIndex=0;s.className='strip '+(right?'ok':'bad');
+  const s=document.createElement('div');s.setAttribute('role','button');s.tabIndex=0;s.className='strip '+(right?(run.st==='yellow'||run.st==='still'?'yel':'ok'):'bad');
   s.innerHTML=S.drill===3
     ?`<span class="mk">${right?'✓':'✗'}</span><b>${esc(x.w)}</b>${right?'':` — you wrote <s>${esc(run.typed||'(nothing)')}</s>`}<div class="more">${esc(x.m)}<br>${plain(x)}${right?'':'<br>'+fixBtn(x.w)}</div>`
     :`<span class="mk">${right?'✓':'✗'}</span><b>${esc(x.w)}</b> — ${esc(x.m)}<div class="more">${right?'':'You chose: “'+esc(run.opts[run.choice].m)+'”<br>'}${plain(x)}${right?'':'<br>'+fixBtn(x.w)}</div>`;
@@ -996,7 +1026,7 @@ function summary(r,finished){
   $('card').innerHTML=`<div class="end"><h2>${finished?'All done!':'Stopped'} · ${r.ok} of ${tot} right${tot?` (${pct}%)`:''}</h2>
   <p>${tot===0?'No words answered yet.':pct>=90?'Excellent! These words are yours.':pct>=70?'Good work. Practice the incorrect words once more.':'Keep going: practice the incorrect words, then try again.'}</p>
   ${r.missed.length?`<p><b>Words to practice:</b></p><ul class="miss">${r.missed.map(x=>`<li><b>${esc(x.w)}</b>${S.pool==='miss'?'':': '+esc(x.m)} ${fixBtn(x.w)}</li>`).join('')}</ul>`:''}
-  <div class="btns"><button class="btn solid" id="again">▶ ${finished?'Start again':'Continue Set '+(S.set+1)}</button>${W.some(isBad)?'<button class="btn" id="onlybad">Practice only my incorrect words</button>':''}</div></div>`;
+  <div class="btns"><button class="btn solid" id="again">▶ ${finished?'Start again':'Continue Set '+(S.set+1)}</button>${W.some(isWeak)?'<button class="btn" id="onlybad">Practice only my incorrect words</button>':''}</div></div>`;
   $('again').onclick=()=>{unlockAudio();if(finished)skip=new Set();begin()};
   if($('onlybad'))$('onlybad').onclick=()=>{S.pool='miss';S.set=0;save();ui();begin()};
   $('card').scrollIntoView({behavior:'instant',block:'start'});
@@ -1027,7 +1057,7 @@ ui();idle();
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 <script>
 // When a new version is published, reload the app the next time it is opened or between words.
-const APPV='8';
+const APPV='9';
 function checkUpdate(){if(location.protocol!=='https:')return;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||String(j.v)===APPV)return;
   const busy=window.__app&&window.__app.busy();
