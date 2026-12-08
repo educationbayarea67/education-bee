@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Awesome Arjun Vocabulary</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4f6f5e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arjun Bee">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<script src="app/platform.js"></script>
+<meta name="claude:search" content="A 500-word multiple-choice vocabulary quiz for grade 4 readers. Two drills: pick the meaning of a word, or pick the meaning of a word underlined in a sentence using context clues. A spelling bee section reads each word aloud, offers definition, sentence and part-of-speech clues, and has a large on-screen letter keyboard. A green Start button runs through sets of 25 back to back, earlier answers stay as small cards, a filter practices only incorrect words, and a tracker counts correct and incorrect words, styled in calm sage and off-white with a small strip of original cartoon critters in the header.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, friendly study tool for a 9-10 year old, gentle on the eyes on an iPad.
+   IDEA: a creature-explorer study notebook with a white index card for each word.
+   PICTURE: the live question card is the picture, large at the top.
+   COLOUR and TYPE: plain soft sage ground, warm off-white cards, charcoal ink; critters only in a header strip, white card, near-black ink, sky-blue accent; Lexend (built for easy reading).
+   LAYOUT: title strip, controls row, big card, set grid below. */
+:root{color-scheme:light dark;--bg:light-dark(#dfe6da,#1a1f24);--card:light-dark(#fbf8f1,#232a31);--ink:light-dark(#2b2926,#e6e1d8);--pan:light-dark(#eef2ea,#20262d);--chip:light-dark(rgba(43,41,38,.06),rgba(230,225,216,.07));--sel:light-dark(#4f6f5e,#9cc3ad);--selink:light-dark(#fff,#13201a);--soft:light-dark(#6b6461,#b8aeaa);--line:light-dark(#ece6da,#2f3846);--acc:light-dark(#3f6e8f,#8fb5cf);--ok:light-dark(#2e7d4f,#6fbf8f);--bad:light-dark(#b2463a,#e39a90);--okbg:light-dark(#e6f1e8,#1f3328);--badbg:light-dark(#f7e9e6,#3a2626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{-webkit-text-size-adjust:100%;margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.panel{background:var(--pan);border-radius:22px;padding:18px clamp(14px,3vw,24px) 6px;margin-bottom:18px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.critters{height:64px;margin:-18px calc(-1*clamp(14px,3vw,24px)) 12px;border-radius:22px 22px 0 0;background:light-dark(#c9d8e6,#2a3542) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22360%22 viewBox=%220 0 360 360%22%3E %3Cg opacity=%22.95%22%3E %3Cg transform=%22translate%2830 30%29%22%3E %3Cpath d=%22M14 22 C2 0 18 -6 26 14Z%22 fill=%22%237bd389%22/%3E%3Cpath d=%22M50 14 C58 -6 74 0 62 22Z%22 fill=%22%237bd389%22/%3E %3Cpath d=%22M18 14 L22 6%22 stroke=%22%233f9a53%22 stroke-width=%222%22/%3E%3Cpath d=%22M58 14 L54 6%22 stroke=%22%233f9a53%22 stroke-width=%222%22/%3E %3Cpath d=%22M66 58 C92 54 96 30 84 24 C86 40 76 50 64 50Z%22 fill=%22%23a6e3a1%22/%3E %3Cellipse cx=%2238%22 cy=%2244%22 rx=%2230%22 ry=%2226%22 fill=%22%23ffb26b%22/%3E %3Cellipse cx=%2238%22 cy=%2254%22 rx=%2216%22 ry=%2211%22 fill=%22%23fff1df%22/%3E %3Ccircle cx=%2227%22 cy=%2240%22 r=%225%22 fill=%22%232a1d1a%22/%3E%3Ccircle cx=%2249%22 cy=%2240%22 r=%225%22 fill=%22%232a1d1a%22/%3E %3Ccircle cx=%2229%22 cy=%2238%22 r=%221.8%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2251%22 cy=%2238%22 r=%221.8%22 fill=%22%23fff%22/%3E %3Cpath d=%22M33 52 Q38 57 43 52%22 stroke=%22%232a1d1a%22 stroke-width=%222.2%22 fill=%22none%22 stroke-linecap=%22round%22/%3E %3C/g%3E %3Cg transform=%22translate%28200 40%29%22%3E %3Cpath d=%22M70 40 Q100 44 108 22%22 stroke=%22%239b7be8%22 stroke-width=%229%22 fill=%22none%22 stroke-linecap=%22round%22/%3E %3Cpath d=%22M108 6 l4 10 11 1 -8 7 3 11 -10 -6 -10 6 3 -11 -8 -7 11 -1z%22 fill=%22%23ffd84d%22/%3E %3Cellipse cx=%2244%22 cy=%2240%22 rx=%2234%22 ry=%2220%22 fill=%22%239b7be8%22/%3E %3Ccircle cx=%2216%22 cy=%2230%22 r=%2217%22 fill=%22%23b39af0%22/%3E %3Crect x=%2230%22 y=%2252%22 width=%228%22 height=%2212%22 rx=%224%22 fill=%22%237f5fd6%22/%3E%3Crect x=%2256%22 y=%2252%22 width=%228%22 height=%2212%22 rx=%224%22 fill=%22%237f5fd6%22/%3E %3Ccircle cx=%2210%22 cy=%2227%22 r=%224.5%22 fill=%22%232a1d1a%22/%3E%3Ccircle cx=%2211.5%22 cy=%2225.5%22 r=%221.6%22 fill=%22%23fff%22/%3E %3Cpath d=%22M2 36 Q8 40 14 36%22 stroke=%22%232a1d1a%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22/%3E %3Ccircle cx=%2244%22 cy=%2234%22 r=%223%22 fill=%22%23ffd84d%22/%3E%3Ccircle cx=%2258%22 cy=%2240%22 r=%222.4%22 fill=%22%23ffd84d%22/%3E %3C/g%3E %3Cg transform=%22translate%28140 150%29%22%3E %3Ccircle cx=%2220%22 cy=%2240%22 r=%2218%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2240%22 cy=%2228%22 r=%2222%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2262%22 cy=%2240%22 r=%2218%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2240%22 width=%2246%22 height=%2218%22 rx=%229%22 fill=%22%23fff%22/%3E %3Ccircle cx=%2231%22 cy=%2234%22 r=%229%22 fill=%22%23dceeff%22/%3E%3Ccircle cx=%2251%22 cy=%2234%22 r=%229%22 fill=%22%23dceeff%22/%3E %3Ccircle cx=%2231%22 cy=%2234%22 r=%225%22 fill=%22%232a1d1a%22/%3E%3Ccircle cx=%2251%22 cy=%2234%22 r=%225%22 fill=%22%232a1d1a%22/%3E %3Ccircle cx=%2233%22 cy=%2232%22 r=%221.8%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2253%22 cy=%2232%22 r=%221.8%22 fill=%22%23fff%22/%3E %3Cpath d=%22M37 42 L45 42 L41 49Z%22 fill=%22%23ff9d3c%22/%3E %3Cpath d=%22M28 62 l-3 6 M54 62 l3 6%22 stroke=%22%23ff9d3c%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E %3C/g%3E %3Cg transform=%22translate%2820 235%29%22%3E %3Cellipse cx=%2222%22 cy=%2258%22 rx=%227%22 ry=%226%22 fill=%22%238fc2b5%22/%3E%3Cellipse cx=%2270%22 cy=%2258%22 rx=%227%22 ry=%226%22 fill=%22%238fc2b5%22/%3E %3Ccircle cx=%2296%22 cy=%2240%22 r=%2214%22 fill=%22%238fc2b5%22/%3E %3Cpath d=%22M8 52 Q10 8 50 8 Q90 8 92 52Z%22 fill=%22%236f8fa8%22/%3E %3Ccircle cx=%2234%22 cy=%2228%22 r=%227%22 fill=%22%237bd389%22/%3E%3Ccircle cx=%2258%22 cy=%2222%22 r=%225%22 fill=%22%237bd389%22/%3E%3Ccircle cx=%2270%22 cy=%2238%22 r=%226%22 fill=%22%237bd389%22/%3E %3Ccircle cx=%22100%22 cy=%2236%22 r=%224%22 fill=%22%232a1d1a%22/%3E%3Ccircle cx=%22101.5%22 cy=%2234.5%22 r=%221.4%22 fill=%22%23fff%22/%3E %3Cpath d=%22M98 45 Q103 48 107 44%22 stroke=%22%232a1d1a%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22/%3E %3C/g%3E %3Cg transform=%22translate%28250 220%29%22%3E %3Cpath d=%22M6 40 Q6 4 40 4 Q74 4 74 40Z%22 fill=%22%23ff8fc7%22/%3E %3Cpath d=%22M14 40 q4 14 0 26 M28 40 q-4 16 2 30 M44 40 q4 14 -2 28 M60 40 q-4 12 2 24%22 stroke=%22%23ff8fc7%22 stroke-width=%225%22 fill=%22none%22 stroke-linecap=%22round%22/%3E %3Ccircle cx=%2230%22 cy=%2224%22 r=%224.5%22 fill=%22%232a1d1a%22/%3E%3Ccircle cx=%2250%22 cy=%2224%22 r=%224.5%22 fill=%22%232a1d1a%22/%3E %3Ccircle cx=%2231.5%22 cy=%2222.5%22 r=%221.6%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2251.5%22 cy=%2222.5%22 r=%221.6%22 fill=%22%23fff%22/%3E %3Cpath d=%22M35 31 Q40 35 45 31%22 stroke=%22%232a1d1a%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22/%3E %3Ccircle cx=%2286%22 cy=%2210%22 r=%226%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22/%3E%3Ccircle cx=%2294%22 cy=%22-6%22 r=%224%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22/%3E %3C/g%3E %3Cg fill=%22%23fff%22 opacity=%22.55%22%3E%3Ccircle cx=%22120%22 cy=%2220%22 r=%223%22/%3E%3Ccircle cx=%22330%22 cy=%22150%22 r=%222.5%22/%3E%3Ccircle cx=%22100%22 cy=%22190%22 r=%222%22/%3E%3Ccircle cx=%22200%22 cy=%22330%22 r=%223%22/%3E%3Ccircle cx=%2220%22 cy=%22170%22 r=%222.5%22/%3E%3Ccircle cx=%22300%22 cy=%22320%22 r=%222%22/%3E%3C/g%3E %3C/g%3E %3C/svg%3E") -30px -24px/300px 300px;opacity:light-dark(.85,.6)}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between;margin-bottom:18px}
+h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.05;font-weight:700;text-wrap:balance}
+header p{margin:4px 0 0;opacity:.9;font-size:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:0;border-radius:999px;padding:10px 18px;min-height:48px;background:var(--chip);color:var(--ink);font-weight:500}
+.tab[aria-pressed=true]{background:var(--sel);color:var(--selink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;color:var(--ink);font-size:15px}
+select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid light-dark(#d6d9cf,#3a434d);padding:0 12px;background:var(--card);color:var(--ink)}
+</style>
+<div class="panel">
+<div class="critters" aria-hidden="true"></div>
+<header>
+<div><h1>Awesome Arjun Vocabulary</h1><p>500 words · two drills and a spelling bee · sets of 25</p></div>
+</header>
+<div class="tabs" role="group" aria-label="Choose a drill">
+<button class="tab" id="d1" aria-pressed="true">Drill 1 · Word meaning</button>
+<button class="tab" id="d2" aria-pressed="false">Drill 2 · Word in a sentence</button>
+<button class="tab" id="d3" aria-pressed="false">🐝 Bee · Spelling</button>
+</div>
+<div class="row">
+<label for="pool">Words:</label>
+<select id="pool"><option value="all">All 500 words</option><option value="test">Words from the practice tests</option><option value="miss">Only my incorrect words</option></select>
+<label for="set">Start at:</label>
+<select id="set"></select>
+</div>
+<style>
+.note-pop{background:var(--okbg);color:var(--ink);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:16px}
+.note-pop[hidden]{display:none}
+.go{display:flex;gap:14px;align-items:center;flex-wrap:nowrap;margin:4px 0 14px}
+.start{border:0;border-radius:16px;background:#2e8b57;color:#fff;font-weight:700;font-size:22px;padding:12px 34px;min-height:56px;box-shadow:0 4px 0 #22693f}
+.start:active{transform:translateY(2px);box-shadow:0 2px 0 #157a40}
+.start.stop{background:#c0392b;box-shadow:0 4px 0 #922b21}
+.trk{flex:1 1 auto;color:var(--ink);font-size:15px}
+.trk .nums{align-items:center}
+.trk .nums>span{flex:none}
+.cloud{margin-left:auto;border:0;background:transparent;color:var(--soft);font-size:15px;min-height:36px;min-width:40px;padding:0 4px}
+.cloud.bad{color:var(--bad);font-weight:700}
+.trk .nums{display:flex;gap:14px;flex-wrap:nowrap;white-space:nowrap;margin-bottom:6px}
+.trk .nums b{font-size:19px}
+.tbar{display:flex;height:12px;border-radius:8px;overflow:hidden;background:light-dark(rgba(43,41,38,.1),rgba(230,225,216,.12))}
+.tbar i{display:block;height:100%}
+.tbar .g{background:light-dark(#5ba57a,#6fbf8f)}.tbar .r{background:light-dark(#d98a80,#d98a80)}
+.sess{font-size:14px;opacity:.9;margin-top:6px}
+.sync{font-size:13px;opacity:.85;margin-top:3px}
+.syncbtn{border:1px solid currentColor;background:transparent;color:inherit;border-radius:8px;font-size:12px;padding:2px 8px;min-height:28px;margin-left:6px;opacity:.85}
+.syncinfo{font-size:13px;margin-top:6px;line-height:1.5;opacity:.9}
+.trk .sync{margin-top:4px}
+@media(max-width:380px){.trk .left{display:none}}
+.sync.warn{white-space:normal;opacity:1;color:var(--bad);font-weight:700}
+</style>
+<div class="go">
+<button class="start" id="start">▶ Start</button>
+<div class="trk" id="trk" aria-live="polite"></div>
+</div>
+</div>
+
+<style>
+.strips{display:grid;gap:6px;margin-bottom:10px}
+.strip{display:block;width:100%;text-align:left;border:0;border-left:6px solid;border-radius:12px;background:var(--card);padding:9px 14px;font-size:16px;line-height:1.4;min-height:44px}
+.strip.ok{border-color:#1f9d55}.strip.bad{border-color:#c0392b}
+.strip .mk{font-weight:700;margin-right:6px}.strip.ok .mk{color:var(--ok)}.strip.bad .mk{color:var(--bad)}
+.strip .more{display:none;margin-top:6px;font-size:15px;color:var(--soft)}
+.strip{cursor:pointer}
+.fix{border:1px solid var(--ok);background:transparent;color:var(--ok);border-radius:10px;padding:6px 12px;min-height:40px;font-size:15px;font-weight:700;margin-top:6px}
+.fixed-note{color:var(--ok);font-size:15px;font-weight:700}
+.miss li.fixed b{text-decoration:line-through}
+.strip.open .more{display:block}
+.grp{display:grid;gap:6px}.grp.fold{display:none}
+.ssep{border:0;background:var(--pan);color:var(--ink);font-size:15px;border-radius:12px;padding:10px 14px;min-height:44px;text-align:left;width:100%}
+.card[hidden]{display:none}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:0 6px 24px rgba(0,0,0,.12);scroll-margin-top:12px}
+.top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);margin-bottom:14px;flex-wrap:wrap}
+.q{font-size:clamp(20px,3.4vw,24px);line-height:1.35;margin:0 0 8px}
+.word{font-size:clamp(34px,7vw,52px);font-weight:700;line-height:1.1;margin:6px 0 4px;white-space:nowrap;overflow:hidden;max-width:100%}
+.pos{font-size:14px;color:var(--soft);font-style:italic}
+.sent{font-size:clamp(20px,3.6vw,25px);line-height:1.5;margin:8px 0 6px}
+.sent u{text-decoration-thickness:3px;text-underline-offset:5px;font-weight:700}
+.tag{font-style:normal;display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--acc);color:light-dark(#fff,#0f1a26);margin-left:6px;vertical-align:middle}
+.opts{display:grid;gap:20px;margin-top:24px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;min-height:58px;display:flex;gap:14px;align-items:center;font-size:clamp(17px,2.2vw,20px);line-height:1.4}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:15px}
+@media(hover:hover){.opt:hover:not(:disabled){border-color:var(--acc)}}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad b{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fbx{min-height:88px;margin-top:18px}
+.fb{padding:16px 18px;border-radius:14px;background:var(--line);font-size:clamp(16px,2vw,18px);line-height:1.5;visibility:hidden}
+.fb.on{visibility:visible}
+.fb strong{display:block;margin-bottom:4px}
+.next{margin-top:16px;border:0;border-radius:14px;background:var(--acc);color:light-dark(#fff,#0f1a26);font-weight:700;padding:12px 28px;min-height:52px;font-size:18px;visibility:hidden}
+.next.on{visibility:visible}
+.end h2{font-size:clamp(28px,5vw,40px);margin:0 0 6px;line-height:1.1}
+.miss{columns:2 220px;padding-left:18px;margin:12px 0}
+.miss li{break-inside:avoid;margin-bottom:6px;font-size:15px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{border:2px solid var(--acc);background:transparent;color:var(--acc);border-radius:14px;padding:10px 18px;min-height:46px;font-weight:700}
+.btn.solid{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.keys{font-size:13px;color:var(--soft);margin-top:14px}
+.bee{display:grid;gap:12px}
+.ask .sm,.hear .sm{display:none}
+.hear{border:0;border-radius:16px;background:var(--acc);color:light-dark(#fff,#0f1a26);font-weight:700;font-size:22px;min-height:60px;padding:10px 20px}
+.asks{display:flex;flex-wrap:wrap;gap:10px}
+.ask{flex:1 1 140px;border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:48px;font-size:16px;font-weight:500}
+.clue{min-height:3.2em;font-size:20px;line-height:1.45;padding:8px 4px}
+.blank{letter-spacing:2px;font-weight:700}
+.typed{min-height:66px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:8px;border-radius:14px;background:light-dark(#f1ede3,#1b2128)}
+.typed .ph{color:var(--soft);font-size:17px}
+.tile{display:inline-grid;place-items:center;min-width:38px;height:48px;padding:0 4px;border-radius:8px;background:var(--card);border:2px solid var(--line);font-size:28px;font-weight:700;text-transform:lowercase}
+.tile.good{border-color:var(--ok);color:var(--ok)}.tile.wrong,.tile.miss{border-color:var(--bad);color:var(--bad);background:var(--badbg)}
+.typed.ok .tile{border-color:var(--ok);color:var(--ok);background:var(--okbg)}
+.caret{width:3px;height:40px;background:var(--acc);border-radius:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.fb .right{letter-spacing:2px}
+.tipbox{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:12px;background:light-dark(#fff6d6,#3a3320);border:1px solid light-dark(#f0d98a,#6b5a2a);animation:cin .26s ease-out}
+.tipi{font-size:22px;flex:none}
+.tipt{flex:1;line-height:1.4}
+.tipw{font-size:1.25em;font-weight:700;letter-spacing:1px}
+.tipw mark{background:light-dark(#ffd54a,#b8901f);color:inherit;border-radius:4px;padding:0 2px}
+.tipskip{flex:none;border:1px solid currentColor;background:transparent;color:inherit;border-radius:10px;min-height:40px;padding:4px 12px;font-weight:700}
+.kb{display:grid;gap:8px;user-select:none;-webkit-user-select:none}
+.kr{display:flex;justify-content:center;gap:6px}
+.key{flex:1 1 0;max-width:64px;min-height:54px;border:0;border-radius:10px;background:light-dark(#e6e2d6,#2f3742);font-size:22px;font-weight:700;text-transform:lowercase}
+.key.wide{max-width:96px;flex:1.5 1 0}
+.key:active{background:var(--sel);color:var(--selink)}
+.kr .mic,.kr .aloud{flex:1;max-width:420px;border:0;border-radius:14px;min-height:58px;font-size:19px;font-weight:700;background:var(--acc);color:light-dark(#fff,#0f1a26);touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.kr .mic.on{background:#c0392b;color:#fff;animation:pulse 1.2s ease-in-out infinite}
+.kr .sm{display:none}
+.typedwrap{position:relative;display:grid;gap:8px}
+.vu{position:absolute;inset:0;display:none;align-items:center;justify-content:center;gap:5px;border-radius:14px;background:light-dark(rgba(46,139,87,.12),rgba(111,191,143,.14));pointer-events:none}
+.vu.on{display:flex}
+.vu i{width:6px;height:10px;border-radius:3px;background:#2e8b57;animation:vu 1s ease-in-out infinite}
+.vu i:nth-child(2){animation-delay:.1s}.vu i:nth-child(3){animation-delay:.2s}.vu i:nth-child(4){animation-delay:.3s}.vu i:nth-child(5){animation-delay:.2s}.vu i:nth-child(6){animation-delay:.1s}
+.vu.hot i{animation-duration:.35s;background:#c0392b}
+.vu span{margin-left:10px;font-weight:700;color:#2e8b57;font-size:15px}
+@keyframes vu{0%,100%{height:8px}50%{height:34px}}
+.sayin{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0}
+.check2{border:0;border-radius:14px;background:#2e8b57;color:#fff;font-weight:700;font-size:20px;min-height:56px}
+.check2[hidden]{display:none}
+.check{flex:1;max-width:420px;border:0;border-radius:14px;background:#2e8b57;color:#fff;font-weight:700;font-size:20px;min-height:58px}
+.key:disabled,.check:disabled{opacity:.45}
+.bee .next{justify-self:start;margin-top:0}
+.mode{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.mbtn{border:0;background:transparent;color:var(--ink);font-size:14px;padding:4px 12px;min-height:36px}
+.mbtn[aria-pressed=true]{background:var(--sel);color:var(--selink)}
+.say{display:grid;gap:10px;align-content:start}
+.sayhelp{margin:0;font-size:15px;color:var(--soft);text-align:center}
+.sayhelp.big{font-size:20px;color:var(--ink)}
+.mic,.reveal{border:0;border-radius:16px;background:var(--acc);color:light-dark(#fff,#0f1a26);font-weight:700;font-size:22px;min-height:72px}
+.reveal[hidden]{display:none}
+.mic.on{background:#c0392b;color:#fff;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.75}}
+.self{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.self[hidden]{display:none}
+.selfok,.selfbad{border:0;border-radius:14px;font-weight:700;font-size:19px;min-height:64px;color:#fff}
+.selfok{background:#2e8b57}.selfbad{background:#b2463a}
+.selfok:disabled,.selfbad:disabled{opacity:.5}
+@media(min-width:700px){.hear{font-size:26px;min-height:72px}.ask{font-size:19px;min-height:56px}.clue{font-size:25px}.tile{min-width:48px;height:60px;font-size:36px}.typed{min-height:80px}.key{min-height:66px;max-width:82px;font-size:28px}.key.wide{max-width:120px}.check{font-size:24px;min-height:68px}.kr{gap:8px}.kb{gap:10px}}
+.spk{border:0;background:var(--line);border-radius:999px;min-width:44px;min-height:36px;font-size:18px;margin-left:8px;vertical-align:middle}
+.cardin{animation:cin .26s ease-out}
+@keyframes cin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.keys{display:none}}
+</style>
+<div class="strips" id="strips"></div>
+<section class="card" id="card" aria-live="polite"></section>
+
+<style>
+.sets{margin-top:28px;color:var(--ink);padding-bottom:12px}
+.sets h3{font-size:20px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.chip{border:0;border-radius:12px;background:var(--chip);color:var(--ink);padding:10px;min-height:56px;text-align:left;font-size:14px}
+.chip span{display:block;font-size:12px;opacity:.85}
+.chip.cur{background:var(--sel);color:var(--selink)}
+.chip .m{display:flex;height:5px;border-radius:5px;background:light-dark(rgba(43,41,38,.1),rgba(230,225,216,.12));margin-top:6px;overflow:hidden}
+.chip .m i{display:block;height:100%}
+.chip .m .g{background:light-dark(#5ba57a,#6fbf8f)}.chip .m .r{background:light-dark(#d98a80,#d98a80)}
+.note{font-size:13px;opacity:.85;margin-top:14px}
+.reset{background:none;border:0;color:#fff;text-decoration:underline;font-size:13px;padding:8px 0;min-height:44px}
+</style>
+<section class="sets panel">
+<h3>Sets in this drill</h3>
+<div class="grid" id="grid"></div>
+<p class="note">Tap a set to start practicing there. Green is right on the last try, red is wrong on the last try. Progress is shared across devices and with everyone who can practice on this page.</p>
+</section>
+</div>
+
+<style>
+/* ---- practice focus: while a run is going, only Stop, the tracker, earlier answers and the card show */
+body.running .critters,body.running header,body.running .tabs,body.running .row,body.running .sets,body.running .keys{display:none}
+/* room below the card so the page can always scroll the last answer up to just under the bar */
+body.running .wrap{padding-bottom:100vh}
+body.running .panel{padding-top:14px;padding-bottom:2px;position:sticky;top:0;z-index:5}
+body.running .go{margin:0 0 12px}
+/* ---- iPad and wide screens: larger reading text and roomier layout */
+@media (min-width:700px){
+body{font-size:20px}
+.wrap{max-width:1040px}
+h1{font-size:clamp(40px,5vw,54px)}
+header p{font-size:18px}
+.tab{font-size:20px;padding:12px 24px;min-height:56px}
+.row{font-size:19px}
+select{font-size:19px;min-height:52px}
+.start{font-size:28px;padding:14px 44px;min-height:66px}
+.trk{font-size:18px}.trk .nums b{font-size:24px}.tbar{height:14px}
+.sess{font-size:17px}.sync{font-size:16px}
+.card{padding:40px 44px}
+.top{font-size:18px}
+.spk{font-size:22px;min-height:44px;min-width:52px}
+.q{font-size:30px}
+.word{font-size:68px}
+.pos{font-size:18px}
+.sent{font-size:32px;line-height:1.5}
+.tag{font-size:15px}
+.opts{gap:26px;margin-top:30px}
+.opt{font-size:25px;padding:18px 22px;min-height:76px;gap:18px;border-radius:18px}
+.opt b{width:44px;height:44px;font-size:19px}
+.fbx{min-height:110px}
+.fb{font-size:22px;padding:20px 24px}
+.next{font-size:23px;padding:16px 36px;min-height:62px}
+.keys{font-size:16px}
+.strip{font-size:20px;padding:12px 18px}
+.strip .more{font-size:18px}
+.ssep{font-size:18px}
+.end h2{font-size:48px}
+.end p,.miss li{font-size:20px}
+.btn{font-size:20px;min-height:56px;padding:12px 24px}
+.sets h3{font-size:24px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.chip{font-size:18px;min-height:72px;padding:12px 14px}.chip span{font-size:15px}
+.note{font-size:16px}
+.critters{height:76px}
+}
+/* ---- iPad: the four choices in 2 rows of 2, with wide gaps so a finger can't hit the wrong one */
+@media (min-width:700px){
+body.running .opts{grid-template-columns:1fr 1fr;column-gap:36px;row-gap:44px;margin-top:28px}
+body.running .opt{min-height:96px;align-items:center}
+}
+/* ---- practice bar on wide screens: one compact row */
+@media (min-width:700px){
+body.running .start{font-size:22px;padding:8px 28px;min-height:52px}
+body.running .trk .nums{margin-bottom:4px}
+body.running .trk .nums b{font-size:20px}
+body.running .sess{display:none}
+body.running .sync{font-size:14px}
+}
+/* ---- smaller iPads in portrait (iPad mini): a little tighter so a whole question fits */
+@media (min-width:700px) and (max-height:1100px) and (orientation:portrait){
+body.running .card{padding:28px 34px}
+body.running .q{font-size:26px}
+body.running .word{font-size:58px}
+body.running .sent{font-size:28px}
+body.running .opts{margin-top:20px;column-gap:30px;row-gap:38px}
+body.running .opt{font-size:23px;padding:14px 18px;min-height:64px}
+body.running .fbx{min-height:92px;margin-top:14px}
+body.running .fb{font-size:20px;padding:14px 18px}
+body.running .next{margin-top:12px}
+}
+/* ---- phones: compact practice bar and Bee card so the letter keyboard is always on screen */
+@media (max-width:600px){
+body.running .wrap{padding-top:6px;padding-inline:8px}
+body.running .panel{padding:8px 10px 2px;margin-bottom:8px;border-radius:14px}
+body.running .go{gap:8px;margin:0 0 6px;flex-wrap:nowrap}
+body.running .start{font-size:16px;padding:6px 14px;min-height:40px;box-shadow:0 2px 0 #922b21;flex:none}
+body.running .trk{font-size:12px;flex:1 1 auto}
+body.running .trk .nums{gap:10px;margin-bottom:3px}
+body.running .trk .nums span{flex:none}
+
+body.running .trk .nums b{font-size:14px}
+body.running .tbar{height:6px}
+body.running .sess{display:none}
+body.running .sync.warn{font-size:12px}
+body.running .note-pop{font-size:13px;padding:6px 10px;margin-bottom:6px}
+body.running .card{padding:10px 12px;border-radius:16px}
+body.running .card .top{font-size:12px;margin-bottom:6px;flex-wrap:nowrap;align-items:center}
+body.running .runc{display:none}
+body.running .card .top .tag{font-size:11px;padding:1px 7px}
+body.running .spk{min-height:30px;min-width:38px;font-size:15px}
+body.running .strip{padding:6px 10px;font-size:14px;min-height:32px}
+body.running .strips{margin-bottom:6px;gap:4px}
+body.running .card{min-height:calc(100dvh - var(--barh,70px) - 14px);display:flex;flex-direction:column}
+body.running .bee{flex:1;gap:6px;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto 1fr auto}
+body.running .bee .fbx{align-self:start}
+body.running .mode .mbtn{font-size:12px;padding:2px 8px;min-height:30px}
+body.running .mic,body.running .reveal{min-height:clamp(56px,10dvh,90px);font-size:19px}
+body.running .selfok,body.running .selfbad{min-height:clamp(52px,9dvh,80px);font-size:16px}
+body.running .bee>*{grid-column:1/-1}
+body.running .bee .hear{grid-column:1;font-size:18px;min-height:clamp(42px,6dvh,54px);min-width:48px;padding:4px 10px;border-radius:12px}
+body.running .bee .asks{grid-column:2;flex-wrap:nowrap;gap:5px}
+body.running .ask{flex:1 1 0;min-height:clamp(42px,6dvh,54px);font-size:12px;padding:0 1px;border-width:1px;border-radius:10px;white-space:nowrap}
+body.running .ask .lg,body.running .hear .lg{display:none}
+body.running .ask .sm{display:inline}
+body.running .clue{min-height:2.9em;font-size:18px;padding:2px 4px;line-height:1.4}
+body.running .typed{min-height:46px;padding:4px;gap:3px;border-radius:10px}
+body.running .typed .ph{font-size:14px}
+body.running .tile{min-width:24px;height:clamp(36px,6dvh,52px);font-size:clamp(20px,3.4dvh,30px);padding:0 2px;border-radius:6px;border-width:1.5px}
+body.running .caret{height:28px}
+body.running .bee .fbx{min-height:44px;margin-top:0}
+body.running .bee .fb{font-size:13px;padding:6px 10px;line-height:1.35}
+body.running .kb{gap:clamp(5px,1dvh,9px)}
+body.running .kr{gap:4px}
+body.running .key{min-height:clamp(44px,7.2dvh,66px);font-size:clamp(19px,3dvh,26px);border-radius:8px;max-width:none}
+body.running .key.wide{flex:1.4 1 0}
+body.running .check{min-height:clamp(44px,7dvh,62px);font-size:18px;border-radius:12px}
+body.running .kr .mic,body.running .kr .aloud{min-height:clamp(44px,7dvh,62px);font-size:16px;border-radius:12px}
+body.running .kr .lg{display:none}body.running .kr .sm{display:inline}
+body.running .bee .next{display:none}
+}
+/* ---- Bee on iPad landscape: hear + clue buttons on one row, slightly smaller keys, all on one screen */
+@media (min-width:1000px) and (orientation:landscape){
+body.running .bee{grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:10px 16px}
+body.running .bee>*{grid-column:1/-1}
+body.running .bee .hear{grid-column:1;min-height:56px;font-size:22px}
+body.running .bee .asks{grid-column:2;flex-wrap:nowrap}
+body.running .ask{min-height:56px;font-size:17px}
+body.running .clue{min-height:2.8em;font-size:22px;padding:2px 4px}
+body.running .typed{min-height:66px;padding:6px}
+body.running .tile{height:52px;min-width:42px;font-size:30px}
+body.running .bee .fbx{min-height:64px;margin-top:0}
+body.running .key{min-height:56px;font-size:25px}
+body.running .kb{gap:8px}
+body.running .check{min-height:56px;font-size:21px}
+}
+/* ---- iPad landscape: word on its own line, each choice on its own line below it, all on one screen */
+@media (min-width:1000px) and (orientation:landscape){
+body.running .card{padding:24px 36px}
+body.running .card .top{margin-bottom:4px}
+body.running .word{font-size:58px;margin:0}
+body.running .sent{font-size:28px;margin:4px 0}
+body.running .q{font-size:24px;margin-bottom:4px}
+body.running .opts{margin-top:14px;column-gap:32px;row-gap:34px}
+body.running .opt{font-size:22px;padding:10px 18px;min-height:84px}
+body.running .opt b{width:38px;height:38px}
+body.running .fbx{min-height:84px;margin-top:10px}
+body.running .fb{font-size:19px;padding:10px 18px;line-height:1.4}
+body.running .next{margin-top:8px;min-height:54px;padding:10px 30px}
+body.running .card{padding:20px 36px}
+body.running .panel{padding-top:10px}
+body.running .go{margin-bottom:8px}
+body.running .strip{padding:8px 16px;font-size:18px;min-height:40px}
+body.running .strips{margin-bottom:8px}
+}
+}
+</style>
+<script>
+{
+const W=[{"w":"abandon","p":"verb","m":"to leave behind and not come back","s":"The crew had to {abandon} the sinking ship.","t":false},{"w":"abrupt","p":"adj","m":"sudden and unexpected","s":"The bus came to an {abrupt} stop.","t":false},{"w":"absurd","p":"adj","m":"silly and not making sense","s":"Wearing a winter coat to the beach in July is {absurd}.","t":false},{"w":"abundant","p":"adj","m":"more than enough; plentiful","s":"Fish were {abundant} in the clear mountain lake.","t":false},{"w":"accompany","p":"verb","m":"to go along with someone","s":"Will you {accompany} me to the store?","t":false},{"w":"accomplish","p":"verb","m":"to succeed in doing something","s":"If you practice every day, you can {accomplish} your goal.","t":false},{"w":"accurate","p":"adj","m":"correct and exact","s":"The scale is {accurate}, so it shows your true weight.","t":true},{"w":"acquire","p":"verb","m":"to get or gain","s":"She hopes to {acquire} more stamps for her collection.","t":false},{"w":"activist","p":"noun","m":"a person who works hard to bring about change","s":"The {activist} gave speeches to protect the ocean from pollution.","t":true},{"w":"adapt","p":"verb","m":"to change to fit a new situation","s":"Polar bears {adapt} to the cold with thick fur and fat.","t":false},{"w":"adequate","p":"adj","m":"enough; good enough","s":"Make sure you get {adequate} sleep before the big test.","t":false},{"w":"admire","p":"verb","m":"to look at with pleasure or respect","s":"We stopped to {admire} the sunset over the lake.","t":true},{"w":"admiring","p":"adj","m":"showing respect and approval","s":"She gave the painting an {admiring} look.","t":true},{"w":"adoring","p":"adj","m":"showing deep love","s":"The {adoring} fans waited hours to see the singer.","t":true},{"w":"adorn","p":"verb","m":"to decorate","s":"We {adorn} the tree with lights every winter.","t":false},{"w":"agile","p":"adj","m":"able to move quickly and easily","s":"The {agile} gymnast flipped across the mat.","t":false},{"w":"alarmed","p":"adj","m":"suddenly worried or frightened","s":"Mom was {alarmed} when she heard a loud crash in the kitchen.","t":true},{"w":"alert","p":"adj","m":"watchful and paying attention","s":"The {alert} guard noticed the open door right away.","t":false},{"w":"aloft","p":"adv","m":"up in the air","s":"The kite stayed {aloft} for an hour.","t":false},{"w":"amble","p":"verb","m":"to walk slowly and relaxed","s":"We like to {amble} through the park on Sunday afternoons.","t":false},{"w":"ample","p":"adj","m":"more than enough","s":"There is {ample} room in the van for all our bags.","t":false},{"w":"amused","p":"adj","m":"finding something funny","s":"The {amused} audience laughed at the clown's tricks.","t":true},{"w":"ancient","p":"adj","m":"very old; from long ago","s":"The {ancient} pyramids were built thousands of years ago.","t":false},{"w":"anguish","p":"noun","m":"great pain or sorrow","s":"The lost child cried out in {anguish}.","t":false},{"w":"anticipate","p":"verb","m":"to expect or look forward to","s":"We {anticipate} a big crowd at the game tonight.","t":false},{"w":"anxious","p":"adj","m":"worried and nervous","s":"I felt {anxious} waiting for my turn to speak.","t":false},{"w":"apparently","p":"adv","m":"as it seems; based on what is known","s":"{Apparently} the store is closed, because all the lights are off.","t":true},{"w":"apprehensive","p":"adj","m":"worried that something bad may happen","s":"I felt {apprehensive} about going to a new school.","t":false},{"w":"approval","p":"noun","m":"agreement or a good opinion","s":"The class nodded in {approval} when the teacher suggested extra recess.","t":true},{"w":"approximate","p":"adj","m":"close to exact, but not exact","s":"The {approximate} time to drive there is two hours.","t":true},{"w":"arrogant","p":"adj","m":"acting as if you are better than others","s":"The {arrogant} player bragged that no one could ever beat him.","t":true},{"w":"ascend","p":"verb","m":"to go up","s":"The hot-air balloon began to {ascend} into the sky.","t":false},{"w":"assemble","p":"verb","m":"to put together or gather","s":"We had to {assemble} the new bookshelf ourselves.","t":false},{"w":"assist","p":"verb","m":"to help","s":"Can you {assist} me with carrying these boxes?","t":false},{"w":"astonished","p":"adj","m":"very surprised","s":"We were {astonished} to see snow in the middle of summer.","t":false},{"w":"attentive","p":"adj","m":"paying close attention","s":"The {attentive} student took careful notes.","t":false},{"w":"audibly","p":"adv","m":"loudly enough to be heard","s":"He sighed {audibly} when he saw how much homework he had.","t":true},{"w":"authentic","p":"adj","m":"real; not fake","s":"This is an {authentic} dinosaur bone, not a copy.","t":false},{"w":"authority","p":"noun","m":"the power or right to give orders; also an expert","s":"The principal has the {authority} to close school on snowy days.","t":true},{"w":"avoid","p":"verb","m":"to stay away from","s":"We took a different path to {avoid} the muddy puddles.","t":false},{"w":"awareness","p":"noun","m":"knowing about something","s":"The posters raised {awareness} about recycling at our school.","t":true},{"w":"awestruck","p":"adj","m":"filled with wonder and amazement","s":"We stood {awestruck} as the huge whale leaped out of the waves.","t":true},{"w":"bade","p":"verb","m":"asked, invited, or told someone to do something","s":"The host {bade} us come in and sit by the fire.","t":true},{"w":"barren","p":"adj","m":"unable to grow plants; empty","s":"Nothing grew on the {barren} land.","t":false},{"w":"bashful","p":"adj","m":"shy","s":"The {bashful} boy hid behind his mother.","t":false},{"w":"beckon","p":"verb","m":"to signal someone to come closer","s":"The guide raised her hand to {beckon} us forward.","t":false},{"w":"bewildered","p":"adj","m":"very confused","s":"The {bewildered} tourist turned the map around and around.","t":false},{"w":"blissful","p":"adj","m":"extremely happy","s":"We spent a {blissful} day at the beach.","t":false},{"w":"blunder","p":"noun","m":"a careless mistake","s":"Forgetting the tickets at home was a big {blunder}.","t":false},{"w":"boast","p":"verb","m":"to brag; to talk proudly about yourself","s":"He likes to {boast} about how fast he can run.","t":false},{"w":"botanist","p":"noun","m":"a scientist who studies plants","s":"The {botanist} collected leaves from the rainforest to study them.","t":true},{"w":"bountiful","p":"adj","m":"plentiful; giving a lot","s":"The farmers had a {bountiful} crop of corn this year.","t":false},{"w":"braced","p":"verb","m":"got ready and held firm against a force","s":"He {braced} himself against the strong wind so he would not fall.","t":true},{"w":"brilliant","p":"adj","m":"very smart; also very bright","s":"The {brilliant} student solved the puzzle in seconds.","t":false},{"w":"brisk","p":"adj","m":"quick and lively; also cool and fresh","s":"We took a {brisk} walk in the cool morning air.","t":false},{"w":"bubbly","p":"adj","m":"cheerful and full of energy","s":"Her {bubbly} laugh made everyone at the party smile.","t":true},{"w":"bustling","p":"adj","m":"busy and full of activity","s":"The {bustling} market was crowded with shoppers.","t":false},{"w":"camaraderie","p":"noun","m":"friendship and trust among people in a group","s":"The team's {camaraderie} helped them work together and win.","t":true},{"w":"candid","p":"adj","m":"honest and direct","s":"She gave a {candid} answer about why she was late.","t":false},{"w":"carefree","p":"adj","m":"without worries","s":"We spent a {carefree} summer swimming and playing outside.","t":true},{"w":"carnivorous","p":"adj","m":"eating meat or animals","s":"Lions are {carnivorous}, so they hunt other animals for food.","t":true},{"w":"cautious","p":"adj","m":"careful to avoid danger","s":"Be {cautious} when crossing a busy street.","t":false},{"w":"cease","p":"verb","m":"to stop","s":"The noise will {cease} when the construction workers go home.","t":false},{"w":"cherish","p":"verb","m":"to love and care for deeply","s":"I {cherish} the necklace my grandma gave me.","t":false},{"w":"chuckled","p":"verb","m":"laughed quietly","s":"Grandpa {chuckled} at the silly joke.","t":true},{"w":"cite","p":"verb","m":"to mention as proof or an example","s":"In your report, {cite} the book where you found the fact.","t":true},{"w":"clarify","p":"verb","m":"to make clear and easier to understand","s":"Can you {clarify} the directions? I'm not sure what to do.","t":false},{"w":"clever","p":"adj","m":"quick to learn and think of smart ideas","s":"The {clever} crow dropped stones in the jar to raise the water.","t":false},{"w":"clumsy","p":"adj","m":"moving awkwardly; often dropping or bumping things","s":"The {clumsy} waiter tripped and spilled the soup.","t":true},{"w":"coax","p":"verb","m":"to gently persuade","s":"We tried to {coax} the scared kitten out from under the porch.","t":false},{"w":"collapse","p":"verb","m":"to fall down suddenly","s":"The old shed might {collapse} if it snows again.","t":false},{"w":"commotion","p":"noun","m":"a noisy, confused disturbance","s":"There was a {commotion} in the hall when the fire alarm rang.","t":false},{"w":"companion","p":"noun","m":"a friend who spends time with you","s":"My dog is my favorite {companion} on long walks.","t":false},{"w":"compassion","p":"noun","m":"caring about others who are suffering","s":"She showed {compassion} by helping the lost child find his mom.","t":false},{"w":"competent","p":"adj","m":"having enough skill to do something well","s":"She is a {competent} swimmer who can swim the whole pool.","t":false},{"w":"comprehend","p":"verb","m":"to understand","s":"It is hard to {comprehend} how big the universe is.","t":false},{"w":"conceal","p":"verb","m":"to hide","s":"The squirrel tried to {conceal} its nuts under the leaves.","t":false},{"w":"concerned","p":"adj","m":"worried","s":"Mom was {concerned} when I came home with a fever.","t":true},{"w":"confident","p":"adj","m":"sure of yourself","s":"After practicing, she felt {confident} about her piano recital.","t":false},{"w":"conflict","p":"noun","m":"a fight, struggle, or disagreement","s":"The two neighbors had a {conflict} about where the fence should go.","t":true},{"w":"confused","p":"adj","m":"unable to understand","s":"I was {confused} by the directions, so I asked the teacher.","t":false},{"w":"consecutive","p":"adj","m":"following one after another without a break","s":"It rained for five {consecutive} days.","t":true},{"w":"conserve","p":"verb","m":"to save; to use carefully so it lasts","s":"Turn off the lights to {conserve} energy.","t":false},{"w":"considerably","p":"adv","m":"a lot; by a large amount","s":"The puppy has grown {considerably} since last summer.","t":true},{"w":"considerate","p":"adj","m":"thoughtful of others' feelings","s":"It was {considerate} of you to hold the door open.","t":false},{"w":"consume","p":"verb","m":"to eat, drink, or use up","s":"Large cars {consume} more gas than small ones.","t":false},{"w":"content","p":"adj","m":"happy and satisfied","s":"The cat was {content} to nap in the sunny window all day.","t":true},{"w":"contented","p":"adj","m":"peacefully happy and satisfied","s":"The {contented} baby smiled after her bottle.","t":false},{"w":"contraption","p":"noun","m":"a strange or clever machine or device","s":"Grandpa built a {contraption} of pulleys and ropes to lift the heavy box.","t":true},{"w":"contribution","p":"noun","m":"something given to help","s":"Each family made a {contribution} of food to the class party.","t":true},{"w":"convinced","p":"adj","m":"completely sure","s":"I was {convinced} that I had left my book at school.","t":true},{"w":"cooperate","p":"verb","m":"to work together","s":"The team must {cooperate} to finish the project on time.","t":false},{"w":"courageous","p":"adj","m":"brave; not stopped by fear","s":"The {courageous} girl jumped into the pool to help the struggling swimmer.","t":true},{"w":"cower","p":"verb","m":"to crouch down in fear","s":"The puppy will {cower} under the bed during storms.","t":false},{"w":"cozy","p":"adj","m":"warm and comfortable","s":"We read books in a {cozy} corner by the fireplace.","t":false},{"w":"crave","p":"verb","m":"to want something very much","s":"On hot days, I {crave} a cold glass of lemonade.","t":false},{"w":"cringe","p":"verb","m":"to shrink back because of fear or embarrassment","s":"I {cringe} when I hear nails scratch a chalkboard.","t":false},{"w":"critic","p":"noun","m":"a person who judges art, books, or films","s":"The movie {critic} gave the film five stars.","t":true},{"w":"critical","p":"adj","m":"finding fault; judging harshly","s":"Her {critical} comments about my drawing made me feel bad.","t":true},{"w":"crucial","p":"adj","m":"extremely important","s":"Water is {crucial} for all living things.","t":false},{"w":"cunning","p":"adj","m":"clever at tricking others","s":"The {cunning} fox fooled the crow into dropping its cheese.","t":false},{"w":"curiosity","p":"noun","m":"a strong wish to know or learn something","s":"Her {curiosity} about bugs led her to flip over every rock in the yard.","t":true},{"w":"custom","p":"adj","m":"made specially for one person","s":"He wore {custom} sneakers with his name stitched on the side.","t":true},{"w":"damp","p":"adj","m":"a little wet","s":"My socks were still {damp} after hanging all night.","t":true},{"w":"dangle","p":"verb","m":"to hang loosely","s":"Her feet {dangle} from the high chair.","t":false},{"w":"daring","p":"adj","m":"bold and willing to take risks","s":"The {daring} pilot flew through the narrow canyon.","t":true},{"w":"dauntlessly","p":"adv","m":"bravely, without being scared off","s":"The firefighter walked {dauntlessly} into the smoky building to save the cat.","t":true},{"w":"dawdle","p":"verb","m":"to waste time by moving slowly","s":"Don't {dawdle} or we will miss the movie.","t":false},{"w":"dazzling","p":"adj","m":"so bright it almost blinds you; amazing","s":"The fireworks were {dazzling} against the dark sky.","t":false},{"w":"debris","p":"noun","m":"scattered pieces of broken things","s":"After the storm, {debris} covered the yard.","t":false},{"w":"deceive","p":"verb","m":"to trick someone into believing something false","s":"The fox tried to {deceive} the hens by pretending to be friendly.","t":false},{"w":"declare","p":"verb","m":"to announce or state clearly","s":"The judges will {declare} the winner at noon.","t":false},{"w":"decline","p":"verb","m":"to politely say no","s":"I had to {decline} the party invitation because I was sick.","t":false},{"w":"dedicated","p":"adj","m":"working hard and caring deeply about something","s":"The {dedicated} coach stayed late every day to help us.","t":false},{"w":"defeat","p":"verb","m":"to beat in a contest or battle","s":"Our team hopes to {defeat} the champions this year.","t":false},{"w":"defy","p":"verb","m":"to go against or refuse to obey","s":"The acrobats seemed to {defy} gravity as they flew through the air.","t":true},{"w":"dejected","p":"adj","m":"sad and discouraged","s":"The {dejected} team walked off the field after losing.","t":false},{"w":"deliberately","p":"adv","m":"on purpose","s":"He {deliberately} stepped in the puddle to make a splash.","t":false},{"w":"delicate","p":"adj","m":"easily broken or damaged; fragile","s":"Carry the {delicate} glass ornament carefully so it does not shatter.","t":true},{"w":"delighted","p":"adj","m":"very pleased and happy","s":"Grandma was {delighted} by the flowers we picked for her.","t":true},{"w":"demanding","p":"adj","m":"needing a lot of time, effort, or attention","s":"Taking care of a new puppy is very {demanding}.","t":true},{"w":"demolish","p":"verb","m":"to tear down completely","s":"Workers will {demolish} the old building next week.","t":false},{"w":"dense","p":"adj","m":"thick; packed closely together","s":"The fog was so {dense} that we could not see the car in front of us.","t":true},{"w":"dependable","p":"adj","m":"able to be counted on","s":"Our {dependable} mail carrier comes at the same time every day.","t":false},{"w":"depict","p":"verb","m":"to show in a picture or words","s":"The painting {depicts} horses racing across a field.","t":true},{"w":"descend","p":"verb","m":"to go down","s":"We will {descend} the mountain before it gets dark.","t":false},{"w":"desperate","p":"adj","m":"in great need and willing to try anything","s":"The {desperate} hikers had run out of water.","t":false},{"w":"detect","p":"verb","m":"to notice or discover","s":"Dogs can {detect} smells that people cannot.","t":false},{"w":"devoured","p":"verb","m":"ate quickly and hungrily","s":"The hungry kids {devoured} the pancakes in two minutes.","t":true},{"w":"digest","p":"verb","m":"to break down food in the body","s":"It takes several hours for your stomach to {digest} a big meal.","t":true},{"w":"diligent","p":"adj","m":"hardworking and careful","s":"The {diligent} student checked every math problem twice.","t":false},{"w":"disappointment","p":"noun","m":"sadness when something is not as good as hoped","s":"To his {disappointment}, the picnic was canceled because of rain.","t":true},{"w":"disguise","p":"noun","m":"clothes or makeup used to hide who you are","s":"The spy wore a fake mustache as a {disguise}.","t":false},{"w":"dismal","p":"adj","m":"dark, sad, and dreary","s":"The {dismal} rainy day made us all feel tired.","t":false},{"w":"dispute","p":"noun","m":"a disagreement or argument","s":"The two teams had a {dispute} over the final score.","t":false},{"w":"distinct","p":"adj","m":"clearly different or easy to notice","s":"The cookies had a {distinct} smell of cinnamon.","t":false},{"w":"distress","p":"noun","m":"great worry, pain, or trouble","s":"The ship sent a signal of {distress} when its engine failed.","t":false},{"w":"dramatic","p":"adj","m":"exciting and full of strong feeling","s":"He paused for {dramatic} effect before announcing the winner.","t":true},{"w":"dread","p":"noun","m":"great fear of something to come","s":"He felt {dread} as the dentist appointment got closer.","t":false},{"w":"drowsy","p":"adj","m":"sleepy","s":"The warm room made me feel {drowsy}.","t":false},{"w":"durable","p":"adj","m":"strong and long-lasting","s":"These {durable} boots have lasted me five winters.","t":false},{"w":"dwell","p":"verb","m":"to live in a place","s":"Owls {dwell} in hollow trees.","t":false},{"w":"eager","p":"adj","m":"very excited and wanting to do something","s":"The {eager} puppy waited by the door for its walk.","t":false},{"w":"elated","p":"adj","m":"extremely happy and excited","s":"She was {elated} when she found out she made the team.","t":false},{"w":"elderly","p":"adj","m":"old","s":"We helped the {elderly} man carry his groceries.","t":false},{"w":"elegant","p":"adj","m":"graceful and stylish","s":"The bride wore an {elegant} white gown.","t":false},{"w":"eliminate","p":"verb","m":"to get rid of; to remove","s":"Washing your hands helps {eliminate} germs.","t":false},{"w":"embarrassed","p":"adj","m":"feeling foolish in front of others","s":"I was {embarrassed} when I tripped on the stage.","t":false},{"w":"emerge","p":"verb","m":"to come out into view","s":"A butterfly will {emerge} from the cocoon soon.","t":false},{"w":"encounter","p":"verb","m":"to meet, often unexpectedly","s":"Hikers may {encounter} deer on the trail.","t":false},{"w":"endangered","p":"adj","m":"at risk of dying out completely","s":"The giant panda was once an {endangered} animal.","t":false},{"w":"endure","p":"verb","m":"to put up with something hard for a long time","s":"Camels can {endure} many days without water.","t":false},{"w":"enhance","p":"verb","m":"to make better or improve","s":"Adding fresh herbs will {enhance} the flavor of the soup.","t":true},{"w":"enormous","p":"adj","m":"very large","s":"An {enormous} elephant blocked the road.","t":false},{"w":"enthusiasm","p":"noun","m":"great excitement and interest","s":"The team cheered with {enthusiasm} when the coach announced the trip.","t":true},{"w":"enthusiastic","p":"adj","m":"full of excitement and interest","s":"The {enthusiastic} fans cheered for the whole game.","t":true},{"w":"envious","p":"adj","m":"wanting what someone else has","s":"She was {envious} of her sister's new bike.","t":false},{"w":"equality","p":"noun","m":"being treated the same; having the same rights","s":"The marchers sang songs about {equality} for all people.","t":true},{"w":"equivalent","p":"adj","m":"equal in value or meaning","s":"One dollar is {equivalent} to four quarters.","t":true},{"w":"erect","p":"adj","m":"standing straight up","s":"The soldier stood {erect} with his shoulders back.","t":true},{"w":"essential","p":"adj","m":"absolutely necessary","s":"Sunscreen is {essential} on a sunny beach day.","t":false},{"w":"estimate","p":"verb","m":"to make a careful guess about an amount","s":"Can you {estimate} how many jellybeans are in the jar?","t":true},{"w":"eventful","p":"adj","m":"full of exciting happenings","s":"It was an {eventful} day: we saw a parade, a rainbow, and a fire truck.","t":true},{"w":"evolved","p":"verb","m":"changed slowly over time","s":"The tiny village {evolved} into a busy city over many years.","t":true},{"w":"exaggerate","p":"verb","m":"to make something seem bigger or better than it is","s":"Don't {exaggerate}; the fish was not as big as a car!","t":false},{"w":"exclaim","p":"verb","m":"to cry out suddenly","s":"\"Look, a shooting star!\" she will {exclaim}.","t":false},{"w":"exhausted","p":"adj","m":"extremely tired","s":"After the marathon, the runners were {exhausted}.","t":false},{"w":"expedition","p":"noun","m":"a long journey for a special purpose","s":"The {expedition} to the North Pole took three months.","t":false},{"w":"expelled","p":"verb","m":"forced out","s":"Air is {expelled} from your lungs quickly when you sneeze.","t":true},{"w":"expressive","p":"adj","m":"showing feelings clearly","s":"The dancer's {expressive} face showed joy and then sadness.","t":true},{"w":"extinct","p":"adj","m":"no longer existing anywhere","s":"Dinosaurs have been {extinct} for millions of years.","t":false},{"w":"factual","p":"adj","m":"based on facts; true","s":"A newspaper report should be {factual}, not made up.","t":true},{"w":"famished","p":"adj","m":"extremely hungry","s":"After swimming all day, we were {famished}.","t":false},{"w":"fascinating","p":"adj","m":"extremely interesting","s":"The museum had {fascinating} exhibits about space.","t":false},{"w":"fatigue","p":"noun","m":"great tiredness","s":"The runner felt {fatigue} after the long race.","t":false},{"w":"feat","p":"noun","m":"an amazing act needing great skill or strength","s":"Climbing the tallest mountain is an incredible {feat}.","t":false},{"w":"feeble","p":"adj","m":"very weak","s":"The {feeble} baby bird could not yet fly.","t":false},{"w":"ferocious","p":"adj","m":"very fierce and violent","s":"The {ferocious} storm knocked down trees across the city.","t":false},{"w":"fierce","p":"adj","m":"wild, strong, and frightening","s":"The {fierce} tiger roared and showed its sharp teeth.","t":true},{"w":"flawed","p":"adj","m":"having a mistake or weakness","s":"The plan was {flawed} because no one remembered to bring the map.","t":true},{"w":"flee","p":"verb","m":"to run away from danger","s":"Animals {flee} from a forest fire as fast as they can.","t":true},{"w":"flexible","p":"adj","m":"able to bend easily; also able to change","s":"The gymnast is so {flexible} she can touch her toes behind her head.","t":false},{"w":"flimsy","p":"adj","m":"thin and easily broken","s":"The {flimsy} paper umbrella tore in the wind.","t":false},{"w":"flourish","p":"noun","m":"a bold, fancy movement","s":"With a {flourish}, the magician pulled a scarf from his sleeve.","t":true},{"w":"foolish","p":"adj","m":"silly; not wise","s":"It was {foolish} to go sailing without a life jacket.","t":true},{"w":"foolproof","p":"adj","m":"so simple it cannot go wrong","s":"This recipe is {foolproof}; even a beginner can make it.","t":true},{"w":"forbidden","p":"adj","m":"not allowed","s":"Running by the pool is {forbidden}.","t":true},{"w":"forlorn","p":"adj","m":"sad and lonely","s":"The {forlorn} puppy waited by the empty house.","t":false},{"w":"fortunate","p":"adj","m":"lucky","s":"We were {fortunate} to find seats on the crowded train.","t":false},{"w":"fragile","p":"adj","m":"easily broken","s":"The package said \"{Fragile},\" so we carried it very gently.","t":true},{"w":"frail","p":"adj","m":"weak and easily hurt","s":"My great-grandmother is {frail} and walks with a cane.","t":false},{"w":"frantic","p":"adj","m":"wildly worried or in a rush","s":"Dad made a {frantic} search for his keys when we were already late.","t":true},{"w":"frequently","p":"adv","m":"often","s":"My grandparents visit us {frequently}, almost every weekend.","t":false},{"w":"frigid","p":"adj","m":"extremely cold","s":"The {frigid} wind made our cheeks turn red.","t":false},{"w":"fumble","p":"verb","m":"to handle clumsily and drop","s":"The player might {fumble} the ball in the rain.","t":false},{"w":"furious","p":"adj","m":"extremely angry","s":"Dad was {furious} when he found the broken window.","t":true},{"w":"furiously","p":"adv","m":"with great energy or anger","s":"He scribbled {furiously} to finish the test before time ran out.","t":true},{"w":"fussy","p":"adj","m":"hard to please; worried about small details","s":"My {fussy} cat will only eat one kind of food.","t":true},{"w":"generous","p":"adj","m":"happy to give and share","s":"Our {generous} neighbor shared her tomatoes with the whole street.","t":true},{"w":"genetics","p":"noun","m":"the science of how traits pass from parents to children","s":"{Genetics} explains why you might have your father's curly hair.","t":true},{"w":"gig","p":"noun","m":"a light two-wheeled carriage pulled by a horse","s":"The farmer drove his {gig} to town, with the horse trotting in front.","t":true},{"w":"gigantic","p":"adj","m":"huge","s":"A {gigantic} wave crashed onto the shore.","t":false},{"w":"glance","p":"verb","m":"to look quickly","s":"{Glance} at the clock to see how much time is left.","t":false},{"w":"gleaming","p":"adj","m":"shining brightly","s":"The {gleaming} new car sparkled in the sun.","t":false},{"w":"glimpse","p":"noun","m":"a quick look","s":"I caught a {glimpse} of the deer before it ran away.","t":false},{"w":"gloomy","p":"adj","m":"dark or sad","s":"The {gloomy} sky made everyone want to stay inside.","t":true},{"w":"glum","p":"adj","m":"sad and quiet","s":"He looked {glum} after his ice cream fell on the ground.","t":false},{"w":"gnaw","p":"verb","m":"to chew on something again and again","s":"Beavers {gnaw} on trees to cut them down.","t":false},{"w":"gradual","p":"adj","m":"happening slowly, little by little","s":"There was a {gradual} change in the leaves from green to red.","t":false},{"w":"grateful","p":"adj","m":"thankful","s":"I am {grateful} for my friends who help me.","t":false},{"w":"gratitude","p":"noun","m":"a feeling of being thankful","s":"We wrote notes to show {gratitude} to our teachers.","t":false},{"w":"greedy","p":"adj","m":"wanting more than you need","s":"The {greedy} king wanted all the gold in the land for himself.","t":true},{"w":"grim","p":"adj","m":"serious, gloomy, and unpleasant","s":"The weather report was {grim}: three more days of storms.","t":true},{"w":"gruff","p":"adj","m":"rough and unfriendly in voice or manner","s":"The old sailor answered in a {gruff} voice, but he smiled afterward.","t":true},{"w":"grumble","p":"verb","m":"to complain in a low voice","s":"The kids {grumble} whenever they have to clean their rooms.","t":false},{"w":"gullible","p":"adj","m":"easily tricked","s":"The {gullible} boy believed the moon was made of cheese.","t":false},{"w":"habitat","p":"noun","m":"the natural home of a plant or animal","s":"The pond is a {habitat} for frogs, turtles, and dragonflies.","t":true},{"w":"harvest","p":"noun","m":"the gathering of ripe crops","s":"The farmers held a party to celebrate the apple {harvest}.","t":true},{"w":"haste","p":"noun","m":"great speed; hurry","s":"In his {haste} to catch the bus, he forgot his lunch.","t":true},{"w":"haughty","p":"adj","m":"proud and acting better than others","s":"The {haughty} princess refused to speak to the servants.","t":false},{"w":"hauled","p":"verb","m":"pulled or carried with effort","s":"We {hauled} the heavy bags of soil up three flights of stairs.","t":true},{"w":"hazardous","p":"adj","m":"dangerous","s":"Climbing on icy rocks is {hazardous}.","t":false},{"w":"heartbroken","p":"adj","m":"extremely sad","s":"She was {heartbroken} when her goldfish died.","t":true},{"w":"heed","p":"verb","m":"to pay attention to","s":"You should {heed} the warning signs on the trail.","t":false},{"w":"hesitate","p":"verb","m":"to pause before acting because you are unsure","s":"Don't {hesitate} to ask for help if you need it.","t":false},{"w":"hibernate","p":"verb","m":"to sleep through the winter","s":"Bears {hibernate} in caves when it gets cold.","t":false},{"w":"hilarious","p":"adj","m":"extremely funny","s":"The comedian was so {hilarious} that I laughed until I cried.","t":false},{"w":"hoist","p":"verb","m":"to lift up, often with ropes","s":"The sailors {hoist} the sails before leaving the harbor.","t":false},{"w":"honor","p":"verb","m":"to show great respect for","s":"The town built a statue to {honor} the brave nurse.","t":false},{"w":"hostile","p":"adj","m":"unfriendly and ready to fight","s":"The {hostile} dog growled at everyone who passed.","t":false},{"w":"hover","p":"verb","m":"to stay in the air in one place","s":"Hummingbirds can {hover} in front of flowers.","t":false},{"w":"humble","p":"adj","m":"not proud; modest","s":"Even though she was famous, she stayed {humble} and kind.","t":false},{"w":"humility","p":"noun","m":"not thinking you are better than others; being humble","s":"Even after winning, the champion spoke with {humility}.","t":true},{"w":"hurl","p":"verb","m":"to throw with great force","s":"The giant would {hurl} boulders across the valley.","t":false},{"w":"identical","p":"adj","m":"exactly the same","s":"The {identical} twins looked so alike that even their teacher mixed them up.","t":false},{"w":"idle","p":"adj","m":"not busy; doing nothing","s":"The farmer could not stay {idle}, so he always found a new chore to do.","t":true},{"w":"ignite","p":"verb","m":"to set on fire or start burning","s":"A single spark can {ignite} dry grass.","t":false},{"w":"immature","p":"adj","m":"acting younger than your age; not fully grown","s":"It was {immature} of him to make faces during the speech.","t":false},{"w":"immense","p":"adj","m":"extremely large","s":"The ocean is {immense}, covering most of the earth.","t":false},{"w":"impatient","p":"adj","m":"unable to wait calmly","s":"The {impatient} driver honked as soon as the light turned green.","t":true},{"w":"impelled","p":"verb","m":"pushed or driven to do something","s":"Her love of animals {impelled} her to become a vet.","t":true},{"w":"impolite","p":"adj","m":"rude; not having good manners","s":"It is {impolite} to talk with your mouth full.","t":false},{"w":"impressed","p":"adj","m":"feeling admiration for someone's skill or work","s":"The judges were {impressed} by her perfect dive.","t":true},{"w":"incredible","p":"adj","m":"hard to believe; amazing","s":"The magician did an {incredible} trick that left us speechless.","t":false},{"w":"independent","p":"adj","m":"not needing others to help or control you","s":"She is very {independent} and likes to do things by herself.","t":false},{"w":"inferior","p":"adj","m":"lower in quality or importance","s":"This cheap umbrella is {inferior}; it broke in the first wind.","t":true},{"w":"influence","p":"noun","m":"the power to change how others act or think","s":"My older brother has a big {influence} on what music I like.","t":true},{"w":"influenced","p":"verb","m":"had an effect on","s":"My grandmother {influenced} my love of cooking.","t":false},{"w":"inhabit","p":"verb","m":"to live in","s":"Penguins {inhabit} the icy coasts of Antarctica.","t":false},{"w":"inhale","p":"verb","m":"to breathe in","s":"The doctor asked me to {inhale} deeply while she listened to my lungs.","t":true},{"w":"inherit","p":"verb","m":"to receive from a parent or ancestor","s":"Children often {inherit} their eye color from their parents.","t":true},{"w":"inquire","p":"verb","m":"to ask about","s":"Please {inquire} at the front desk about the lost jacket.","t":false},{"w":"insist","p":"verb","m":"to say firmly that something must happen","s":"My parents {insist} that I finish homework before playing.","t":false},{"w":"inspire","p":"verb","m":"to fill someone with the wish to do something","s":"Great teachers {inspire} students to love learning.","t":false},{"w":"inspiring","p":"adj","m":"filling others with the wish to do something great","s":"Her {inspiring} speech made everyone want to help clean up the beach.","t":true},{"w":"intense","p":"adj","m":"very strong","s":"The {intense} heat made the chocolate melt.","t":false},{"w":"interpretation","p":"noun","m":"a way of explaining the meaning of something","s":"My {interpretation} of the poem is that it is about growing up.","t":true},{"w":"intrigued","p":"adj","m":"very curious and interested","s":"I was {intrigued} by the old map in the attic.","t":false},{"w":"inventive","p":"adj","m":"good at creating new things or ideas","s":"The {inventive} girl built a bird feeder out of an old bottle.","t":true},{"w":"investigate","p":"verb","m":"to look into something carefully to find the truth","s":"The detective came to {investigate} the missing jewels.","t":false},{"w":"involuntary","p":"adj","m":"done without choosing to; automatic","s":"A hiccup is {involuntary}, because you cannot decide to stop it.","t":true},{"w":"irresistible","p":"adj","m":"too strong or tempting to say no to","s":"The smell of fresh pizza was {irresistible}.","t":true},{"w":"irritable","p":"adj","m":"easily annoyed","s":"The baby gets {irritable} when he is tired.","t":false},{"w":"irritant","p":"noun","m":"something that bothers or annoys, especially the body","s":"Dust is an {irritant} that can make your nose itch and sneeze.","t":true},{"w":"jagged","p":"adj","m":"having sharp, uneven edges","s":"Be careful of the {jagged} rocks near the water.","t":false},{"w":"jealous","p":"adj","m":"unhappy because someone has what you want","s":"He felt {jealous} when his friend got the new game he wanted.","t":true},{"w":"jeer","p":"verb","m":"to shout insults or make fun of","s":"Good fans do not {jeer} at the other team.","t":false},{"w":"journey","p":"noun","m":"a trip from one place to another","s":"The {journey} across the country took five days by car.","t":false},{"w":"jubilant","p":"adj","m":"full of great joy","s":"The {jubilant} fans danced after their team won.","t":false},{"w":"keenly","p":"adv","m":"closely and with sharp attention","s":"The cat watched the bird {keenly}, not moving a whisker.","t":true},{"w":"launched","p":"verb","m":"sent off into the air or started something","s":"We {launched} the paper rocket, and it flew across the whole gym.","t":true},{"w":"lavish","p":"adj","m":"very rich, fancy, and expensive","s":"The king held a {lavish} feast with a hundred dishes.","t":false},{"w":"legacy","p":"noun","m":"something handed down or left behind for others","s":"The scientist's {legacy} lives on in the trees she helped protect.","t":true},{"w":"linger","p":"verb","m":"to stay longer than needed","s":"The smell of popcorn will {linger} in the kitchen for hours.","t":false},{"w":"loathe","p":"verb","m":"to hate very much","s":"I {loathe} the taste of burnt toast.","t":false},{"w":"lodging","p":"noun","m":"a place to stay or sleep","s":"The travelers found {lodging} at a small inn for the night.","t":true},{"w":"lofty","p":"adj","m":"very high","s":"The eagle built its nest on a {lofty} cliff.","t":false},{"w":"loyal","p":"adj","m":"faithful; always supporting someone","s":"My {loyal} dog follows me everywhere.","t":false},{"w":"lure","p":"verb","m":"to attract or tempt","s":"Fishermen use worms to {lure} fish.","t":false},{"w":"magnificent","p":"adj","m":"very beautiful and impressive","s":"The {magnificent} palace had golden doors and a hundred rooms.","t":true},{"w":"magnify","p":"verb","m":"to make something look bigger","s":"Use the lens to {magnify} the tiny bug.","t":false},{"w":"manufacturer","p":"noun","m":"a person or company that makes products","s":"The bicycle {manufacturer} built thousands of bikes in its factory each year.","t":true},{"w":"marvel","p":"verb","m":"to be filled with wonder","s":"We {marvel} at how fast the tiny ants work together.","t":false},{"w":"massive","p":"adj","m":"very large and heavy","s":"A {massive} boulder rolled down the hill.","t":false},{"w":"meadow","p":"noun","m":"a field of grass and wildflowers","s":"Cows grazed in the green {meadow}.","t":false},{"w":"meager","p":"adj","m":"very small in amount; not enough","s":"The lost hikers had only a {meager} supply of food.","t":false},{"w":"meander","p":"verb","m":"to wander slowly with many turns","s":"The river {meanders} through the valley.","t":false},{"w":"migrate","p":"verb","m":"to move from one place to another with the seasons","s":"Many birds {migrate} south for the winter.","t":false},{"w":"miraculously","p":"adv","m":"in an amazing way that seems impossible","s":"{Miraculously}, the glass fell off the table and did not break.","t":true},{"w":"mischievous","p":"adj","m":"playfully naughty; likely to cause small trouble","s":"The {mischievous} puppy hid my sock and wagged its tail when I looked for it.","t":true},{"w":"mock","p":"verb","m":"to make fun of by copying","s":"It is unkind to {mock} the way someone talks.","t":true},{"w":"modest","p":"adj","m":"not bragging about yourself; also small or simple","s":"She was {modest} about her prize and didn't brag.","t":false},{"w":"moist","p":"adj","m":"slightly wet","s":"The cake was soft and {moist}.","t":false},{"w":"moreover","p":"adv","m":"in addition; also","s":"The hotel was close to the beach; {moreover}, it had a free pool.","t":true},{"w":"mournful","p":"adj","m":"very sad","s":"The dog gave a {mournful} howl when we left.","t":false},{"w":"murky","p":"adj","m":"dark and dirty; hard to see through","s":"We couldn't see the fish in the {murky} pond.","t":false},{"w":"muttered","p":"verb","m":"spoke quietly and unclearly, often in complaint","s":"He {muttered} something under his breath as he cleaned his room.","t":true},{"w":"mysterious","p":"adj","m":"strange and hard to explain","s":"A {mysterious} light flickered in the empty house.","t":true},{"w":"necessity","p":"noun","m":"something that is needed","s":"A warm coat is a {necessity} in the snowy mountains.","t":true},{"w":"nervous","p":"adj","m":"worried or afraid","s":"I was {nervous} before my first swim meet.","t":false},{"w":"neutral","p":"adj","m":"not taking any side","s":"The referee must stay {neutral} and not help either team.","t":true},{"w":"nimble","p":"adj","m":"quick and light in movement","s":"The {nimble} squirrel leaped from branch to branch.","t":false},{"w":"noteworthy","p":"adj","m":"interesting or important enough to notice","s":"Nothing {noteworthy} happened all morning, so I had no news to share at dinner.","t":true},{"w":"nourish","p":"verb","m":"to feed so something can grow healthy","s":"Rain and sunshine {nourish} the plants in the garden.","t":false},{"w":"novice","p":"noun","m":"a beginner","s":"As a {novice} skier, I stayed on the easy slopes.","t":false},{"w":"nuisance","p":"noun","m":"something or someone annoying","s":"The buzzing fly was a {nuisance} during dinner.","t":false},{"w":"numerous","p":"adj","m":"very many","s":"There were {numerous} stars in the clear night sky.","t":false},{"w":"nutrient","p":"noun","m":"something in food that helps living things grow","s":"Calcium is a {nutrient} in milk that helps build strong bones.","t":true},{"w":"obedient","p":"adj","m":"willing to follow orders","s":"The {obedient} dog sat as soon as I told it to.","t":false},{"w":"observe","p":"verb","m":"to watch carefully","s":"Scientists {observe} animals to learn about their habits.","t":false},{"w":"obstacle","p":"noun","m":"something that blocks the way or makes progress hard","s":"A fallen tree was an {obstacle} on the hiking trail.","t":true},{"w":"obstinate","p":"adj","m":"stubborn; refusing to change","s":"The {obstinate} child would not put on his coat.","t":false},{"w":"obvious","p":"adj","m":"easy to see or understand","s":"It was {obvious} she was happy because she was smiling.","t":false},{"w":"occasionally","p":"adv","m":"sometimes, but not often","s":"We {occasionally} eat out at a restaurant, maybe once a month.","t":false},{"w":"occur","p":"verb","m":"to happen","s":"Earthquakes {occur} when large pieces of the earth move.","t":true},{"w":"ominous","p":"adj","m":"seeming to warn that something bad will happen","s":"{Ominous} dark clouds gathered before the storm.","t":false},{"w":"opponent","p":"noun","m":"someone you play or fight against","s":"My tennis {opponent} served the ball very fast.","t":false},{"w":"oppose","p":"verb","m":"to be against","s":"Many people {oppose} the plan to close the park.","t":false},{"w":"oppressed","p":"adj","m":"treated in a cruel, unfair way by those in power","s":"The {oppressed} workers had no say in how they were treated.","t":true},{"w":"oppressor","p":"noun","m":"someone who treats others cruelly and unfairly","s":"The people finally stood up to their {oppressor}.","t":true},{"w":"ordinary","p":"adj","m":"normal; not special","s":"It was just an {ordinary} Tuesday with nothing exciting.","t":false},{"w":"originated","p":"verb","m":"began or came from","s":"Pizza {originated} in Italy hundreds of years ago.","t":true},{"w":"outraged","p":"adj","m":"extremely angry and shocked","s":"The town was {outraged} when the park was closed.","t":false},{"w":"overwhelmed","p":"adj","m":"feeling like something is too much to handle","s":"She felt {overwhelmed} by all the homework due on the same day.","t":true},{"w":"parapet","p":"noun","m":"a low wall along the edge of a bridge, roof, or balcony","s":"We leaned on the stone {parapet} of the bridge to look at the river below.","t":true},{"w":"parody","p":"noun","m":"a funny imitation of someone or something","s":"The kids performed a {parody} of a cooking show, using mud pies.","t":true},{"w":"passion","p":"noun","m":"a very strong love for something","s":"Maria has a {passion} for painting and draws every day.","t":true},{"w":"peaceful","p":"adj","m":"calm and quiet","s":"The lake was {peaceful} early in the morning.","t":true},{"w":"peculiar","p":"adj","m":"strange or unusual","s":"The soup had a {peculiar} taste, like bananas and pepper.","t":false},{"w":"perish","p":"verb","m":"to die","s":"Plants will {perish} without water.","t":false},{"w":"perplexed","p":"adj","m":"puzzled and confused","s":"The {perplexed} student stared at the tricky question.","t":false},{"w":"persevere","p":"verb","m":"to keep trying even when it is hard","s":"If you {persevere}, you will learn to ride the bike.","t":false},{"w":"persuade","p":"verb","m":"to convince someone to do or believe something","s":"I tried to {persuade} my parents to let me get a puppy.","t":false},{"w":"pesky","p":"adj","m":"annoying","s":"The {pesky} mosquitoes kept biting us.","t":false},{"w":"pioneer","p":"noun","m":"one of the first people to do something new","s":"She was a {pioneer} in space travel, flying before most women could.","t":true},{"w":"plead","p":"verb","m":"to beg in an emotional way","s":"The children {plead} with their mom for five more minutes at the park.","t":false},{"w":"plentiful","p":"adj","m":"more than enough","s":"Apples are {plentiful} in the fall.","t":false},{"w":"plump","p":"adj","m":"nicely round and full","s":"The {plump} tomatoes were ready to pick.","t":false},{"w":"plunge","p":"verb","m":"to dive or fall suddenly","s":"The divers {plunge} into the cold water.","t":false},{"w":"poised","p":"adj","m":"calm and ready","s":"The cat was {poised} to pounce on the toy.","t":false},{"w":"ponder","p":"verb","m":"to think carefully about something","s":"I need to {ponder} which book to choose for my report.","t":false},{"w":"precious","p":"adj","m":"very valuable or dear","s":"Water is {precious} in the desert, so travelers never waste a drop.","t":true},{"w":"precise","p":"adj","m":"exact and accurate","s":"The recipe needs {precise} measurements, not guesses.","t":false},{"w":"predict","p":"verb","m":"to say what will happen in the future","s":"Can you {predict} how the story will end?","t":false},{"w":"preserved","p":"verb","m":"kept safe from harm or change","s":"The old letters were {preserved} in a special box at the museum.","t":true},{"w":"prevail","p":"verb","m":"to win or succeed in the end","s":"Good will {prevail} over evil in the fairy tale.","t":false},{"w":"previous","p":"adj","m":"coming before","s":"In the {previous} chapter, the hero lost his map.","t":false},{"w":"prohibit","p":"verb","m":"to forbid by rule or law","s":"The rules {prohibit} dogs on the beach.","t":false},{"w":"prompt","p":"adj","m":"done quickly or on time","s":"Thank you for your {prompt} reply to my letter.","t":false},{"w":"prop","p":"noun","m":"an object used by an actor or performer","s":"The magician's main {prop} was a tall black hat.","t":true},{"w":"prosecuted","p":"verb","m":"taken to court and punished by law","s":"Anyone caught stealing from the store will be {prosecuted}.","t":true},{"w":"prosper","p":"verb","m":"to be successful and do well","s":"The little bakery began to {prosper} and opened a second shop.","t":false},{"w":"protective","p":"adj","m":"keeping safe from harm","s":"Wear {protective} goggles when you work with the saw.","t":true},{"w":"protest","p":"noun","m":"an action or statement against something","s":"The students held a {protest} against closing the library.","t":true},{"w":"protested","p":"verb","m":"said strongly that you disagree","s":"\"That's not fair!\" Sam {protested} when he was told to go to bed.","t":true},{"w":"pummeled","p":"verb","m":"hit or pounded again and again","s":"The heavy rain {pummeled} the roof all night long.","t":true},{"w":"punctual","p":"adj","m":"on time","s":"Be {punctual}; the bus leaves at exactly eight.","t":false},{"w":"puny","p":"adj","m":"small and weak","s":"The {puny} kitten was the smallest of the litter.","t":false},{"w":"pursue","p":"verb","m":"to chase or follow","s":"The police {pursue} the getaway car.","t":false},{"w":"pushy","p":"adj","m":"forcing others to do what you want","s":"The {pushy} salesman would not let us leave without buying something.","t":true},{"w":"quarrel","p":"noun","m":"an angry argument","s":"The brothers had a {quarrel} over who got the last cookie.","t":false},{"w":"quiver","p":"noun","m":"a case for carrying arrows","s":"The archer reached into the {quiver} on her back and pulled out an arrow.","t":true},{"w":"radiant","p":"adj","m":"shining brightly; glowing with happiness","s":"Her face was {radiant} when she won the award.","t":false},{"w":"rapid","p":"adj","m":"very fast","s":"The {rapid} river carried our raft downstream quickly.","t":false},{"w":"ravenous","p":"adj","m":"extremely hungry","s":"The {ravenous} wolf searched for food.","t":false},{"w":"reassuring","p":"adj","m":"making someone feel less worried","s":"The nurse gave me a {reassuring} smile before the shot.","t":true},{"w":"rebellious","p":"adj","m":"refusing to obey rules or people in charge","s":"The {rebellious} teenager painted his room bright orange without asking.","t":true},{"w":"recall","p":"verb","m":"to remember","s":"Can you {recall} the name of your first teacher?","t":false},{"w":"recede","p":"verb","m":"to move back or away","s":"After the storm, the flood waters began to {recede} from the street.","t":true},{"w":"reckless","p":"adj","m":"careless about danger","s":"The {reckless} driver sped through the red light.","t":false},{"w":"reflex","p":"noun","m":"an action the body does automatically, without thinking","s":"Blinking when something flies at your eyes is a {reflex}.","t":true},{"w":"rejoice","p":"verb","m":"to feel or show great joy","s":"The villagers {rejoice} when the rain finally comes.","t":false},{"w":"reliable","p":"adj","m":"able to be trusted to work well","s":"Our old car is {reliable}; it has never broken down.","t":true},{"w":"reluctant","p":"adj","m":"not wanting to do something","s":"He was {reluctant} to jump into the cold lake.","t":false},{"w":"remarkable","p":"adj","m":"worth noticing; unusual and special","s":"It was {remarkable} that the tiny dog could jump so high.","t":true},{"w":"remonstrated","p":"verb","m":"protested or complained strongly","s":"\"Do not run in the hall!\" the teacher {remonstrated}.","t":true},{"w":"remote","p":"adj","m":"far away from other places","s":"They live on a {remote} island with no stores.","t":false},{"w":"replenish","p":"verb","m":"to fill up again","s":"We need to {replenish} the bird feeder each week.","t":false},{"w":"rescue","p":"verb","m":"to save from danger","s":"The lifeguard swam out to {rescue} the swimmer.","t":false},{"w":"resemble","p":"verb","m":"to look like","s":"Puppies often {resemble} their parents.","t":false},{"w":"resistance","p":"noun","m":"the act of fighting against something","s":"The villagers showed {resistance} to the plan to cut down their forest.","t":true},{"w":"resistant","p":"adj","m":"able to stop or not be harmed by something","s":"This jacket is {resistant} to water, so I stay dry in the rain.","t":true},{"w":"resourceful","p":"adj","m":"good at finding clever ways to solve problems","s":"The {resourceful} camper made a spoon out of a stick.","t":false},{"w":"respond","p":"verb","m":"to answer or react","s":"Please {respond} to the invitation by Friday.","t":false},{"w":"restless","p":"adj","m":"unable to stay still or calm","s":"The {restless} kids wiggled in their seats during the long movie.","t":true},{"w":"retreating","p":"verb","m":"moving back or away","s":"The soldiers were {retreating} to the hills after the long battle.","t":true},{"w":"revive","p":"verb","m":"to bring back to life or energy","s":"A cold drink will {revive} you after the hot hike.","t":false},{"w":"rhythmic","p":"adj","m":"having a steady, repeated beat","s":"The {rhythmic} sound of the waves helped me fall asleep.","t":true},{"w":"rigid","p":"adj","m":"stiff and not able to bend","s":"The frozen towel was {rigid} as a board.","t":false},{"w":"rowdy","p":"adj","m":"noisy and rough","s":"The {rowdy} crowd shouted and stomped.","t":false},{"w":"rugged","p":"adj","m":"rough and uneven","s":"The {rugged} mountain path was covered in rocks.","t":false},{"w":"sallied","p":"verb","m":"set out or went forth, often on an adventure","s":"The explorer {sallied} forth at dawn to search for the hidden cave.","t":true},{"w":"saunter","p":"verb","m":"to walk in a slow, relaxed way","s":"The cat likes to {saunter} across the yard.","t":false},{"w":"scarce","p":"adj","m":"hard to find; not enough","s":"Food was {scarce} during the long winter.","t":false},{"w":"scenic","p":"adj","m":"having beautiful views of nature","s":"We took the {scenic} road along the coast.","t":true},{"w":"scold","p":"verb","m":"to speak angrily to someone who did wrong","s":"Mom will {scold} us if we track mud on the carpet.","t":false},{"w":"scorching","p":"adj","m":"extremely hot","s":"The {scorching} sand burned our feet.","t":false},{"w":"scrumptious","p":"adj","m":"delicious","s":"Grandma makes {scrumptious} apple pie.","t":false},{"w":"scurry","p":"verb","m":"to move quickly with short steps","s":"Mice {scurry} across the floor when the lights go on.","t":false},{"w":"seamstress","p":"noun","m":"a woman who sews clothes for a job","s":"The {seamstress} fixed the torn hem of my dress.","t":true},{"w":"secretive","p":"adj","m":"hiding things from others","s":"He was {secretive} about the gift and would not tell anyone.","t":true},{"w":"seldom","p":"adv","m":"rarely; not often","s":"It {seldom} snows in Florida.","t":false},{"w":"selfish","p":"adj","m":"caring only about yourself","s":"It was {selfish} of him to eat all the cookies without sharing.","t":true},{"w":"sensor","p":"noun","m":"a device or body part that detects something","s":"The door has a {sensor} that opens it when someone walks near.","t":true},{"w":"serene","p":"adj","m":"calm and peaceful","s":"The lake was {serene} with no wind at all.","t":false},{"w":"serpent","p":"noun","m":"a large snake","s":"In the old tale, a giant {serpent} coiled around the castle tower.","t":true},{"w":"shabby","p":"adj","m":"old and worn out","s":"He wore a {shabby} coat with holes in the elbows.","t":false},{"w":"shatter","p":"verb","m":"to break into many pieces","s":"The glass will {shatter} if you drop it.","t":false},{"w":"shimmer","p":"verb","m":"to shine with a soft, flickering light","s":"The lake seemed to {shimmer} in the moonlight.","t":false},{"w":"shrewd","p":"adj","m":"clever and sharp in judging things","s":"The {shrewd} shopper always found the best deals.","t":false},{"w":"shriek","p":"verb","m":"to scream in a high voice","s":"The kids {shriek} with joy on the roller coaster.","t":false},{"w":"shutters","p":"noun","m":"covers on the outside of a window that open and close","s":"We closed the {shutters} to keep out the afternoon sun.","t":true},{"w":"sincere","p":"adj","m":"honest and meaning what you say","s":"Her apology was {sincere}, so I forgave her.","t":false},{"w":"skeptical","p":"adj","m":"doubting that something is true","s":"I was {skeptical} when he said his dog could talk.","t":false},{"w":"slanted","p":"adj","m":"sloping; not level","s":"The {slanted} roof lets the rain run off easily.","t":true},{"w":"sluggish","p":"adj","m":"moving slowly; without energy","s":"I feel {sluggish} when I stay up too late.","t":false},{"w":"slumped","p":"verb","m":"sank or fell down heavily, often from tiredness or sadness","s":"After losing the game, he {slumped} onto the bench.","t":true},{"w":"sly","p":"adj","m":"sneaky and clever","s":"The {sly} cat waited quietly to catch the mouse.","t":false},{"w":"sneaky","p":"adj","m":"doing things secretly to trick others","s":"The {sneaky} fox crept into the henhouse at night.","t":true},{"w":"snug","p":"adj","m":"warm, cozy, and comfortable","s":"The kitten was {snug} in its basket by the fire.","t":true},{"w":"soar","p":"verb","m":"to fly high in the air","s":"Eagles {soar} above the mountains.","t":false},{"w":"solidarity","p":"noun","m":"standing together and supporting each other","s":"The students wore blue shirts in {solidarity} with their sick classmate.","t":true},{"w":"solitary","p":"adj","m":"alone; by itself","s":"A {solitary} tree stood in the middle of the field.","t":false},{"w":"spacious","p":"adj","m":"having lots of room","s":"The new house has a {spacious} kitchen.","t":false},{"w":"sparkling","p":"adj","m":"shining with tiny flashes of light","s":"The {sparkling} river reflected the sun.","t":false},{"w":"sparse","p":"adj","m":"thinly spread out; few","s":"Trees are {sparse} in the desert.","t":false},{"w":"spectacular","p":"adj","m":"amazing to see","s":"The view from the top of the mountain was {spectacular}.","t":false},{"w":"splendid","p":"adj","m":"wonderful; very fine","s":"We had a {splendid} time at the fair.","t":false},{"w":"sprint","p":"verb","m":"to run very fast for a short distance","s":"I had to {sprint} to catch the bus.","t":false},{"w":"squander","p":"verb","m":"to waste","s":"Don't {squander} your allowance on candy.","t":false},{"w":"stagger","p":"verb","m":"to walk unsteadily, almost falling","s":"The tired hikers began to {stagger} up the last hill.","t":false},{"w":"startled","p":"adj","m":"suddenly surprised or frightened","s":"The {startled} deer leaped into the woods.","t":false},{"w":"statistics","p":"noun","m":"facts shown as numbers","s":"The {statistics} show that more people ride bikes in summer.","t":true},{"w":"stern","p":"adj","m":"strict and serious","s":"The principal gave us a {stern} look.","t":false},{"w":"sternly","p":"adv","m":"in a strict, serious way","s":"The coach looked at us {sternly} when we came late to practice.","t":true},{"w":"stimulate","p":"verb","m":"to cause something to grow or become active","s":"Puzzles {stimulate} your brain to think in new ways.","t":true},{"w":"strict","p":"adj","m":"making people follow rules exactly","s":"Our {strict} coach makes us run laps if we are late.","t":true},{"w":"stroll","p":"verb","m":"to walk slowly for pleasure","s":"Let's {stroll} along the beach after dinner.","t":false},{"w":"stubborn","p":"adj","m":"refusing to change your mind","s":"The {stubborn} mule would not move, no matter how we pulled.","t":true},{"w":"sturdy","p":"adj","m":"strong and solid","s":"We sat on the {sturdy} wooden bench.","t":false},{"w":"sufficient","p":"adj","m":"enough","s":"We have {sufficient} food for the whole camping trip.","t":false},{"w":"summit","p":"noun","m":"the top of a mountain","s":"The climbers cheered when they reached the {summit}.","t":false},{"w":"superb","p":"adj","m":"excellent","s":"The chef cooked a {superb} meal.","t":false},{"w":"surplus","p":"noun","m":"an amount extra beyond what is needed","s":"The farm had a {surplus} of apples, so they gave some away.","t":false},{"w":"suspicious","p":"adj","m":"feeling that something is wrong; not trusting","s":"The guard grew {suspicious} of the man in the dark glasses.","t":false},{"w":"swift","p":"adj","m":"very fast","s":"The {swift} cheetah caught up to the gazelle.","t":false},{"w":"symbol","p":"noun","m":"a sign or object that stands for something else","s":"The dove is a {symbol} of peace.","t":true},{"w":"tattered","p":"adj","m":"old and torn","s":"The pirate's flag was {tattered} from years at sea.","t":false},{"w":"tedious","p":"adj","m":"long and boring","s":"Sorting thousands of buttons was a {tedious} job.","t":false},{"w":"tender","p":"adj","m":"gentle and kind; also soft","s":"She gave the injured bird a {tender} pat.","t":false},{"w":"tense","p":"adj","m":"nervous and unable to relax","s":"Everyone was {tense} as the last seconds of the game ticked by.","t":true},{"w":"terrified","p":"adj","m":"extremely frightened","s":"The kitten was {terrified} of the thunder and hid under the bed.","t":true},{"w":"thaw","p":"verb","m":"to melt or become unfrozen","s":"Leave the frozen chicken out so it can {thaw} before dinner.","t":true},{"w":"thrifty","p":"adj","m":"careful with money","s":"My {thrifty} aunt saves coupons for everything.","t":false},{"w":"thrilled","p":"adj","m":"very excited and happy","s":"I was {thrilled} to get a new bike for my birthday.","t":false},{"w":"thrive","p":"verb","m":"to grow strong and healthy","s":"Cactuses {thrive} in hot, dry places.","t":false},{"w":"timid","p":"adj","m":"shy and easily frightened","s":"The {timid} rabbit hid when it heard footsteps.","t":false},{"w":"timidly","p":"adv","m":"in a shy or nervous way","s":"The new student raised her hand {timidly} to ask a question.","t":true},{"w":"toil","p":"verb","m":"to work very hard","s":"The workers {toil} in the fields from sunrise to sunset.","t":false},{"w":"tranquil","p":"adj","m":"quiet and calm","s":"We spent a {tranquil} afternoon fishing by the pond.","t":false},{"w":"transform","p":"verb","m":"to change completely","s":"A caterpillar will {transform} into a butterfly.","t":false},{"w":"treacherous","p":"adj","m":"dangerous, often in a hidden way","s":"The icy road was {treacherous}.","t":false},{"w":"tremble","p":"verb","m":"to shake because of fear, cold, or excitement","s":"My hands {tremble} when I'm nervous.","t":false},{"w":"trend","p":"noun","m":"a general direction in which something is changing","s":"There is a {trend} of more kids riding scooters to school.","t":true},{"w":"trespasser","p":"noun","m":"someone who goes onto another's property without permission","s":"The sign warned that any {trespasser} on the farm would be reported.","t":true},{"w":"triumph","p":"noun","m":"a great victory or success","s":"Winning the spelling bee was a {triumph} for Maya.","t":false},{"w":"trudge","p":"verb","m":"to walk slowly and heavily","s":"We had to {trudge} through deep snow to get home.","t":false},{"w":"unanimous","p":"adj","m":"agreed on by everyone","s":"The vote was {unanimous}; every student chose pizza.","t":false},{"w":"unbearable","p":"adj","m":"too much to put up with","s":"The noise from the drill was {unbearable}.","t":false},{"w":"uneasy","p":"adj","m":"worried and uncomfortable","s":"I felt {uneasy} walking alone down the dark street.","t":true},{"w":"unique","p":"adj","m":"one of a kind; unlike anything else","s":"Every snowflake is {unique}, with its own special pattern.","t":true},{"w":"unrestricted","p":"adj","m":"without limits or rules","s":"Visitors had {unrestricted} access to the park, so they could go anywhere.","t":true},{"w":"unruly","p":"adj","m":"hard to control","s":"The {unruly} class would not sit down.","t":false},{"w":"urgent","p":"adj","m":"needing attention right away","s":"The doctor got an {urgent} call and rushed to the hospital.","t":false},{"w":"vacant","p":"adj","m":"empty; not being used","s":"The {vacant} house had no furniture inside.","t":false},{"w":"vain","p":"adj","m":"too proud of your looks","s":"The {vain} king spent hours looking in the mirror.","t":false},{"w":"valiant","p":"adj","m":"very brave and determined","s":"The {valiant} firefighters worked all night to save the town.","t":false},{"w":"valor","p":"noun","m":"great bravery, especially in danger","s":"The knight was praised for his {valor} in protecting the village.","t":true},{"w":"vanish","p":"verb","m":"to disappear suddenly","s":"The magician made the coin {vanish}.","t":false},{"w":"vast","p":"adj","m":"very large in size or amount","s":"The desert was so {vast} that we drove for hours without seeing a town.","t":true},{"w":"venture","p":"verb","m":"to go somewhere new or risky","s":"We decided to {venture} into the dark cave.","t":false},{"w":"verify","p":"verb","m":"to check that something is true","s":"Please {verify} your answer by checking it again.","t":false},{"w":"vibrant","p":"adj","m":"bright and full of life","s":"The market was full of {vibrant} colors.","t":false},{"w":"vicious","p":"adj","m":"cruel and dangerous","s":"The {vicious} dog snapped at anyone near the gate.","t":false},{"w":"vigilant","p":"adj","m":"watchful and alert for danger","s":"The guard stayed {vigilant} all night.","t":false},{"w":"vivid","p":"adj","m":"very bright, clear, or lifelike","s":"I had a {vivid} dream about flying over the city.","t":false},{"w":"wander","p":"verb","m":"to move around without a plan","s":"We like to {wander} through the old streets of the town.","t":false},{"w":"wary","p":"adj","m":"careful because something might be dangerous","s":"The deer was {wary} of the strange noise.","t":false},{"w":"weary","p":"adj","m":"very tired","s":"The {weary} travelers rested after their long trip.","t":false},{"w":"wept","p":"verb","m":"cried","s":"She {wept} when her best friend moved far away.","t":true},{"w":"whinnied","p":"verb","m":"made the soft, high sound of a horse","s":"The horse {whinnied} happily when it saw the farmer with a carrot.","t":true},{"w":"wholesome","p":"adj","m":"good for your health or character","s":"Oatmeal is a {wholesome} breakfast.","t":false},{"w":"wicked","p":"adj","m":"evil or very bad","s":"The {wicked} witch cast a spell on the princess.","t":false},{"w":"wilted","p":"adj","m":"drooping because of lack of water","s":"The {wilted} flowers perked up after we watered them.","t":false},{"w":"wince","p":"verb","m":"to make a quick face because of pain","s":"I {wince} when I get a shot.","t":false},{"w":"witty","p":"adj","m":"clever and funny with words","s":"Our {witty} teacher always makes us laugh.","t":false},{"w":"wobbly","p":"adj","m":"shaky and unsteady","s":"The table was {wobbly} because one leg was short.","t":false},{"w":"wrath","p":"noun","m":"great anger","s":"The children feared the giant's {wrath}.","t":false},{"w":"yearn","p":"verb","m":"to want something very much","s":"Sailors at sea often {yearn} for home.","t":false},{"w":"yield","p":"verb","m":"to give way or produce","s":"Drivers must {yield} to people crossing the street.","t":false}];
+const SIZE=25;
+const STOP=new Set('a an the of to or and in on for with by from at as is it be that this your you yourself someone something somewhere not no very too more most than one ones who what when which way also often being make makes made have has having into out about like just all any some other others each things thing over really able go goes going get gets do does done used use using kind kinds sort'.split(' '));
+const SYN=[['large','huge','big','enormous','giant','size'],['small','tiny','little'],['happy','joy','joyful','pleased','cheerful','glad','satisfied'],['sad','sorrow','unhappy','gloomy','dreary'],['angry','anger','furious'],['afraid','fear','frightened','scared','frightening','fearful'],['brave','bravery','bravely','courage','bold'],['tired','tiredness','sleepy'],['worried','worry','nervous','anxious'],['fast','quick','quickly','speed','rapid','hurry','suddenly','sudden'],['slow','slowly'],['shy','shyly'],['trick','tricked','tricking','sneaky','secretly','hide','hidden','hiding'],['clever','smart'],['calm','peaceful','quiet','quietly','relaxed'],['wet'],['cold'],['hot'],['strong','strength','solid'],['weak'],['stop'],['eat','ate','food','hungry','delicious','chew'],['look','see','watch','watching','view','notice','attention'],['funny','laugh','laughed'],['bright','shining','shine','glowing','light'],['break','broken','broke'],['enough','plentiful','plenty'],['danger','dangerous'],['careful','carefully'],['surprised','surprise','amazing','amazement','wonder'],['strange','unusual'],['complain','complained','protest','disagree','argument','disagreement','fight'],['proud','brag','bragging','better'],['help','helps','helping'],['important','necessary','needed','need'],['kind','caring','gentle','thoughtful'],['true','real','truth','honest'],['understand','confused','puzzled'],['walk','walking','run','running'],['beautiful','pretty'],['stubborn'],['rude'],['old'],['lucky'],['strict','serious'],['excited','excitement','energy','eager','interest','interested','curious'],['cry','cried','scream'],['love','dear'],['work','hard','hardworking']];
+const synOf=new Map();SYN.forEach((g,i)=>g.forEach(w=>synOf.set(w,'#'+i)));
+const keyset=t=>{const s=new Set();t.toLowerCase().replace(/[^a-z\- ]/g,' ').split(/\s+/).forEach(w=>{if(!w||STOP.has(w)||w.length<3)return;s.add(synOf.get(w)||w.slice(0,5))});return s};
+W.forEach((x,i)=>{x.i=i;x.k=keyset(x.m+' '+x.w);x.f=x.p==='verb'?(x.m.startsWith('to ')?'vb':'vp'):x.p});
+const clash=(a,b)=>{for(const k of a.k)if(b.k.has(k))return true;return a.w.slice(0,5)===b.w.slice(0,5)};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const POSN={adj:'adjective',verb:'verb',noun:'noun',adv:'adverb'};
+const $=id=>document.getElementById(id);
+
+let S={drill:1,pool:'all',set:0};let P={};
+try{P=JSON.parse(localStorage.getItem('iseeVocabP')||'{}')}catch(e){P={}}
+try{Object.assign(S,JSON.parse(localStorage.getItem('iseeVocabS')||'{}'))}catch(e){}
+// older saves have no "last result": treat more rights than wrongs as right
+for(const k in P){const r=P[k];if(r.l===undefined)r.l=r.c>r.x?1:0}
+const save=()=>{try{localStorage.setItem('iseeVocabP',JSON.stringify(P));localStorage.setItem('iseeVocabS',JSON.stringify({drill:S.drill,pool:S.pool,set:S.set,say:!!S.say}))}catch(e){}};
+const R=(w,d=S.drill)=>P[d+':'+w];
+const isBad=x=>{const r=R(x.w);return !!r&&r.l===0};
+const poolList=()=>S.pool==='test'?W.filter(x=>x.t):S.pool==='miss'?W.filter(isBad):W;
+const sets=()=>{const L=poolList(),out=[];for(let i=0;i<L.length;i+=SIZE)out.push(L.slice(i,i+SIZE));return out};
+
+let run=null; // {q:[{x,si}],i,ok,bad,answered,choice,opts}
+
+// ---- sync: shared progress in the artifact's database, with an offline outbox
+const docId=k=>{const [d,w]=k.split(':');return 'd'+d+'__'+w.replace(/[^A-Za-z0-9_.~-]/g,'-')};
+let OUT={};try{OUT=JSON.parse(localStorage.getItem('iseeVocabOut')||'{}')}catch(e){OUT={}}
+const saveOut=()=>{try{localStorage.setItem('iseeVocabOut',JSON.stringify(OUT))}catch(e){}};
+let lastOk=0,lastErr='',lastSeen=0,dbState='starting';
+let DB=null,sync='local',flushing=false,retryT=null,firstLive={1:false,2:false,3:false},pushedOld=false;
+const allLive=()=>firstLive[1]&&firstLive[2]&&firstLive[3];
+function setSync(s){if(sync===s)return;sync=s;tracker()}
+function queue(key){const r=P[key];OUT[docId(key)]={k:key,d:+key.split(':')[0],w:key.split(':')[1],c:r.c,x:r.x,l:r.l,at:r.at||1};saveOut();flush()}
+// a write that never answers must not block every later write
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),ms))]);
+async function flush(){
+  if(!DB||flushing)return;const ids=Object.keys(OUT);if(!ids.length){if(sync!=='readonly')setSync(allLive()?'synced':'loading');return}
+  flushing=true;if(sync!=='readonly')setSync('saving');
+  try{
+    for(const id of ids){const rec=OUT[id];if(!rec)continue;
+      await withTimeout(DB.collection('marks').doc(id).set({d:rec.d,w:rec.w,c:rec.c,x:rec.x,l:rec.l,at:rec.at}),15000);
+      if(OUT[id]===rec){delete OUT[id];saveOut()}lastOk=Date.now();lastErr='';
+      if(sync==='readonly')setSync('saving');}
+    flushing=false;setSync('synced');if(Object.keys(OUT).length)flush();
+  }catch(e){flushing=false;clearTimeout(retryT);lastErr=(e&&e.code)||String(e);
+    if(e&&(e.code==='invalid_argument'||e.code==='not_granted'||e.code==='revoked')){setSync('readonly');retryT=setTimeout(flush,120000);return}
+    if(e&&e.code==='quota_exceeded'){setSync('full');return}
+    setSync('offline');retryT=setTimeout(flush,15000+Math.random()*5000)}
+}
+// also push waiting answers on Stop, when the app is hidden or closed, and every 30 s while any are waiting
+setInterval(()=>{if(Object.keys(OUT).length)flush()},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+addEventListener('pagehide',()=>flush());
+function merge(snap,d){
+  let changed=false;if(!snap.metadata.fromCache)lastSeen=Date.now();
+  for(const doc of snap.docs){const v=doc.data();if(!v||typeof v.w!=='string'||+v.d!==d)continue;
+    const key=d+':'+v.w;if(!W.some(x=>x.w===v.w))continue;
+    if(OUT[docId(key)])continue; // our unsent answer is newer
+    const loc=P[key],at=+v.at||0;
+    if(!loc||at>=(loc.at||0)){const n={c:+v.c||0,x:+v.x||0,l:v.l?1:0,at};if(!loc||loc.c!==n.c||loc.x!==n.x||loc.l!==n.l||loc.at!==n.at){P[key]=n;changed=true}}
+  }
+  if(!snap.metadata.fromCache&&!firstLive[d]){firstLive[d]=true;
+    // first time online: send answers saved only on this device
+    const have=new Set(snap.docs.map(x=>x.id));
+    for(const key in P)if(+key.split(':')[0]===d&&!have.has(docId(key))&&!OUT[docId(key)])queue(key);
+  }
+  if(changed){save();tracker();grid()}
+  if(allLive()&&!Object.keys(OUT).length&&sync==='loading')setSync('synced');
+}
+(async()=>{
+  try{if(!window.claude||!claude.use){dbState='no claude runtime';return}DB=await claude.use('db')}catch(e){DB=null}
+  if(!DB){dbState='not available in this view';setSync('local');tracker();return}
+  dbState='connected';
+  setSync('loading');
+  const tm=setTimeout(()=>{if(!(allLive()))setSync('offline')},10000);
+  try{DB.doc('meta/tips').onSnapshot(s=>{if(s.exists)mergeTips(s.data())},()=>{})}catch(e){}
+  [1,2,3].forEach(d=>{
+    DB.collection('marks').where('d','==',d).limit(1000).onSnapshot(s=>{merge(s,d);if(allLive())clearTimeout(tm)},e=>{clearTimeout(tm);lastErr='listen: '+((e&&e.code)||e);setSync(e&&e.code==='revoked'?'local':'offline')});
+  });
+  flush();
+  // pull the latest right away when the page comes back to the front, and every 8 s while it is open,
+  // so answers from another device show up quickly even where live updates are slow
+  const pull=async()=>{if(document.visibilityState!=='visible')return;
+    for(const d of [1,2,3]){try{const s=await withTimeout(DB.collection('marks').where('d','==',d).limit(1000).get(),10000);merge(s,d)}catch(e){}}};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){pull();flush()}});
+  addEventListener('focus',()=>{pull();flush()});addEventListener('pageshow',()=>{pull();flush()});
+  setInterval(pull,8000);
+})();
+addEventListener('online',()=>{flush()});
+
+
+// ---- voice: read the meaning aloud, then move on by itself
+let mute=false;try{mute=localStorage.getItem('iseeVocabMute')==='1'}catch(e){}
+const synth=window.speechSynthesis;let voice=null;
+function pickVoice(){if(!synth)return;const vs=synth.getVoices().filter(v=>/^en/i.test(v.lang));if(!vs.length)return;
+  const sc=v=>(/en[-_]IN/i.test(v.lang)?40:0)+(/premium|enhanced|natural|neural/i.test(v.name)?20:0)+(/en[-_](US|GB)/i.test(v.lang)?5:0)-(/compact|novelty|bells|bubbles|whisper|zarvox|trinoids|bad news|good news|organ|jester|cellos|albert|boing/i.test(v.name)?50:0);
+  voice=vs.sort((a,b)=>sc(b)-sc(a))[0]}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+let tok=0,autoT=null,pollT=null;
+// ---- recorded voice (ElevenLabs clips saved with the page); the device voice is only a backup
+const AUD=new Audio();AUD.preload='auto';let audSeq=0;
+// clips are bundled one file per 25 words (audio/set0.json ... set19.json) plus audio/common.json for letters and phrases
+const C={word:x=>'w/'+x.w,mean:x=>'m/'+x.w,sent:x=>'s/'+x.w,letter:c=>'l/'+c,ph:k=>'p/'+k};
+const WI=new Map(W.map((x,i)=>[x.w,i])),PACK=new Map(),URLS=new Map();
+const packOf=k=>/^[lp]\//.test(k)?'common':'set'+Math.floor((WI.get(k.slice(2))||0)/25);
+function loadPack(n){if(!PACK.has(n))PACK.set(n,fetch('audio/'+n+'.json').then(r=>{if(!r.ok)throw new Error('pack');return r.json()}).catch(e=>{PACK.delete(n);throw e}));return PACK.get(n)}
+async function urlFor(k){if(URLS.has(k))return URLS.get(k);const pk=await loadPack(packOf(k));const s=pk[k];if(!s)throw new Error('clip');
+  const bin=atob(s),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  const u=URL.createObjectURL(new Blob([u8],{type:'audio/mpeg'}));URLS.set(k,u);return u}
+const prefetch=x=>{loadPack(packOf('w/'+x.w)).catch(()=>{})};
+// iPad only lets a page play sound after a tap: play a tiny silent clip on Start to unlock it
+const SILENT='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAACAAAA/oAR0dHR0dHR0dHR0dHYmJiYmJiYmJiYmJifHx8fHx8fHx8fHx8fJaWlpaWlpaWlpaWlrGxsbGxsbGxsbGxsbHLy8vLy8vLy8vLy8vl5eXl5eXl5eXl5eXl////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQC1AAAAAAAAAP6yysejgAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==';
+function unlockAudio(){try{AUD.src=SILENT;const p=AUD.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+loadPack('common').catch(()=>{});
+function stopClips(){audSeq++;AUD.onended=AUD.onerror=null;try{AUD.pause()}catch(e){}}
+function playClips(urls,done,fail,rate){
+  stopClips();const my=audSeq;let i=0,started=false;
+  const step=()=>{
+    if(my!==audSeq)return;if(i>=urls.length){done&&done();return}
+    AUD.onended=()=>{if(my!==audSeq)return;i++;step()};
+    AUD.onerror=()=>{if(my!==audSeq)return;AUD.onended=AUD.onerror=null;fail&&fail()};
+    urlFor(urls[i]).then(u=>{
+      if(my!==audSeq)return;
+      AUD.src=u;try{AUD.defaultPlaybackRate=AUD.playbackRate=rate||1;AUD.preservesPitch=true;AUD.webkitPreservesPitch=true}catch(e){}
+      const p=AUD.play();if(p&&p.catch)p.catch(()=>{if(my===audSeq){AUD.onended=AUD.onerror=null;fail&&fail()}});
+    }).catch(()=>{if(my===audSeq){AUD.onended=AUD.onerror=null;fail&&fail()}});
+  };
+  step();
+}
+function synthSay(text,rate){if(mute||!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-US';u.rate=rate||.9;u.pitch=1.1;synth.speak(u)}catch(e){}}
+// say something now (no auto-advance): recorded clips first, device voice if a clip can't play
+function speak(urls,text,rate){if(mute)return;try{synth&&synth.cancel()}catch(e){}playClips(urls,null,()=>synthSay(text,rate&&rate<1?.55:.9),rate)}
+// speak the meaning, then move on only after the voice has really finished
+function sayThen(text,then,urls){
+  const my=++tok;clearTimeout(autoT);clearInterval(pollT);
+  const go=()=>{if(my!==tok)return;tok++;clearTimeout(autoT);clearInterval(pollT);then()};
+  if(mute){autoT=setTimeout(go,1800+text.length*25);return}
+  if(urls&&urls.length){
+    try{synth&&synth.cancel()}catch(e){}
+    autoT=setTimeout(go,25000); // safety net
+    playClips(urls,()=>{if(my!==tok)return;clearTimeout(autoT);autoT=setTimeout(go,700)},()=>{if(my!==tok)return;clearTimeout(autoT);synthThen(text,go,my)});
+    return}
+  synthThen(text,go,my);
+}
+// device voice: iPad Safari can report "ended" early, so we watch speechSynthesis.speaking instead
+function synthThen(text,go,my){
+  if(!synth){autoT=setTimeout(go,1800+text.length*25);return}
+  try{synth.cancel()}catch(e){}
+  setTimeout(()=>{
+    if(my!==tok)return;
+    try{const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-US';u.rate=.92;u.pitch=1.1;synth.speak(u)}catch(e){autoT=setTimeout(go,2500);return}
+    const t0=Date.now(),limit=6000+text.length*120;let quiet=0;
+    pollT=setInterval(()=>{
+      if(my!==tok){clearInterval(pollT);return}
+      const el=Date.now()-t0,busy=synth.speaking||synth.pending;
+      quiet=busy?0:quiet+1;
+      if((quiet>=2&&el>800)||el>limit){clearInterval(pollT);autoT=setTimeout(go,el>limit?0:700)}
+    },200);
+  },120);
+}
+// read the question aloud when it appears: the sentence in Drill 2, the word otherwise (no auto-advance)
+function readSentence(x){
+  if(S.drill===2)speak([C.sent(x)],x.s.replace(/[{}]/g,''));else speak([C.word(x)],x.w);
+}
+function hush(){stopDict();tok++;clearTimeout(autoT);clearInterval(pollT);stopClips();try{synth&&synth.cancel()}catch(e){}}
+function distract(x){
+  const c=W.filter(y=>y.f===x.f&&y!==x&&!clash(x,y));
+  const picks=[];for(const y of shuffle(c)){if(picks.every(p=>!clash(p,y)))picks.push(y);if(picks.length===3)break}
+  return shuffle([x,...picks]);
+}
+const sentHTML=x=>esc(x.s).replace(/\{(.+?)\}/,'<u>$1</u>');
+const plain=x=>esc(x.s).replace(/\{(.+?)\}/,'<b>$1</b>');
+
+let showInfo=false;
+const waiting=()=>{const n=Object.keys(OUT).length;return n?` (${n} waiting)`:''};
+const SYNCMSG={local:'Saved on this device only',loading:'Connecting to shared progress…',synced:'✓ Shared progress synced across devices',saving:'Saving to shared progress…',offline:'Offline: answers are kept here and will sync when you reconnect',readonly:'Not syncing: this account can only view. Answers are kept on this device. Ask the owner to share the page with this account as Editor',full:'Shared progress is full, so answers are kept on this device'};
+function tracker(){
+  // one compact line beside the Start button: right, wrong, percent, words left, and a small sync icon
+  let g=0,r=0;for(const x of W){const q=R(x.w);if(q)q.l?g++:r++}
+  const n=W.length,u=n-g-r,pct=g+r?Math.round(g/(g+r)*100):0;
+  const bad=sync==='readonly'||sync==='offline'||sync==='full'||sync==='local';
+  const icon=sync==='synced'?'☁︎✓':sync==='saving'||sync==='loading'?'☁︎…':'☁︎!';
+  $('trk').innerHTML=`<div class="nums"><span title="correct">✓ <b>${g}</b></span><span title="incorrect">✗ <b>${r}</b></span><span title="correct of tried"><b>${pct}%</b></span><span class="left"><b>${u}</b> left</span><button class="cloud${bad?' bad':''}" id="syncinfo" aria-label="Sync status: ${esc(SYNCMSG[sync]||'')}">${icon}</button></div>
+  <div class="tbar" role="img" aria-label="${g} correct, ${r} incorrect, ${u} not tried out of ${n}"><i class="g" style="width:${g/n*100}%"></i><i class="r" style="width:${r/n*100}%"></i></div>
+  ${sync==='readonly'?`<div class="sync warn">${esc(SYNCMSG.readonly)}</div>`:''}
+  ${showInfo?`<div class="syncinfo">${esc(SYNCMSG[sync]||'')}${waiting()}<br>Shared database: ${esc(dbState)}<br>Answers waiting to send: ${Object.keys(OUT).length}<br>Last answer sent: ${lastOk?new Date(lastOk).toLocaleTimeString():'none yet this visit'}<br>Last update received: ${lastSeen?new Date(lastSeen).toLocaleTimeString():'none yet'}${lastErr?'<br>Last problem: '+esc(lastErr):''}<br><button class="syncbtn" id="syncnow">Sync now</button></div>`:''}`;
+  if($('syncnow'))$('syncnow').onclick=()=>{clearTimeout(retryT);if(sync==='readonly')sync='saving';flush();tracker()};
+  $('syncinfo').onclick=()=>{showInfo=!showInfo;tracker()};
+}
+function grid(){
+  const ss=sets();
+  $('grid').innerHTML=ss.map((s,i)=>{let g=0,r=0;s.forEach(x=>{const q=R(x.w);if(q)q.l?g++:r++});
+    return `<button class="chip${i===S.set?' cur':''}" data-i="${i}">Set ${i+1}<span>${esc(s[0].w)} – ${esc(s[s.length-1].w)}</span><div class="m"><i class="g" style="width:${g/s.length*100}%"></i><i class="r" style="width:${r/s.length*100}%"></i></div></button>`}).join('')||'<p>No words in this list yet.</p>';
+  $('grid').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(run)return;unlockAudio();skip=new Set();S.set=+b.dataset.i;save();ui();begin()});
+}
+function ui(){
+  $('d1').setAttribute('aria-pressed',S.drill===1);$('d2').setAttribute('aria-pressed',S.drill===2);$('d3').setAttribute('aria-pressed',S.drill===3);
+  $('pool').value=S.pool;
+  const ss=sets();if(S.set>=ss.length)S.set=0;
+  $('set').innerHTML=ss.length?ss.map((s,i)=>`<option value="${i}">Set ${i+1}: ${esc(s[0].w)} – ${esc(s[s.length-1].w)}</option>`).join(''):'<option>No words</option>';
+  $('set').value=S.set;
+  $('start').textContent=run?'■ Stop':'▶ Start';$('start').classList.toggle('stop',!!run);document.body.classList.toggle('running',!!run);
+  grid();tracker();
+}
+function idle(){
+  // no intro card: only show a note when the chosen list has no words
+  const c=$('card'),n=sets().reduce((a,s)=>a+s.length,0);
+  if(n){c.innerHTML='';c.hidden=true;return}
+  c.hidden=false;
+  c.innerHTML=`<div class="end"><h2>No incorrect words</h2><p>${S.pool==='miss'?'You have no words marked incorrect in this drill. Great job!':'No words here yet.'}</p></div>`;
+}
+let skip=new Set();
+function begin(){
+  const ss=sets();const q=[];
+  // go round every set, starting at the chosen one and wrapping back to Set 1
+  const order=[];for(let k=0;k<ss.length;k++)order.push((S.set+k)%ss.length);
+  // while any word in this list is still untried, ask only untried words, so every word gets covered
+  const fresh=S.pool!=='miss'&&ss.some(s=>s.some(x=>!R(x.w)&&!skip.has(x.w)));
+  for(const si of order){let L=ss[si].filter(x=>!skip.has(x.w));if(fresh)L=L.filter(x=>!R(x.w));shuffle(L).forEach(x=>q.push({x,si}))}
+  skip=new Set();
+  $('strips').innerHTML='';
+  if(!q.length){run=null;ui();idle();return}
+  run={q,i:0,ok:0,bad:0,missed:[],startSet:S.set,grp:null,fresh};ui();show(true);
+}
+function stop(){if(!run)return;hush();flush();const r=run;
+  // words already answered in the current set are skipped when you continue
+  const cur=r.q[r.i];skip=new Set(r.q.slice(0,r.i).filter(y=>cur&&y.si===cur.si).map(y=>y.x.w));
+  run=null;ui();summary(r,false)}
+function show(first){
+  if(run.q[run.i+1])prefetch(run.q[run.i+1].x);
+  if(S.drill===3)return showBee(first);
+  const c=$('card');c.hidden=false;const it=run.q[run.i],x=it.x;
+  run.answered=false;run.tipShown=false;run.opts=distract(x);
+  const head=S.drill===1
+    ?`<div class="word">${esc(x.w)}</div>`
+    :`<p class="sent">${sentHTML(x)}</p>`;
+  const inSet=run.q.filter(y=>y.si===it.si),pos=inSet.indexOf(it)+1;
+  c.innerHTML=`<div class="top"><span>Set ${it.si+1} · word ${pos} of ${inSet.length}${S.drill===1?` · <i>${POSN[x.p]}</i>`:''}${x.t?'<span class="tag">from tests</span>':''}</span><span><span class="runc">${run.i+1} of ${run.q.length} in this run</span> <button class="spk" id="spk" aria-label="${mute?'Turn voice on':'Turn voice off'}">${mute?'🔇':'🔊'}</button></span></div><div class="qh">${head}</div><div class="qa">
+  <div class="opts">${run.opts.map((y,k)=>`<button class="opt" data-k="${k}"><b>${'ABCD'[k]}</b><span>${esc(y.m)}</span></button>`).join('')}</div>
+  <div class="fbx"><div class="fb" id="fb">&nbsp;</div></div><button class="next" id="next">Next →</button><p class="keys">Keys: 1–4 or A–D to answer. It moves on by itself after the meaning is read; Enter skips ahead.</p></div>`;
+  c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  $('next').onclick=next;
+  $('spk').onclick=()=>{mute=!mute;try{localStorage.setItem('iseeVocabMute',mute?'1':'0')}catch(e){}if(mute){stopClips();try{synth&&synth.cancel()}catch(e){}}$('spk').textContent=mute?'🔇':'🔊';if(!mute&&run&&!run.answered)readSentence(run.q[run.i].x);$('spk').setAttribute('aria-label',mute?'Turn voice on':'Turn voice off')};
+  fitWord();
+  readSentence(x);
+  if(!first){c.classList.remove('cardin');void c.offsetWidth;c.classList.add('cardin')}
+  place();
+}
+// shrink a long word (like "disappointment") until it fits on one line, never breaking it
+function fitWord(){const el=document.querySelector('#card .word');if(!el)return;el.style.fontSize='';
+  let fs=parseFloat(getComputedStyle(el).fontSize);let n=0;
+  while(el.scrollWidth>el.clientWidth+1&&fs>22&&n++<40){fs-=2;el.style.fontSize=fs+'px'}}
+addEventListener('resize',fitWord);
+function place(){
+  try{document.documentElement.style.setProperty('--barh',document.querySelector('.panel').offsetHeight+'px')}catch(e){}
+  // keep the last small card just above the current card
+  const st=$('strips').lastElementChild,c=$('card');
+  const bar=document.body.classList.contains('running')?document.querySelector('.panel').offsetHeight:0;
+  const phoneBee=innerWidth<=600&&S.drill===3;
+  const y=(st&&!phoneBee?st.getBoundingClientRect().top:c.getBoundingClientRect().top)+scrollY-6-bar;
+  scrollTo({top:Math.max(0,y),behavior:'instant'});
+}
+function pick(k){
+  if(!run||run.answered)return;run.answered=true;run.choice=k;
+  const x=run.q[run.i].x,o=run.opts,right=o[k]===x;
+  const key=S.drill+':'+x.w,r=P[key]||(P[key]={c:0,x:0,l:0});
+  if(right){r.c++;r.l=1;run.ok++}else{r.x++;r.l=0;run.bad++;run.missed.push(x)}
+  r.at=Date.now();save();queue(key);
+  document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(o[j]===x)b.classList.add('ok');else if(j===k)b.classList.add('bad')});
+  const fb=$('fb');fb.classList.add('on');
+  fb.innerHTML=`<strong>${right?'Correct!':'Not quite.'} ${esc(x.w)} means “${esc(x.m)}.”</strong>${S.drill===1?'Example: '+plain(x):'Clue: read the words around it.'}`;
+  sayThen(right?x.m:`${x.w} means ${x.m}`,afterAns,right?[C.mean(x)]:[C.word(x),C.ph('means'),C.mean(x)]);
+  const n=$('next');n.classList.add('on');n.textContent=run.i+1<run.q.length?(run.q[run.i+1].si!==run.q[run.i].si?`Next: Set ${run.q[run.i+1].si+1} →`:'Next →'):'Finish';
+  n.focus({preventScroll:true});
+  tracker();grid();
+}
+// ---- Bee: hear the word, ask for clues, spell it on a big letter keyboard (no autocorrect)
+const KB=['qwertyuiop','asdfghjkl','zxcvbnm'];
+function sayOnly(text,rate){return synthSay(text,rate);if(mute||!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-US';u.rate=rate||.9;u.pitch=1.1;synth.speak(u)}catch(e){}}
+const blanked=x=>esc(x.s).replace(/\{(.+?)\}/,'<span class="blank">_____</span>');
+function showBee(first){
+  const c=$('card');c.hidden=false;const it=run.q[run.i],x=it.x;
+  run.answered=false;run.tipShown=false;run.typed='';run.right=false;
+  const inSet=run.q.filter(y=>y.si===it.si),pos=inSet.indexOf(it)+1;
+  c.innerHTML=`<div class="top"><span>Set ${it.si+1} · word ${pos} of ${inSet.length}${x.t?'<span class="tag">from tests</span>':''}</span><span><span class="runc">${run.i+1} of ${run.q.length} in this run</span> <button class="spk" id="spk" aria-label="${mute?'Turn voice on':'Turn voice off'}">${mute?'🔇':'🔊'}</button></span></div>
+  <div class="bee">
+    <button class="hear" id="hear">🔊 <span class="lg">Hear the word</span><span class="sm">Hear</span></button>
+    <div class="asks" role="group" aria-label="Ask for help">
+      <button class="ask" data-a="def"><span class="lg">Definition</span><span class="sm">Meaning</span></button><button class="ask" data-a="sent">Sentence</button><button class="ask" data-a="pos"><span class="lg">Part of speech</span><span class="sm">Type</span></button><button class="ask" data-a="slow"><span class="lg">Say it slowly</span><span class="sm">Slow</span></button>
+    </div>
+    <div class="clue" id="clue">&nbsp;</div>
+    <div class="typedwrap"><div class="typed" id="typed"></div><div class="vu" id="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>Listening…</span></div></div>
+    <div class="fbx"><div class="fb" id="fb">&nbsp;</div></div>
+    <div class="kb" id="kb">${KB.map((r,i)=>`<div class="kr">${r.split('').map(k=>`<button class="key" data-k="${k}">${k}</button>`).join('')}${i===2?'<button class="key wide" data-k="back" aria-label="Delete">⌫</button>':''}</div>`).join('')}
+      <div class="kr">${DICT?'<button class="mic" id="mic">🎤 <span class="lg">Hold &amp; say letters</span><span class="sm">Hold</span></button>':'<button class="aloud" id="aloud">🗣 <span class="lg">I said it out loud</span><span class="sm">Said it</span></button>'}<button class="check" id="check">Check ✓</button></div></div>
+    <button class="next" id="next">Next →</button>
+  </div>`;
+  drawTyped();
+  $('hear').onclick=()=>speak([C.word(x)],x.w);
+  c.querySelectorAll('.ask').forEach(b=>b.onclick=()=>{const a=b.dataset.a,cl=$('clue');
+    if(a==='def'){cl.innerHTML='<b>Definition:</b> '+esc(x.m);speak([C.mean(x)],x.m)}
+    else if(a==='sent'){cl.innerHTML='<b>Sentence:</b> '+blanked(x);speak([C.sent(x)],x.s.replace(/[{}]/g,''))}
+    else if(a==='pos'){cl.innerHTML='<b>Part of speech:</b> '+POSN[x.p];speak([C.ph(POSN[x.p])],POSN[x.p])}
+    else {cl.innerHTML='<b>Slowly:</b> listen again';speak([C.word(x)],x.w,.6)}});
+  if($('kb'))$('kb').querySelectorAll('.key').forEach(b=>b.onclick=()=>beeKey(b.dataset.k));
+  if($('check'))$('check').onclick=()=>{if(DICT&&DICT.active())DICT.stop().then(beeCheck);else beeCheck()};
+  if($('sayback'))$('sayback').onclick=()=>beeKey('back');
+  $('next').onclick=next;
+  // hold the mic to spell out loud; letters land in the same tiles the keyboard edits
+  const mic=$('mic');
+  if(mic){mic.onpointerdown=e=>{e.preventDefault();try{mic.setPointerCapture(e.pointerId)}catch(_){}micDown()};
+    mic.onpointerup=mic.onpointercancel=()=>micUp();mic.oncontextmenu=e=>e.preventDefault();
+    mic.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();micDown()}};mic.onkeyup=e=>{if(e.key===' '||e.key==='Enter')micUp()}}
+  // iPhone / iPad: spell out loud, tap Said it, see and hear the spelling, then one tap for ✓ or ✗
+  if($('aloud'))$('aloud').onclick=reveal;
+  $('spk').onclick=()=>{mute=!mute;try{localStorage.setItem('iseeVocabMute',mute?'1':'0')}catch(e){}if(mute){stopClips();try{synth&&synth.cancel()}catch(e){}}$('spk').textContent=mute?'🔇':'🔊';if(!mute&&!run.answered)speak([C.word(x)],x.w);$('spk').setAttribute('aria-label',mute?'Turn voice on':'Turn voice off')};
+  readSentence(x);
+  if(!first){c.classList.remove('cardin');void c.offsetWidth;c.classList.add('cardin')}
+  place();
+}
+// ---- Say mode: spell out loud. With speech-to-text (Chrome / desktop app) the letters he says become tiles;
+// elsewhere (iPad, iPhone) he spells aloud, reveals the word and marks himself, like practising with a parent.
+let DICT=null,dictState='idle';
+function sayPanel(){
+  return DICT
+    ?`<div class="say"><button class="mic" id="mic">🎤 Tap, then say each letter</button><p class="sayhelp">Say the letters one by one: “ay, bee, see…”. Tap again to stop. Fix any letter, then check.</p>
+       <div class="kr"><button class="key wide" id="sayback" aria-label="Delete last letter">⌫ Delete</button><button class="check" id="check">Check spelling ✓</button></div></div>`
+    :`<div class="say"><p class="sayhelp big">Spell the word <b>out loud</b>, letter by letter.</p><button class="reveal" id="reveal">👀 Show the spelling</button>
+       <div class="self" id="self" hidden><button class="selfok" id="selfok">✓ I spelled it right</button><button class="selfbad" id="selfbad">✗ I missed it</button></div></div>`;
+}
+const LETTER={a:'a',ay:'a',eh:'a',hey:'a',b:'b',be:'b',bee:'b',bea:'b',c:'c',see:'c',sea:'c',si:'c',cee:'c',d:'d',dee:'d',de:'d',e:'e',ee:'e',f:'f',ef:'f',eff:'f',g:'g',gee:'g',jee:'g',h:'h',aitch:'h',age:'h',haitch:'h',i:'i',eye:'i',aye:'i',j:'j',jay:'j',k:'k',kay:'k',okay:'k',l:'l',el:'l',ell:'l',elle:'l',m:'m',em:'m',n:'n',en:'n',in:'n',o:'o',oh:'o',owe:'o',p:'p',pee:'p',pea:'p',q:'q',queue:'q',cue:'q',r:'r',are:'r',ar:'r',our:'r',s:'s',es:'s',ess:'s',t:'t',tee:'t',tea:'t',u:'u',you:'u',yu:'u',v:'v',vee:'v',ve:'v',w:'w',x:'x',ex:'x',y:'y',why:'y',z:'z',zee:'z',zed:'z',end:'n',eggs:'x',egg:'x'};
+function toLetters(text){
+  const toks=String(text).toLowerCase().replace(/double\s+(u|you)/g,' w ').replace(/[^a-z ]+/g,' ').split(/\s+/).filter(Boolean);
+  let out='';for(const w of toks){if(LETTER[w])out+=LETTER[w];else if(/^[a-z]+$/.test(w)&&w.length<=2)out+=w}
+  return out;
+}
+let partial='',junkT=null;
+// words that are not letter names (like "um, what is it") turn the mic off after a couple of seconds
+function junkWords(text){return String(text).toLowerCase().replace(/double\s+(u|you)/g,' w ').replace(/[^a-z ]+/g,' ').split(/\s+/).filter(w=>w&&!LETTER[w]&&!(w.length<=2&&/^[a-z]+$/.test(w))).length}
+function micNotice(msg){const fb=$('fb');if(fb&&run&&!run.answered){fb.classList.add('on');fb.textContent=msg}}
+function watchJunk(text,final){
+  if(!DICT||!DICT.active())return;
+  if(!junkWords(text)){if(!final){clearTimeout(junkT);junkT=null}return}
+  const stopNow=()=>{junkT=null;if(DICT.active()){micHeld=false;DICT.stop();micNotice('Mic turned off: say only letters, like “ay, bee, see”. You can also use the keyboard.')}};
+  if(final&&!toLetters(text)){clearTimeout(junkT);junkT=setTimeout(stopNow,800);return}
+  if(!junkT)junkT=setTimeout(stopNow,2500);
+}
+let micHeld=false,hotT=null;
+function heard(){const v=$('vu');if(!v)return;v.classList.add('hot');clearTimeout(hotT);hotT=setTimeout(()=>v.classList.remove('hot'),450)}
+function micDown(){if(!DICT||!run||run.answered||micHeld)return;micHeld=true;
+  DICT.start().catch(e=>{micHeld=false;const fb=$('fb');if(fb){fb.classList.add('on');fb.textContent=e&&e.code==='not_granted'?'The microphone is off for this page. Use the keyboard, or allow dictation from the page menu.':'Could not start listening. Try again, or use the keyboard.'}})}
+function micUp(){if(!micHeld)return;micHeld=false;try{DICT.stop()}catch(e){}}
+function micTap(){
+  if(!DICT||!run||run.answered)return;
+  if(DICT.active()){DICT.stop();return}
+  DICT.start().catch(e=>{const fb=$('fb');if(fb){fb.classList.add('on');fb.textContent=e&&e.code==='not_granted'?'The microphone is off for this page. Use Type, or allow dictation from the page menu.':'Could not start listening. Try again, or use Type.'}});
+}
+function stopDict(){try{if(DICT&&DICT.active())DICT.stop()}catch(e){}}
+function reveal(){
+  if(!run||run.answered)return;const x=run.q[run.i].x,want=x.w.toLowerCase();
+  $('typed').innerHTML=want.split('').map(ch=>`<span class="tile">${esc(ch)}</span>`).join('');
+  document.querySelectorAll('#kb button').forEach(b=>b.disabled=true);
+  const fb=$('fb');fb.classList.add('on');fb.innerHTML='<div class="self" id="self"><button class="selfok" id="selfok">✓ Right</button><button class="selfbad" id="selfbad">✗ Missed</button></div>';
+  speak([C.word(x),C.ph('is-spelled'),...want.split('').map(C.letter),C.word(x)],`${x.w} is spelled ${want.split('').join(', ')}`);
+  $('selfok').onclick=()=>selfMark(true);$('selfbad').onclick=()=>selfMark(false);
+}
+function selfMark(right){
+  if(!run||run.answered)return;run.answered=true;run.right=right;run.typed=right?run.q[run.i].x.w:'(spelled aloud)';
+  const x=run.q[run.i].x,key='3:'+x.w,r=P[key]||(P[key]={c:0,x:0,l:0});
+  if(right){r.c++;r.l=1;run.ok++}else{r.x++;r.l=0;run.bad++;run.missed.push(x)}
+  r.at=Date.now();save();queue(key);
+  $('self').querySelectorAll('button').forEach(b=>b.disabled=true);
+  $('typed').classList.add(right?'ok':'bad');
+  const fb=$('fb');fb.classList.add('on');fb.innerHTML=`<strong>${right?'Great!':'Keep practising this one.'} ${esc(x.w)}</strong>${esc(x.m)}`;
+  sayThen(x.m,afterAns,[C.mean(x)]);
+  tracker();grid();
+}
+(async()=>{try{if(window.claude&&claude.use){const d=await claude.use('dictation');if(!d)return;DICT=d;
+  d.onPartial(({text})=>{heard();watchJunk(text,false);partial=toLetters(text);if(run&&S.drill===3&&!run.answered)drawTyped()});
+  d.onFinal(({text})=>{heard();watchJunk(text,true);partial='';if(!run||S.drill!==3||run.answered)return;run.typed=(run.typed+toLetters(text)).slice(0,24);drawTyped()});
+  d.onState(({state})=>{dictState=state;const m=$('mic');if(m){m.classList.toggle('on',state!=='idle');m.classList.toggle('on',state!=='idle')}const v=$('vu');if(v){v.classList.toggle('on',state==='listening'||state==='starting'||state==='finishing');const sp=v.querySelector('span');if(sp)sp.textContent=state==='finishing'?'Writing down your letters…':'Listening…'}});
+  if(run&&S.drill===3&&!run.answered)showBee(true);
+}}catch(e){}})();
+function drawTyped(){const el=$('typed');if(!el)return;const s=run.typed+(micHeld||partial?partial:'');
+  el.innerHTML=s?s.split('').map(ch=>`<span class="tile">${esc(ch)}</span>`).join('')+'<span class="caret"></span>':`<span class="ph">${DICT?'Type it, or hold 🎤 and say the letters':'Type it, or spell it out loud and tap 🗣 Said it'}</span>`}
+function beeKey(k){if(!run||run.answered)return;if(k==='back')run.typed=run.typed.slice(0,-1);else if(run.typed.length<24)run.typed+=k;drawTyped()}
+// letters from keyboard dictation: letter names (ay, bee), single letters, or the whole word
+function spokenLetters(text){const toks=String(text).toLowerCase().replace(/double\s+(u|you)/g,' w ').replace(/[^a-z ]+/g,' ').split(/\s+/).filter(Boolean);let out='';for(const w of toks)out+=LETTER[w]||w;return out}
+function beeCheck(){
+  if(!run||run.answered||!run.typed)return;run.answered=true;
+  const x=run.q[run.i].x,want=x.w.toLowerCase(),got=run.typed,right=got===want;run.right=right;
+  const key='3:'+x.w,r=P[key]||(P[key]={c:0,x:0,l:0});
+  if(right){r.c++;r.l=1;run.ok++}else{r.x++;r.l=0;run.bad++;run.missed.push(x)}
+  r.at=Date.now();save();queue(key);
+  document.querySelectorAll('#kb button').forEach(b=>b.disabled=true);
+  // show his letters, red where they differ from the right spelling
+  const n=Math.max(got.length,want.length);let diff='';
+  for(let i=0;i<n;i++){const g=got[i],w=want[i];diff+=g===undefined?`<span class="tile miss">_</span>`:`<span class="tile ${g===w?'good':'wrong'}">${esc(g)}</span>`}
+  $('typed').innerHTML=diff;$('typed').classList.add(right?'ok':'bad');
+  const fb=$('fb');fb.classList.add('on');
+  fb.innerHTML=right?`<strong>Correct! ${esc(x.w)}</strong>${esc(x.m)}`:`<strong>Not quite. It is spelled: <span class="right">${esc(want.split('').join(' '))}</span></strong>${esc(x.w)} means “${esc(x.m)}.”`;
+  sayThen(right?x.m:`${x.w} is spelled ${want.split('').join(', ')}. ${x.w}.`,afterAns,right?[C.mean(x)]:[C.word(x),C.ph('is-spelled'),...want.split('').filter(c=>/[a-z]/.test(c)).map(C.letter),C.word(x)]);
+  const nb=$('next');nb.classList.add('on');nb.textContent=run.i+1<run.q.length?(run.q[run.i+1].si!==run.q[run.i].si?`Next: Set ${run.q[run.i+1].si+1} →`:'Next →'):'Finish';
+  tracker();grid();
+}
+// a parent can override a wrong answer: mark the word correct in this drill
+function markRight(w){const key=S.drill+':'+w,r=P[key]||(P[key]={c:0,x:0,l:0});r.l=1;r.c++;r.at=Date.now();save();queue(key);tracker();grid()}
+const fixBtn=w=>`<button class="fix" data-w="${esc(w)}">✓ Mark as correct</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('.fix');if(!b)return;e.stopPropagation();markRight(b.dataset.w);
+  const s=b.closest('.strip');if(s){s.classList.replace('bad','ok');const m=s.querySelector('.mk');if(m)m.textContent='✓'}
+  const li=b.closest('li');if(li)li.classList.add('fixed');b.replaceWith(Object.assign(document.createElement('span'),{className:'fixed-note',textContent:'Marked correct'}))},true);
+// ---- word-part tips: a quick teaching moment after an answer (prefix, suffix, root or spelling trick).
+// Each tip shows at most twice in 7 days (tracked across devices); Skip moves straight on.
+const TIP={"TIPS":{"ab":{"p":"ab","k":"pre","m":"away from"},"ad":{"p":"ad","k":"pre","m":"to or toward"},"com":{"p":"com / con","k":"pre","m":"together or with"},"de":{"p":"de","k":"pre","m":"down or away"},"dis":{"p":"dis","k":"pre","m":"not or apart"},"ex":{"p":"ex / e","k":"pre","m":"out of"},"in_not":{"p":"in / im / ir","k":"pre","m":"not"},"in_into":{"p":"in","k":"pre","m":"into"},"un":{"p":"un","k":"pre","m":"not"},"uni":{"p":"uni / un","k":"pre","m":"one"},"ob":{"p":"ob","k":"pre","m":"against or in the way"},"pre":{"p":"pre","k":"pre","m":"before"},"pro":{"p":"pro","k":"pre","m":"forward or for"},"re":{"p":"re","k":"pre","m":"again or back"},"mis":{"p":"mis","k":"pre","m":"badly or wrongly"},"trans":{"p":"trans","k":"pre","m":"across, or into a new form"},"ful":{"p":"ful","k":"suf","m":"full of (only one l)"},"less":{"p":"less","k":"suf","m":"without"},"ous":{"p":"ous","k":"suf","m":"full of"},"able":{"p":"able / ible","k":"suf","m":"can be"},"tion":{"p":"tion / sion","k":"suf","m":"the \"shun\" sound at the end"},"ity":{"p":"ity","k":"suf","m":"the state of being"},"ly":{"p":"ly","k":"suf","m":"in that way"},"ist":{"p":"ist","k":"suf","m":"a person who does it"},"ive":{"p":"ive","k":"suf","m":"tends to be"},"ness":{"p":"ness","k":"suf","m":"the state of being"},"ment":{"p":"ment","k":"suf","m":"the result of"},"rupt":{"p":"rupt","k":"root","m":"break"},"dict":{"p":"dict","k":"root","m":"say"},"spect":{"p":"spect","k":"root","m":"look"},"ject":{"p":"ject","k":"root","m":"throw"},"vor":{"p":"vor","k":"root","m":"eat"},"carn":{"p":"carn","k":"root","m":"meat"},"cred":{"p":"cred","k":"root","m":"believe"},"aud":{"p":"aud","k":"root","m":"hear"},"frag":{"p":"frag","k":"root","m":"break"},"ped":{"p":"ped","k":"root","m":"foot"},"manu":{"p":"manu","k":"root","m":"hand"},"mot":{"p":"mot","k":"root","m":"move"},"ven":{"p":"ven / vent","k":"root","m":"come"},"gen":{"p":"gen","k":"root","m":"birth or kind"},"ei":{"p":"ei after c","k":"pat","m":"i before e, except after c"},"gn":{"p":"silent g / w","k":"pat","m":"a silent letter at the start"}},"WT":{"abrupt":["rupt","ab"],"abundant":["ab"],"absurd":["ab"],"adapt":["ad"],"adequate":["ad"],"admire":["ad"],"admiring":["ad"],"adorn":["ad"],"adoring":["ad"],"companion":["com"],"compassion":["com","tion"],"commotion":["mot","com","tion"],"conflict":["com"],"consecutive":["com","ive"],"cooperate":["com"],"descend":["de"],"decline":["de"],"demolish":["de"],"dejected":["ject","de"],"detect":["de"],"devoured":["vor","de"],"disappointment":["dis","ment"],"disguise":["dis"],"exclaim":["ex"],"expelled":["ex"],"exhausted":["ex"],"expedition":["ped","ex","tion"],"extinct":["ex"],"emerge":["ex"],"immature":["in_not"],"impatient":["in_not"],"impolite":["in_not"],"incredible":["cred","in_not","able"],"independent":["in_not"],"involuntary":["in_not"],"immense":["in_not"],"irresistible":["in_not","able"],"inferior":["in_not"],"inhale":["in_into"],"inhabit":["in_into"],"inspire":["in_into"],"inquire":["in_into"],"unbearable":["un","able"],"uneasy":["un"],"unrestricted":["un"],"unruly":["un"],"unique":["uni"],"unanimous":["uni"],"obstacle":["ob"],"obstinate":["ob"],"predict":["dict","pre"],"previous":["pre","ous"],"preserved":["pre"],"protective":["pro","ive"],"prohibit":["pro"],"protest":["pro"],"protested":["pro"],"recede":["re"],"recall":["re"],"retreating":["re"],"replenish":["re"],"revive":["re"],"reassuring":["re"],"rejoice":["re"],"mischievous":["mis","ous","ei"],"transform":["trans"],"bashful":["ful"],"blissful":["ful"],"bountiful":["ful"],"eventful":["ven","ful"],"grateful":["ful"],"mournful":["ful"],"peaceful":["ful"],"plentiful":["ful"],"dauntlessly":["less","ly"],"anxious":["ous"],"cautious":["ous"],"courageous":["ous"],"enormous":["ous"],"envious":["ous"],"ferocious":["ous"],"furious":["ous"],"generous":["gen","ous"],"hazardous":["ous"],"hilarious":["ous"],"jealous":["ous"],"mysterious":["ous"],"nervous":["ous"],"numerous":["ous"],"ominous":["ous"],"precious":["ous"],"obvious":["ous"],"rebellious":["ous"],"carnivorous":["vor","carn","ous"],"treacherous":["ous"],"vicious":["ous"],"spacious":["ous"],"suspicious":["ous"],"scrumptious":["ous"],"dependable":["able"],"irritable":["able"],"flexible":["able"],"gullible":["able"],"contribution":["tion"],"interpretation":["tion"],"contraption":["tion"],"curiosity":["ity"],"equality":["ity"],"humility":["ity"],"necessity":["ity"],"authority":["ity"],"apparently":["ly"],"audibly":["aud","ly"],"considerably":["ly"],"deliberately":["ly"],"frequently":["ly"],"furiously":["ly"],"keenly":["ly"],"miraculously":["ly"],"occasionally":["ly"],"sternly":["ly"],"timidly":["ly"],"activist":["ist"],"botanist":["ist"],"apprehensive":["ive"],"attentive":["ive"],"expressive":["ive"],"inventive":["ven","ive"],"massive":["ive"],"awareness":["ness"],"spectacular":["spect"],"fragile":["frag"],"manufacturer":["manu"],"venture":["ven"],"genetics":["gen"],"deceive":["ei"],"fierce":["ei"],"gnaw":["gn"],"wrath":["gn"]}};
+const WEEK=7*864e5;
+let TIPLOG={};try{TIPLOG=JSON.parse(localStorage.getItem('iseeVocabTips')||'{}')}catch(e){TIPLOG={}}
+const tipRecent=id=>(TIPLOG[id]||[]).filter(t=>Date.now()-t<WEEK);
+function tipFor(x){
+  const ids=[...(TIP.WT[x.w]||[])];if(/([a-z])\1/.test(x.w))ids.push('dbl');
+  for(const id of ids)if(tipRecent(id).length<2)return id;
+  return null;
+}
+function tipRanges(x,id){
+  const w=x.w;
+  if(id==='dbl'){const r=[];w.replace(/([a-z])\1/g,(m,c,i)=>{r.push([i,i+2]);return m});return r}
+  if(id==='ei'){const i=w.search(/ei|ie/);return i<0?[]:[[i,i+2]]}
+  if(id==='gn')return [[0,1]];
+  const d=TIP.TIPS[id],alts=d.p.split(' / ').map(s=>s.trim()).sort((a,b)=>b.length-a.length);
+  for(const a of alts){
+    if(d.k==='pre'&&w.startsWith(a))return [[0,a.length]];
+    if(d.k==='suf'&&w.endsWith(a))return [[w.length-a.length,w.length]];
+    if(d.k==='root'){const i=w.indexOf(a);if(i>=0)return [[i,i+a.length]]}
+  }
+  return [];
+}
+const spell=s=>s.split('').join(', ');
+function tipText(x,id){
+  const rg=tipRanges(x,id),part=rg.length?x.w.slice(rg[0][0],rg[0][1]):'';
+  if(id==='dbl'){const ds=rg.map(([a,b])=>x.w.slice(a,b));return {show:`Double letters: <b>${ds.map(esc).join(', ')}</b>`,say:`Watch the double ${ds.map(d=>spell(d)).join(', and the double ')}.`}}
+  if(id==='ei')return {show:'<b>i</b> before <b>e</b>, except after <b>c</b>',say:'Remember: i before e, except after c.'};
+  if(id==='gn')return {show:`Silent first letter: <b>${esc(x.w[0])}</b>`,say:`The ${spell(x.w[0])} at the start is silent.`};
+  const d=TIP.TIPS[id];
+  if(id==='tion')return {show:`<b>-${esc(part)}</b> makes the “shun” sound`,say:`${spell(part)} makes the shun sound at the end.`};
+  const where=d.k==='pre'?'at the start ':d.k==='suf'?'at the end ':'';
+  const show=d.k==='pre'?`<b>${esc(part)}-</b> means “${esc(d.m)}”`:d.k==='suf'?`<b>-${esc(part)}</b> means “${esc(d.m)}”`:`<b>${esc(part)}</b> means “${esc(d.m)}”`;
+  return {show,say:`${spell(part)} ${where}means ${d.m.replace(/\(.*?\)/g,'')}.`};
+}
+function markWord(x,rg){let h='',i=0;for(const [a,b] of rg){h+=esc(x.w.slice(i,a))+`<mark>${esc(x.w.slice(a,b))}</mark>`;i=b}return h+esc(x.w.slice(i))}
+let tipSaving=Promise.resolve();
+function logTip(id){
+  TIPLOG[id]=[...tipRecent(id),Date.now()];
+  for(const k in TIPLOG){TIPLOG[k]=tipRecent(k);if(!TIPLOG[k].length)delete TIPLOG[k]}
+  try{localStorage.setItem('iseeVocabTips',JSON.stringify(TIPLOG))}catch(e){}
+  if(DB)tipSaving=tipSaving.then(()=>withTimeout(DB.doc('meta/tips').set({log:TIPLOG}),15000)).catch(()=>{});
+}
+function mergeTips(v){if(!v||typeof v.log!=='object')return;for(const k in v.log){const a=Array.isArray(v.log[k])?v.log[k].filter(n=>typeof n==='number'):[];TIPLOG[k]=[...new Set([...(TIPLOG[k]||[]),...a])].filter(t=>Date.now()-t<WEEK)}
+  try{localStorage.setItem('iseeVocabTips',JSON.stringify(TIPLOG))}catch(e){}}
+function afterAns(){
+  if(!run||!run.answered)return;
+  const x=run.q[run.i].x,id=run.tipShown?null:tipFor(x);
+  if(!id)return next();
+  run.tipShown=true;logTip(id);
+  const tt=tipText(x,id),rg=tipRanges(x,id);
+  const fb=$('fb');if(!fb)return next();
+  const box=document.createElement('div');box.className='tipbox';
+  box.innerHTML=`<span class="tipi">💡</span><span class="tipt">${tt.show}<br><span class="tipw">${markWord(x,rg)}</span></span><button class="tipskip" id="tipskip">Skip ›</button>`;
+  fb.appendChild(box);
+  $('tipskip').onclick=()=>{hush();next()};
+  sayThen(tt.say.replace(/<[^>]+>/g,''),next);
+}
+function next(){
+  if(!run||!run.answered)return;hush();
+  const it=run.q[run.i],x=it.x,right=S.drill===3?run.right:run.opts[run.choice]===x;
+  // incorrect-only practice keeps no earlier answers on screen, so each word starts fresh
+  const fresh=S.pool==='miss';
+  const s=document.createElement('div');s.setAttribute('role','button');s.tabIndex=0;s.className='strip '+(right?'ok':'bad');
+  s.innerHTML=S.drill===3
+    ?`<span class="mk">${right?'✓':'✗'}</span><b>${esc(x.w)}</b>${right?'':` — you wrote <s>${esc(run.typed||'(nothing)')}</s>`}<div class="more">${esc(x.m)}<br>${plain(x)}${right?'':'<br>'+fixBtn(x.w)}</div>`
+    :`<span class="mk">${right?'✓':'✗'}</span><b>${esc(x.w)}</b> — ${esc(x.m)}<div class="more">${right?'':'You chose: “'+esc(run.opts[run.choice].m)+'”<br>'}${plain(x)}${right?'':'<br>'+fixBtn(x.w)}</div>`;
+  s.onclick=()=>s.classList.toggle('open');
+  // all earlier answers stay above (scroll up to see them); the page scrolls so only the last one shows
+  if(!fresh)$('strips').appendChild(s);
+  run.i++;
+  if(run.i>=run.q.length){const r=run;run=null;ui();summary(r,true);return}
+  const nx=run.q[run.i];
+  if(nx.si!==it.si&&!fresh){
+    const sep=document.createElement('div');sep.className='ssep';sep.textContent=`Set ${it.si+1} finished · now Set ${nx.si+1}`;$('strips').appendChild(sep);
+    S.set=nx.si;save();ui();
+  }
+  show(false);
+}
+function summary(r,finished){
+  $('card').hidden=false;
+  const tot=r.ok+r.bad,pct=tot?Math.round(r.ok/tot*100):0;
+  $('card').innerHTML=`<div class="end"><h2>${finished?'All done!':'Stopped'} · ${r.ok} of ${tot} right${tot?` (${pct}%)`:''}</h2>
+  <p>${tot===0?'No words answered yet.':pct>=90?'Excellent! These words are yours.':pct>=70?'Good work. Practice the incorrect words once more.':'Keep going: practice the incorrect words, then try again.'}</p>
+  ${r.missed.length?`<p><b>Words to practice:</b></p><ul class="miss">${r.missed.map(x=>`<li><b>${esc(x.w)}</b>${S.pool==='miss'?'':': '+esc(x.m)} ${fixBtn(x.w)}</li>`).join('')}</ul>`:''}
+  <div class="btns"><button class="btn solid" id="again">▶ ${finished?'Start again':'Continue Set '+(S.set+1)}</button>${W.some(isBad)?'<button class="btn" id="onlybad">Practice only my incorrect words</button>':''}</div></div>`;
+  $('again').onclick=()=>{unlockAudio();if(finished)skip=new Set();begin()};
+  if($('onlybad'))$('onlybad').onclick=()=>{S.pool='miss';S.set=0;save();ui();begin()};
+  $('card').scrollIntoView({behavior:'instant',block:'start'});
+}
+$('start').onclick=()=>{
+  if(run)return stop();
+  unlockAudio();
+  // nothing left in "Only my incorrect words": practice all words instead of doing nothing
+  if(S.pool==='miss'&&!poolList().length){S.pool='all';S.set=0;save();ui();note('No incorrect words left in this drill, so practicing all words.')}
+  begin();
+};
+function note(msg){let n=$('note');if(!n){n=document.createElement('div');n.id='note';n.className='note-pop';document.querySelector('.go').after(n)}
+  n.textContent=msg;n.hidden=false;clearTimeout(n._t);n._t=setTimeout(()=>{n.hidden=true},5000)}
+$('d1').onclick=()=>{if(S.drill===1)return;hush();run=null;skip=new Set();S.drill=1;save();$('strips').innerHTML='';ui();idle()};
+$('d2').onclick=()=>{if(S.drill===2)return;hush();run=null;skip=new Set();S.drill=2;save();$('strips').innerHTML='';ui();idle()};
+$('d3').onclick=()=>{if(S.drill===3)return;hush();run=null;skip=new Set();S.drill=3;save();$('strips').innerHTML='';ui();idle()};
+$('pool').onchange=e=>{hush();run=null;skip=new Set();S.pool=e.target.value;S.set=0;save();$('strips').innerHTML='';ui();idle()};
+$('set').onchange=e=>{hush();run=null;skip=new Set();S.set=+e.target.value;save();$('strips').innerHTML='';ui();idle()};
+document.addEventListener('keydown',e=>{if(!run||e.target.tagName==='SELECT'||e.target.id==='sayin')return;
+  if(S.drill===3){if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+    if(/^[a-zA-Z]$/.test(k)&&!run.answered){e.preventDefault();beeKey(k.toLowerCase())}
+    else if(k==='Backspace'&&!run.answered){e.preventDefault();beeKey('back')}
+    else if(k==='Enter'){e.preventDefault();run.answered?next():beeCheck()}
+    return}const m={1:0,2:1,3:2,4:3,a:0,b:1,c:2,d:3}[e.key.toLowerCase()];if(m!==undefined&&!run.answered){pick(m)}else if(e.key==='Enter'&&run.answered){e.preventDefault();next()}});
+ui();idle();
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
