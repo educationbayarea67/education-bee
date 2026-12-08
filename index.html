@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<script src="app/platform.js?v=3"></script>
+<script src="app/platform.js?v=4"></script>
 <meta name="claude:search" content="A 500-word multiple-choice vocabulary quiz for grade 4 readers. Two drills: pick the meaning of a word, or pick the meaning of a word underlined in a sentence using context clues. A spelling bee section reads each word aloud, offers definition, sentence and part-of-speech clues, and has a large on-screen letter keyboard. A green Start button runs through sets of 25 back to back, earlier answers stay as small cards, a filter practices only incorrect words, and a tracker counts correct and incorrect words, styled in calm sage and off-white with a small strip of original cartoon critters in the header.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
@@ -32,6 +32,17 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .critters{height:64px;margin:-18px calc(-1*clamp(14px,3vw,24px)) 12px;border-radius:22px 22px 0 0;background:light-dark(#c9d8e6,#2a3542) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22360%22 viewBox=%220 0 360 360%22%3E %3Cg opacity=%22.95%22%3E %3Cg transform=%22translate%2830 30%29%22%3E %3Cpath d=%22M14 22 C2 0 18 -6 26 14Z%22 fill=%22%237bd389%22/%3E%3Cpath d=%22M50 14 C58 -6 74 0 62 22Z%22 fill=%22%237bd389%22/%3E %3Cpath d=%22M18 14 L22 6%22 stroke=%22%233f9a53%22 stroke-width=%222%22/%3E%3Cpath d=%22M58 14 L54 6%22 stroke=%22%233f9a53%22 stroke-width=%222%22/%3E %3Cpath d=%22M66 58 C92 54 96 30 84 24 C86 40 76 50 64 50Z%22 fill=%22%23a6e3a1%22/%3E %3Cellipse cx=%2238%22 cy=%2244%22 rx=%2230%22 ry=%2226%22 fill=%22%23ffb26b%22/%3E %3Cellipse cx=%2238%22 cy=%2254%22 rx=%2216%22 ry=%2211%22 fill=%22%23fff1df%22/%3E %3Ccircle cx=%2227%22 cy=%2240%22 r=%225%22 fill=%22%232a1d1a%22/%3E%3Ccircle cx=%2249%22 cy=%2240%22 r=%225%22 fill=%22%232a1d1a%22/%3E %3Ccircle cx=%2229%22 cy=%2238%22 r=%221.8%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2251%22 cy=%2238%22 r=%221.8%22 fill=%22%23fff%22/%3E %3Cpath d=%22M33 52 Q38 57 43 52%22 stroke=%22%232a1d1a%22 stroke-width=%222.2%22 fill=%22none%22 stroke-linecap=%22round%22/%3E %3C/g%3E %3Cg transform=%22translate%28200 40%29%22%3E %3Cpath d=%22M70 40 Q100 44 108 22%22 stroke=%22%239b7be8%22 stroke-width=%229%22 fill=%22none%22 stroke-linecap=%22round%22/%3E %3Cpath d=%22M108 6 l4 10 11 1 -8 7 3 11 -10 -6 -10 6 3 -11 -8 -7 11 -1z%22 fill=%22%23ffd84d%22/%3E %3Cellipse cx=%2244%22 cy=%2240%22 rx=%2234%22 ry=%2220%22 fill=%22%239b7be8%22/%3E %3Ccircle cx=%2216%22 cy=%2230%22 r=%2217%22 fill=%22%23b39af0%22/%3E %3Crect x=%2230%22 y=%2252%22 width=%228%22 height=%2212%22 rx=%224%22 fill=%22%237f5fd6%22/%3E%3Crect x=%2256%22 y=%2252%22 width=%228%22 height=%2212%22 rx=%224%22 fill=%22%237f5fd6%22/%3E %3Ccircle cx=%2210%22 cy=%2227%22 r=%224.5%22 fill=%22%232a1d1a%22/%3E%3Ccircle cx=%2211.5%22 cy=%2225.5%22 r=%221.6%22 fill=%22%23fff%22/%3E %3Cpath d=%22M2 36 Q8 40 14 36%22 stroke=%22%232a1d1a%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22/%3E %3Ccircle cx=%2244%22 cy=%2234%22 r=%223%22 fill=%22%23ffd84d%22/%3E%3Ccircle cx=%2258%22 cy=%2240%22 r=%222.4%22 fill=%22%23ffd84d%22/%3E %3C/g%3E %3Cg transform=%22translate%28140 150%29%22%3E %3Ccircle cx=%2220%22 cy=%2240%22 r=%2218%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2240%22 cy=%2228%22 r=%2222%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2262%22 cy=%2240%22 r=%2218%22 fill=%22%23fff%22/%3E%3Crect x=%2218%22 y=%2240%22 width=%2246%22 height=%2218%22 rx=%229%22 fill=%22%23fff%22/%3E %3Ccircle cx=%2231%22 cy=%2234%22 r=%229%22 fill=%22%23dceeff%22/%3E%3Ccircle cx=%2251%22 cy=%2234%22 r=%229%22 fill=%22%23dceeff%22/%3E %3Ccircle cx=%2231%22 cy=%2234%22 r=%225%22 fill=%22%232a1d1a%22/%3E%3Ccircle cx=%2251%22 cy=%2234%22 r=%225%22 fill=%22%232a1d1a%22/%3E %3Ccircle cx=%2233%22 cy=%2232%22 r=%221.8%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2253%22 cy=%2232%22 r=%221.8%22 fill=%22%23fff%22/%3E %3Cpath d=%22M37 42 L45 42 L41 49Z%22 fill=%22%23ff9d3c%22/%3E %3Cpath d=%22M28 62 l-3 6 M54 62 l3 6%22 stroke=%22%23ff9d3c%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E %3C/g%3E %3Cg transform=%22translate%2820 235%29%22%3E %3Cellipse cx=%2222%22 cy=%2258%22 rx=%227%22 ry=%226%22 fill=%22%238fc2b5%22/%3E%3Cellipse cx=%2270%22 cy=%2258%22 rx=%227%22 ry=%226%22 fill=%22%238fc2b5%22/%3E %3Ccircle cx=%2296%22 cy=%2240%22 r=%2214%22 fill=%22%238fc2b5%22/%3E %3Cpath d=%22M8 52 Q10 8 50 8 Q90 8 92 52Z%22 fill=%22%236f8fa8%22/%3E %3Ccircle cx=%2234%22 cy=%2228%22 r=%227%22 fill=%22%237bd389%22/%3E%3Ccircle cx=%2258%22 cy=%2222%22 r=%225%22 fill=%22%237bd389%22/%3E%3Ccircle cx=%2270%22 cy=%2238%22 r=%226%22 fill=%22%237bd389%22/%3E %3Ccircle cx=%22100%22 cy=%2236%22 r=%224%22 fill=%22%232a1d1a%22/%3E%3Ccircle cx=%22101.5%22 cy=%2234.5%22 r=%221.4%22 fill=%22%23fff%22/%3E %3Cpath d=%22M98 45 Q103 48 107 44%22 stroke=%22%232a1d1a%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22/%3E %3C/g%3E %3Cg transform=%22translate%28250 220%29%22%3E %3Cpath d=%22M6 40 Q6 4 40 4 Q74 4 74 40Z%22 fill=%22%23ff8fc7%22/%3E %3Cpath d=%22M14 40 q4 14 0 26 M28 40 q-4 16 2 30 M44 40 q4 14 -2 28 M60 40 q-4 12 2 24%22 stroke=%22%23ff8fc7%22 stroke-width=%225%22 fill=%22none%22 stroke-linecap=%22round%22/%3E %3Ccircle cx=%2230%22 cy=%2224%22 r=%224.5%22 fill=%22%232a1d1a%22/%3E%3Ccircle cx=%2250%22 cy=%2224%22 r=%224.5%22 fill=%22%232a1d1a%22/%3E %3Ccircle cx=%2231.5%22 cy=%2222.5%22 r=%221.6%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2251.5%22 cy=%2222.5%22 r=%221.6%22 fill=%22%23fff%22/%3E %3Cpath d=%22M35 31 Q40 35 45 31%22 stroke=%22%232a1d1a%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22/%3E %3Ccircle cx=%2286%22 cy=%2210%22 r=%226%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22/%3E%3Ccircle cx=%2294%22 cy=%22-6%22 r=%224%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22/%3E %3C/g%3E %3Cg fill=%22%23fff%22 opacity=%22.55%22%3E%3Ccircle cx=%22120%22 cy=%2220%22 r=%223%22/%3E%3Ccircle cx=%22330%22 cy=%22150%22 r=%222.5%22/%3E%3Ccircle cx=%22100%22 cy=%22190%22 r=%222%22/%3E%3Ccircle cx=%22200%22 cy=%22330%22 r=%223%22/%3E%3Ccircle cx=%2220%22 cy=%22170%22 r=%222.5%22/%3E%3Ccircle cx=%22300%22 cy=%22320%22 r=%222%22/%3E%3C/g%3E %3C/g%3E %3C/svg%3E") -30px -24px/300px 300px;opacity:light-dark(.85,.6)}
 .wrap{max-width:880px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 48px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- Bee clue box: type + meaning, then the sentence on its own line, always shown */
+.bee .clue,body.running .bee .clue{min-height:0;display:grid;gap:6px;text-align:left;padding:10px 12px;border-radius:14px;background:light-dark(rgba(46,139,87,.07),rgba(111,191,143,.08));line-height:1.35}
+.bee .cdef{font-size:20px;font-weight:600}
+.bee .cpos{display:inline-block;font-size:.72em;font-weight:700;font-style:italic;padding:1px 8px;margin-right:4px;border-radius:999px;background:light-dark(rgba(46,139,87,.16),rgba(111,191,143,.2));color:light-dark(#2e6b47,#a6d9b8);vertical-align:2px}
+.bee .csent{font-size:18px;opacity:.85}
+.bee .clue .blank{letter-spacing:1px}
+.bee .flash{animation:cflash .9s ease}
+@keyframes cflash{0%{background:rgba(46,139,87,.35)}100%{background:transparent}}
+@media(min-width:700px){.bee .cdef{font-size:26px}.bee .csent{font-size:23px}}
+@media(max-height:700px) and (max-width:699px){.bee .clue,body.running .bee .clue{padding:6px 10px;gap:3px;line-height:1.25}.bee .cdef{font-size:16px}.bee .csent{font-size:15px}.typedwrap{margin-bottom:20px}}
 </style>
 </head>
 <body>
@@ -674,9 +685,9 @@ function showBee(first){
   <div class="bee">
     <button class="hear" id="hear">🔊 <span class="lg">Hear the word</span><span class="sm">Hear</span></button>
     <div class="asks" role="group" aria-label="Ask for help">
-      <button class="ask" data-a="def"><span class="lg">Definition</span><span class="sm">Meaning</span></button><button class="ask" data-a="sent">Sentence</button><button class="ask" data-a="pos"><span class="lg">Part of speech</span><span class="sm">Type</span></button><button class="ask" data-a="slow"><span class="lg">Say it slowly</span><span class="sm">Slow</span></button>
+      <button class="ask" data-a="def"><span class="lg">Definition</span><span class="sm">Meaning</span></button><button class="ask" data-a="sent">Sentence</button><button class="ask" data-a="slow"><span class="lg">Say it slowly</span><span class="sm">Slow</span></button>
     </div>
-    <div class="clue" id="clue">&nbsp;</div>
+    <div class="clue" id="clue"><div class="cdef"><span class="cpos">${POSN[x.p]}</span> ${esc(x.m)}</div><div class="csent">${blanked(x)}</div></div>
     <div class="typedwrap"><div class="typed" id="typed"></div><div class="vu" id="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>Listening…</span></div></div>
     <div class="fbx"><div class="fb" id="fb">&nbsp;</div></div>
     <div class="kb" id="kb">${KB.map((r,i)=>`<div class="kr">${r.split('').map(k=>`<button class="key" data-k="${k}">${k}</button>`).join('')}${i===2?'<button class="key wide" data-k="back" aria-label="Delete">⌫</button>':''}</div>`).join('')}
@@ -686,10 +697,11 @@ function showBee(first){
   drawTyped();
   $('hear').onclick=()=>speak([C.word(x)],x.w);
   c.querySelectorAll('.ask').forEach(b=>b.onclick=()=>{const a=b.dataset.a,cl=$('clue');
-    if(a==='def'){cl.innerHTML='<b>Definition:</b> '+esc(x.m);speak([C.mean(x)],x.m)}
-    else if(a==='sent'){cl.innerHTML='<b>Sentence:</b> '+blanked(x);speak([C.sent(x)],x.s.replace(/[{}]/g,''))}
-    else if(a==='pos'){cl.innerHTML='<b>Part of speech:</b> '+POSN[x.p];speak([C.ph(POSN[x.p])],POSN[x.p])}
-    else {cl.innerHTML='<b>Slowly:</b> listen again';speak([C.word(x)],x.w,.6)}});
+    // meaning, type and sentence are always on the card; the buttons read them aloud
+    const hi=el=>{if(!el)return;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')};
+    if(a==='def'){hi(cl.querySelector('.cdef'));speak([C.mean(x)],x.m)}
+    else if(a==='sent'){hi(cl.querySelector('.csent'));speak([C.sent(x)],x.s.replace(/[{}]/g,''))}
+    else speak([C.word(x)],x.w,.6)});
   if($('kb'))$('kb').querySelectorAll('.key').forEach(b=>b.onclick=()=>beeKey(b.dataset.k));
   if($('check'))$('check').onclick=()=>{if(DICT&&DICT.active())DICT.stop().then(beeCheck);else beeCheck()};
   if($('sayback'))$('sayback').onclick=()=>beeKey('back');
@@ -914,7 +926,7 @@ ui();idle();
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 <script>
 // When a new version is published, reload the app the next time it is opened or between words.
-const APPV='3';
+const APPV='4';
 function checkUpdate(){if(location.protocol!=='https:')return;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||String(j.v)===APPV)return;
   const busy=(typeof DICT!=='undefined'&&DICT&&DICT.active())||(typeof run!=='undefined'&&run&&!run.answered&&run.typed);
