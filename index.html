@@ -164,14 +164,17 @@ select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px
 .kr .mic,.kr .aloud{flex:1;max-width:420px;border:0;border-radius:14px;min-height:58px;font-size:19px;font-weight:700;background:var(--acc);color:light-dark(#fff,#0f1a26);touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .kr .mic.on{background:#c0392b;color:#fff;animation:pulse 1.2s ease-in-out infinite}
 .kr .sm{display:none}
-.typedwrap{position:relative;display:grid;gap:8px}
-.vu{position:absolute;inset:0;display:none;align-items:center;justify-content:center;gap:5px;border-radius:14px;background:light-dark(rgba(46,139,87,.12),rgba(111,191,143,.14));pointer-events:none}
+.typedwrap{position:relative;display:grid;gap:8px;margin-bottom:26px}
+.vu{position:absolute;left:0;right:0;top:100%;height:30px;display:none;align-items:center;justify-content:center;gap:4px;pointer-events:none}
 .vu.on{display:flex}
 .vu i{width:6px;height:10px;border-radius:3px;background:#2e8b57;animation:vu 1s ease-in-out infinite}
 .vu i:nth-child(2){animation-delay:.1s}.vu i:nth-child(3){animation-delay:.2s}.vu i:nth-child(4){animation-delay:.3s}.vu i:nth-child(5){animation-delay:.2s}.vu i:nth-child(6){animation-delay:.1s}
 .vu.hot i{animation-duration:.35s;background:#c0392b}
 .vu span{margin-left:10px;font-weight:700;color:#2e8b57;font-size:15px}
-@keyframes vu{0%,100%{height:8px}50%{height:34px}}
+@keyframes vu{0%,100%{height:5px}50%{height:20px}}
+.typed.live{box-shadow:0 0 0 3px rgba(46,139,87,.45)}
+.vu i{width:5px}
+.vu span{font-size:14px}
 .sayin{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0}
 .check2{border:0;border-radius:14px;background:#2e8b57;color:#fff;font-weight:700;font-size:20px;min-height:56px}
 .check2[hidden]{display:none}
@@ -763,7 +766,7 @@ function selfMark(right){
 (async()=>{try{if(window.claude&&claude.use){const d=await claude.use('dictation');if(!d)return;DICT=d;
   d.onPartial(({text})=>{heard();watchJunk(text,false);partial=toLetters(text);if(run&&S.drill===3&&!run.answered)drawTyped()});
   d.onFinal(({text})=>{heard();watchJunk(text,true);partial='';if(!run||S.drill!==3||run.answered)return;run.typed=(run.typed+toLetters(text)).slice(0,24);drawTyped()});
-  d.onState(({state})=>{dictState=state;const m=$('mic');if(m){m.classList.toggle('on',state!=='idle');m.classList.toggle('on',state!=='idle')}const v=$('vu');if(v){v.classList.toggle('on',state==='listening'||state==='starting'||state==='finishing');const sp=v.querySelector('span');if(sp)sp.textContent=state==='finishing'?'Writing down your letters…':'Listening…'}});
+  d.onState(({state})=>{dictState=state;const m=$('mic');if(m){m.classList.toggle('on',state!=='idle');m.classList.toggle('on',state!=='idle')}const v=$('vu');if(v){v.classList.toggle('on',state==='listening'||state==='starting'||state==='finishing');const sp=v.querySelector('span');if(sp)sp.textContent=state==='finishing'?'Checking the last letters…':'Listening… letters show above'}const ty=$('typed');if(ty)ty.classList.toggle('live',state==='listening'||state==='starting')});
   if(run&&S.drill===3&&!run.answered)showBee(true);
 }}catch(e){}})();
 function drawTyped(){const el=$('typed');if(!el)return;const s=run.typed+(micHeld||partial?partial:'');

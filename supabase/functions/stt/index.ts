@@ -19,6 +19,19 @@ Deno.serve(async (req) => {
   if (req.method !== "POST" || !origin || !ALLOWED.includes(origin)) {
     return new Response(JSON.stringify({ error: "not allowed" }), { status: 403, headers });
   }
+  // ?t=token: a single-use token (valid 15 min, one session) so the app can stream
+  // the mic to ElevenLabs live and show letters while they are spoken
+  if (new URL(req.url).searchParams.get("t") === "token") {
+    const t = await fetch("https://api.elevenlabs.io/v1/single-use-token/realtime_scribe", {
+      method: "POST",
+      headers: { "xi-api-key": Deno.env.get("ELEVENLABS_API_KEY") ?? "" },
+    });
+    if (!t.ok) return new Response(JSON.stringify({ error: "token failed" }), { status: 502, headers });
+    const tj = await t.json();
+    return new Response(JSON.stringify({ token: tj.token ?? "" }), {
+      headers: { ...headers, "Content-Type": "application/json" },
+    });
+  }
   let file: File | null = null;
   try {
     const form = await req.formData();
