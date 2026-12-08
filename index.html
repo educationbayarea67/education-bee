@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<script src="app/platform.js?v=7"></script>
+<script src="app/platform.js?v=8"></script>
 <meta name="claude:search" content="A 500-word multiple-choice vocabulary quiz for grade 4 readers. Two drills: pick the meaning of a word, or pick the meaning of a word underlined in a sentence using context clues. A spelling bee section reads each word aloud, offers definition, sentence and part-of-speech clues, and has a large on-screen letter keyboard. A green Start button runs through sets of 25 back to back, earlier answers stay as small cards, a filter practices only incorrect words, and a tracker counts correct and incorrect words, styled in calm sage and off-white with a small strip of original cartoon critters in the header.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
@@ -102,6 +102,10 @@ body.running .bee .fbx .check{min-height:clamp(48px,7dvh,64px);font-size:20px}
 .exm b{color:light-dark(#9a5b00,#ffd36b)}
 @media(min-width:700px){.exp b{font-size:32px}.exp small{font-size:15px}.exm{font-size:21px}}
 @media(max-height:700px) and (max-width:699px){.tipex{margin-top:6px;padding-top:6px}.exp b{font-size:20px}.exm{font-size:14px}}
+
+/* ---- tip: bar showing when it moves on */
+.tipbar{height:5px;margin-top:10px;border-radius:3px;background:#e0a800;transform-origin:left;animation:tipbar linear forwards}
+@keyframes tipbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 </style>
 </head>
 <body>
@@ -562,8 +566,9 @@ const AUD=new Audio();AUD.preload='auto';let audSeq=0;
 // clips are bundled one file per 25 words (audio/set0.json ... set19.json) plus audio/common.json for letters and phrases
 const C={word:x=>'w/'+x.w,mean:x=>'m/'+x.w,sent:x=>'s/'+x.w,letter:c=>'l/'+c,ph:k=>'p/'+k};
 const WI=new Map(W.map((x,i)=>[x.w,i])),PACK=new Map(),URLS=new Map();
-const packOf=k=>/^[lp]\//.test(k)?'common':'set'+Math.floor((WI.get(k.slice(2))||0)/25);
-function loadPack(n){if(!PACK.has(n))PACK.set(n,fetch('audio/'+n+'.json').then(r=>{if(!r.ok)throw new Error('pack');return r.json()}).catch(e=>{PACK.delete(n);throw e}));return PACK.get(n)}
+const packOf=k=>k.startsWith('p/tip-')?'tips':/^[lp]\//.test(k)?'common':'set'+Math.floor((WI.get(k.slice(2))||0)/25);
+const AUDV='2'; // bump when an audio pack changes
+function loadPack(n){if(!PACK.has(n))PACK.set(n,fetch('audio/'+n+'.json?v='+AUDV).then(r=>{if(!r.ok)throw new Error('pack');return r.json()}).catch(e=>{PACK.delete(n);throw e}));return PACK.get(n)}
 async function urlFor(k){if(URLS.has(k))return URLS.get(k);const pk=await loadPack(packOf(k));const s=pk[k];if(!s)throw new Error('clip');
   const bin=atob(s),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
   const u=URL.createObjectURL(new Blob([u8],{type:'audio/mpeg'}));URLS.set(k,u);return u}
@@ -944,7 +949,6 @@ function afterAns(){
     <div class="tipword" id="tipword">${pieces}</div><div class="tipmean" id="tipmean">${tt.show}</div>${tipExample(x,id)}`;
   fb.appendChild(box);
   try{box.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
-  $('tipskip').onclick=()=>{hush();next()};
   const letters=[...box.querySelectorAll('.ck.part i')],tw=$('tipword'),tm=$('tipmean');
   let li=0;const showAll=()=>{letters.forEach(l=>l.classList.add('lit'));tm.classList.add('show');tw.classList.add('all')};
   // what to play: the part's letters, the teaching line, then the whole word
@@ -956,7 +960,14 @@ function afterAns(){
     else if(u.startsWith('p/tip-')){letters.forEach(z=>z.classList.remove('now'));if(id==='dbl'||id==='ei')letters.forEach(l=>l.classList.add('lit'));tm.classList.add('show')}
     else if(u.startsWith('w/')){letters.forEach(z=>{z.classList.remove('now');z.classList.add('lit')});tm.classList.add('show');tw.classList.add('all')}};
   if(mute)setTimeout(showAll,350);else setTimeout(()=>{if(!tm.classList.contains('show'))showAll()},6000);
-  sayThen(tt.say.replace(/<[^>]+>/g,''),next,urls,onStep);
+  const t0=Date.now();let gone=false;
+  const leave=()=>{if(gone)return;gone=true;next()};
+  $('tipskip').onclick=()=>{hush();leave()};
+  // after the voice ends, give time to look at the example; a bar shows when it moves on
+  const linger=()=>{if(gone)return;showAll();const wait=Math.max(4000,11000-(Date.now()-t0));
+    const bar=document.createElement('div');bar.className='tipbar';bar.style.animationDuration=wait+'ms';box.appendChild(bar);
+    setTimeout(leave,wait)};
+  sayThen(tt.say.replace(/<[^>]+>/g,''),linger,urls,onStep);
 }
 function next(){
   if(!run||!run.answered)return;hush();
@@ -1016,7 +1027,7 @@ ui();idle();
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 <script>
 // When a new version is published, reload the app the next time it is opened or between words.
-const APPV='7';
+const APPV='8';
 function checkUpdate(){if(location.protocol!=='https:')return;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||String(j.v)===APPV)return;
   const busy=window.__app&&window.__app.busy();

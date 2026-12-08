@@ -1,5 +1,5 @@
 // Keeps the app and its audio on the phone so it opens fast and works with a weak connection.
-const CACHE='arjun-bee-v2';
+const CACHE='arjun-bee-v3';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
