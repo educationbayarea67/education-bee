@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<script src="app/platform.js?v=4"></script>
+<script src="app/platform.js?v=5"></script>
 <meta name="claude:search" content="A 500-word multiple-choice vocabulary quiz for grade 4 readers. Two drills: pick the meaning of a word, or pick the meaning of a word underlined in a sentence using context clues. A spelling bee section reads each word aloud, offers definition, sentence and part-of-speech clues, and has a large on-screen letter keyboard. A green Start button runs through sets of 25 back to back, earlier answers stay as small cards, a filter practices only incorrect words, and a tracker counts correct and incorrect words, styled in calm sage and off-white with a small strip of original cartoon critters in the header.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
@@ -43,6 +43,17 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @keyframes cflash{0%{background:rgba(46,139,87,.35)}100%{background:transparent}}
 @media(min-width:700px){.bee .cdef{font-size:26px}.bee .csent{font-size:23px}}
 @media(max-height:700px) and (max-width:699px){.bee .clue,body.running .bee .clue{padding:6px 10px;gap:3px;line-height:1.25}.bee .cdef{font-size:16px}.bee .csent{font-size:15px}.typedwrap{margin-bottom:20px}}
+
+/* ---- big Word button in the bottom row, next to Hold and Check */
+.wordbtn{flex:1;border:0;border-radius:14px;background:light-dark(#f2c14e,#e0b14a);color:#2a2208;font-weight:800;font-size:20px;min-height:58px;padding:0 6px;white-space:nowrap;touch-action:manipulation}
+.wordbtn:active{transform:scale(.97);filter:brightness(.95)}
+.krb>*{flex:1 1 0;min-width:0}
+body.running .kr .wordbtn{min-height:clamp(52px,8dvh,72px);font-size:19px;border-radius:12px}
+body.running .krb .mic,body.running .krb .aloud,body.running .krb .check{min-height:clamp(52px,8dvh,72px)}
+body.running .bee .hear{display:none}
+body.running .bee .asks{grid-column:1/-1}
+body.running .bee .asks .ask{font-size:15px}
+@media(min-width:700px){.wordbtn,body.running .kr .wordbtn{font-size:24px;min-height:68px}}
 </style>
 </head>
 <body>
@@ -691,11 +702,12 @@ function showBee(first){
     <div class="typedwrap"><div class="typed" id="typed"></div><div class="vu" id="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>Listening…</span></div></div>
     <div class="fbx"><div class="fb" id="fb">&nbsp;</div></div>
     <div class="kb" id="kb">${KB.map((r,i)=>`<div class="kr">${r.split('').map(k=>`<button class="key" data-k="${k}">${k}</button>`).join('')}${i===2?'<button class="key wide" data-k="back" aria-label="Delete">⌫</button>':''}</div>`).join('')}
-      <div class="kr">${DICT?'<button class="mic" id="mic">🎤 <span class="lg">Hold &amp; say letters</span><span class="sm">Hold</span></button>':'<button class="aloud" id="aloud">🗣 <span class="lg">I said it out loud</span><span class="sm">Said it</span></button>'}<button class="check" id="check">Check ✓</button></div></div>
+      <div class="kr krb"><button class="wordbtn" id="wordbtn" aria-label="Hear the word">🔊 Word</button>${DICT?'<button class="mic" id="mic">🎤 <span class="lg">Hold &amp; say letters</span><span class="sm">Hold</span></button>':'<button class="aloud" id="aloud">🗣 <span class="lg">I said it out loud</span><span class="sm">Said it</span></button>'}<button class="check" id="check">Check ✓</button></div></div>
     <button class="next" id="next">Next →</button>
   </div>`;
   drawTyped();
   $('hear').onclick=()=>speak([C.word(x)],x.w);
+  $('wordbtn').onclick=()=>speak([C.word(x)],x.w);
   c.querySelectorAll('.ask').forEach(b=>b.onclick=()=>{const a=b.dataset.a,cl=$('clue');
     // meaning, type and sentence are always on the card; the buttons read them aloud
     const hi=el=>{if(!el)return;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')};
@@ -926,7 +938,7 @@ ui();idle();
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 <script>
 // When a new version is published, reload the app the next time it is opened or between words.
-const APPV='4';
+const APPV='5';
 function checkUpdate(){if(location.protocol!=='https:')return;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||String(j.v)===APPV)return;
   const busy=(typeof DICT!=='undefined'&&DICT&&DICT.active())||(typeof run!=='undefined'&&run&&!run.answered&&run.typed);
