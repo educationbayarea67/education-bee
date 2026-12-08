@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<script src="app/platform.js?v=5"></script>
+<script src="app/platform.js?v=6"></script>
 <meta name="claude:search" content="A 500-word multiple-choice vocabulary quiz for grade 4 readers. Two drills: pick the meaning of a word, or pick the meaning of a word underlined in a sentence using context clues. A spelling bee section reads each word aloud, offers definition, sentence and part-of-speech clues, and has a large on-screen letter keyboard. A green Start button runs through sets of 25 back to back, earlier answers stay as small cards, a filter practices only incorrect words, and a tracker counts correct and incorrect words, styled in calm sage and off-white with a small strip of original cartoon critters in the header.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
@@ -54,6 +54,14 @@ body.running .bee .hear{display:none}
 body.running .bee .asks{grid-column:1/-1}
 body.running .bee .asks .ask{font-size:15px}
 @media(min-width:700px){.wordbtn,body.running .kr .wordbtn{font-size:24px;min-height:68px}}
+
+/* ---- Check sits right under the letter box; the result replaces it after checking */
+.bee .fbx{display:grid;gap:6px;align-content:start}
+.bee .fbx .fb:not(.on){display:none}
+.bee .fbx .check{width:100%;max-width:none;justify-self:stretch}
+.bee .fbx .check[hidden]{display:none}
+body.running .bee .fbx .check{min-height:clamp(48px,7dvh,64px);font-size:20px}
+@media(min-width:700px){.bee .fbx .check,body.running .bee .fbx .check{min-height:68px;font-size:24px}}
 </style>
 </head>
 <body>
@@ -700,9 +708,9 @@ function showBee(first){
     </div>
     <div class="clue" id="clue"><div class="cdef"><span class="cpos">${POSN[x.p]}</span> ${esc(x.m)}</div><div class="csent">${blanked(x)}</div></div>
     <div class="typedwrap"><div class="typed" id="typed"></div><div class="vu" id="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>Listening…</span></div></div>
-    <div class="fbx"><div class="fb" id="fb">&nbsp;</div></div>
+    <div class="fbx"><button class="check" id="check">Check ✓</button><div class="fb" id="fb">&nbsp;</div></div>
     <div class="kb" id="kb">${KB.map((r,i)=>`<div class="kr">${r.split('').map(k=>`<button class="key" data-k="${k}">${k}</button>`).join('')}${i===2?'<button class="key wide" data-k="back" aria-label="Delete">⌫</button>':''}</div>`).join('')}
-      <div class="kr krb"><button class="wordbtn" id="wordbtn" aria-label="Hear the word">🔊 Word</button>${DICT?'<button class="mic" id="mic">🎤 <span class="lg">Hold &amp; say letters</span><span class="sm">Hold</span></button>':'<button class="aloud" id="aloud">🗣 <span class="lg">I said it out loud</span><span class="sm">Said it</span></button>'}<button class="check" id="check">Check ✓</button></div></div>
+      <div class="kr krb"><button class="wordbtn" id="wordbtn" aria-label="Hear the word">🔊 Word</button>${DICT?'<button class="mic" id="mic">🎤 <span class="lg">Hold &amp; say letters</span><span class="sm">Hold</span></button>':'<button class="aloud" id="aloud">🗣 <span class="lg">I said it out loud</span><span class="sm">Said it</span></button>'}</div></div>
     <button class="next" id="next">Next →</button>
   </div>`;
   drawTyped();
@@ -805,6 +813,7 @@ function beeCheck(){
   if(right){r.c++;r.l=1;run.ok++}else{r.x++;r.l=0;run.bad++;run.missed.push(x)}
   r.at=Date.now();save();queue(key);
   document.querySelectorAll('#kb button').forEach(b=>b.disabled=true);
+  if($('check'))$('check').hidden=true;
   // show his letters, red where they differ from the right spelling
   const n=Math.max(got.length,want.length);let diff='';
   for(let i=0;i<n;i++){const g=got[i],w=want[i];diff+=g===undefined?`<span class="tile miss">_</span>`:`<span class="tile ${g===w?'good':'wrong'}">${esc(g)}</span>`}
@@ -938,7 +947,7 @@ ui();idle();
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 <script>
 // When a new version is published, reload the app the next time it is opened or between words.
-const APPV='5';
+const APPV='6';
 function checkUpdate(){if(location.protocol!=='https:')return;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||String(j.v)===APPV)return;
   const busy=(typeof DICT!=='undefined'&&DICT&&DICT.active())||(typeof run!=='undefined'&&run&&!run.answered&&run.typed);
