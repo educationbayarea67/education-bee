@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<script src="app/platform.js"></script>
+<script src="app/platform.js?v=3"></script>
 <meta name="claude:search" content="A 500-word multiple-choice vocabulary quiz for grade 4 readers. Two drills: pick the meaning of a word, or pick the meaning of a word underlined in a sentence using context clues. A spelling bee section reads each word aloud, offers definition, sentence and part-of-speech clues, and has a large on-screen letter keyboard. A green Start button runs through sets of 25 back to back, earlier answers stay as small cards, a filter practices only incorrect words, and a tracker counts correct and incorrect words, styled in calm sage and off-white with a small strip of original cartoon critters in the header.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
@@ -912,5 +912,16 @@ ui();idle();
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>
+// When a new version is published, reload the app the next time it is opened or between words.
+const APPV='3';
+function checkUpdate(){if(location.protocol!=='https:')return;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+  if(!j||String(j.v)===APPV)return;
+  const busy=(typeof DICT!=='undefined'&&DICT&&DICT.active())||(typeof run!=='undefined'&&run&&!run.answered&&run.typed);
+  if(busy){setTimeout(checkUpdate,15000);return}
+  location.reload()}).catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+window.addEventListener('pageshow',checkUpdate);setInterval(checkUpdate,120000);
+</script>
 </body>
 </html>

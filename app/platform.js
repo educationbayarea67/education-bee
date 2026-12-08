@@ -111,7 +111,7 @@
   }
   function capture(stream) {
     try {
-      var AC = window.AudioContext || window.webkitAudioContext; st.ac = new AC();
+      if (!st.ac) { var AC = window.AudioContext || window.webkitAudioContext; st.ac = new AC(); }
       if (st.ac.resume) st.ac.resume();
       var src = st.ac.createMediaStreamSource(stream), an = st.ac.createAnalyser(); an.fftSize = 512; src.connect(an);
       // send the mic as 16 kHz 16-bit PCM, about every 0.1 s
@@ -159,6 +159,8 @@
       if (st.act) return Promise.resolve();
       if (!navigator.mediaDevices || !window.MediaRecorder) return Promise.reject({ code: 'unavailable', message: 'no recorder' });
       st.act = true; st.wantStop = false; st.chunks = []; setState('starting'); openLive();
+      // iPhone only lets audio start during the tap itself, so make the audio engine now
+      try { var AC0 = window.AudioContext || window.webkitAudioContext; st.ac = new AC0(); if (st.ac.resume) st.ac.resume(); } catch (e) { st.ac = null; }
       return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (stream) {
         st.stream = stream;
         var mt = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].filter(function (m) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m); })[0];
