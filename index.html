@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<script src="app/platform.js?v=6"></script>
+<script src="app/platform.js?v=7"></script>
 <meta name="claude:search" content="A 500-word multiple-choice vocabulary quiz for grade 4 readers. Two drills: pick the meaning of a word, or pick the meaning of a word underlined in a sentence using context clues. A spelling bee section reads each word aloud, offers definition, sentence and part-of-speech clues, and has a large on-screen letter keyboard. A green Start button runs through sets of 25 back to back, earlier answers stay as small cards, a filter practices only incorrect words, and a tracker counts correct and incorrect words, styled in calm sage and off-white with a small strip of original cartoon critters in the header.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
@@ -62,6 +62,46 @@ body.running .bee .asks .ask{font-size:15px}
 .bee .fbx .check[hidden]{display:none}
 body.running .bee .fbx .check{min-height:clamp(48px,7dvh,64px);font-size:20px}
 @media(min-width:700px){.bee .fbx .check,body.running .bee .fbx .check{min-height:68px;font-size:24px}}
+
+/* ---- word-part teaching moment: the word splits, the part's letters light up as they are spoken */
+.tip2{margin-top:10px;padding:12px 14px 14px;border-radius:18px;background:linear-gradient(135deg,light-dark(#fff6d4,#3a3218),light-dark(#ffe8a3,#2c2713));border:2px solid light-dark(#f2c14e,#8a6d1f);color:light-dark(#3b2f08,#f6ecc9);animation:tipin .45s cubic-bezier(.2,1.5,.4,1) both;text-align:left}
+.tiphead{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px}
+.tipbulb{font-size:24px;animation:bulb 1.2s ease-in-out 2}
+.tiphead .kind{font-size:12px;letter-spacing:1.2px;padding:3px 9px;border-radius:999px;background:#f2c14e;color:#2a2208}
+.tip2 .tipskip{margin-left:auto;min-height:38px;font-size:15px}
+.tipword{display:flex;justify-content:center;align-items:center;gap:14px;margin:14px 0 8px;font-size:38px;font-weight:800;letter-spacing:1px;flex-wrap:wrap;transition:gap .5s ease}
+.tipword.all{gap:0}
+.tipword .ck{padding:2px 4px;border-radius:12px;opacity:.6;transition:opacity .4s}
+.tipword .ck.part{opacity:1;padding:2px 8px;background:light-dark(#fff,#1d1a10);border:3px dashed #e0a800;color:light-dark(#9a5b00,#ffd36b);animation:pop .55s cubic-bezier(.2,1.7,.4,1) .15s both}
+.tipword.all .ck{opacity:1}
+.tipword .ck.part i{font-style:normal;display:inline-block;transition:transform .25s cubic-bezier(.2,1.8,.4,1),color .25s}
+.tipword .ck.part i.lit{color:#e8590c}
+.tipword .ck.part i.now{transform:translateY(-8px) scale(1.25)}
+.tipmean{text-align:center;font-size:20px;font-weight:600;line-height:1.35;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .35s,transform .35s cubic-bezier(.2,1.5,.4,1)}
+.tipmean.show{opacity:1;transform:none}
+.tipmean b{color:#e8590c;font-size:1.1em}
+@keyframes tipin{from{opacity:0;transform:scale(.92) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes bulb{0%,100%{transform:none;filter:none}50%{transform:scale(1.25) rotate(-8deg);filter:drop-shadow(0 0 8px #ffd54a)}}
+@media(min-width:700px){.tipword{font-size:52px}.tipmean{font-size:26px}.tiphead{font-size:19px}}
+@media(max-height:700px) and (max-width:699px){.tip2{padding:8px 10px 10px}.tipword{font-size:30px;margin:8px 0 4px}.tipmean{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.tip2,.tipword .ck.part,.tipbulb{animation:none}.tipword .ck.part i.now{transform:none}}
+
+/* ---- example word with the same part (shown, not spoken) */
+.tipex{margin-top:12px;padding-top:10px;border-top:1px dashed light-dark(rgba(138,109,31,.45),rgba(242,193,78,.35));opacity:0;transform:translateY(6px);transition:opacity .4s .5s,transform .4s .5s;text-align:center}
+.tipmean.show+.tipex{opacity:1;transform:none}
+.exlab{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+.exrow{display:flex;justify-content:center;align-items:flex-start;gap:4px;flex-wrap:wrap}
+.exp{display:inline-flex;flex-direction:column;align-items:center;padding:2px 6px;border-radius:10px}
+.exp b{font-size:24px;letter-spacing:.5px}
+.exp small{font-size:12px;font-weight:600;opacity:.75;white-space:nowrap}
+.exp.on{border:2px dashed #e0a800;background:light-dark(#fff,#1d1a10)}
+.exp.on b{color:#e8590c}
+.explus{font-size:20px;font-weight:700;opacity:.5;padding-top:4px}
+.exm{margin-top:4px;font-size:16px}
+.exm b{color:light-dark(#9a5b00,#ffd36b)}
+@media(min-width:700px){.exp b{font-size:32px}.exp small{font-size:15px}.exm{font-size:21px}}
+@media(max-height:700px) and (max-width:699px){.tipex{margin-top:6px;padding-top:6px}.exp b{font-size:20px}.exm{font-size:14px}}
 </style>
 </head>
 <body>
@@ -439,6 +479,8 @@ const poolList=()=>S.pool==='test'?W.filter(x=>x.t):S.pool==='miss'?W.filter(isB
 const sets=()=>{const L=poolList(),out=[];for(let i=0;i<L.length;i+=SIZE)out.push(L.slice(i,i+SIZE));return out};
 
 let run=null; // {q:[{x,si}],i,ok,bad,answered,choice,opts}
+// lets the update check wait until practice is stopped (and lets tests read the state)
+window.__app={busy:()=>!!run,get run(){return run},tipFor:x=>tipFor(x)};
 
 // ---- sync: shared progress in the artifact's database, with an offline outbox
 const docId=k=>{const [d,w]=k.split(':');return 'd'+d+'__'+w.replace(/[^A-Za-z0-9_.~-]/g,'-')};
@@ -531,7 +573,7 @@ const SILENT='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjE
 function unlockAudio(){try{AUD.src=SILENT;const p=AUD.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 loadPack('common').catch(()=>{});
 function stopClips(){audSeq++;AUD.onended=AUD.onerror=null;try{AUD.pause()}catch(e){}}
-function playClips(urls,done,fail,rate){
+function playClips(urls,done,fail,rate,onStep){
   stopClips();const my=audSeq;let i=0,started=false;
   const step=()=>{
     if(my!==audSeq)return;if(i>=urls.length){done&&done();return}
@@ -539,6 +581,7 @@ function playClips(urls,done,fail,rate){
     AUD.onerror=()=>{if(my!==audSeq)return;AUD.onended=AUD.onerror=null;fail&&fail()};
     urlFor(urls[i]).then(u=>{
       if(my!==audSeq)return;
+      if(onStep)try{onStep(i,urls[i])}catch(e){}
       AUD.src=u;try{AUD.defaultPlaybackRate=AUD.playbackRate=rate||1;AUD.preservesPitch=true;AUD.webkitPreservesPitch=true}catch(e){}
       const p=AUD.play();if(p&&p.catch)p.catch(()=>{if(my===audSeq){AUD.onended=AUD.onerror=null;fail&&fail()}});
     }).catch(()=>{if(my===audSeq){AUD.onended=AUD.onerror=null;fail&&fail()}});
@@ -549,14 +592,14 @@ function synthSay(text,rate){if(mute||!synth)return;try{synth.cancel();const u=n
 // say something now (no auto-advance): recorded clips first, device voice if a clip can't play
 function speak(urls,text,rate){if(mute)return;try{synth&&synth.cancel()}catch(e){}playClips(urls,null,()=>synthSay(text,rate&&rate<1?.55:.9),rate)}
 // speak the meaning, then move on only after the voice has really finished
-function sayThen(text,then,urls){
+function sayThen(text,then,urls,onStep){
   const my=++tok;clearTimeout(autoT);clearInterval(pollT);
   const go=()=>{if(my!==tok)return;tok++;clearTimeout(autoT);clearInterval(pollT);then()};
   if(mute){autoT=setTimeout(go,1800+text.length*25);return}
   if(urls&&urls.length){
     try{synth&&synth.cancel()}catch(e){}
     autoT=setTimeout(go,25000); // safety net
-    playClips(urls,()=>{if(my!==tok)return;clearTimeout(autoT);autoT=setTimeout(go,700)},()=>{if(my!==tok)return;clearTimeout(autoT);synthThen(text,go,my)});
+    playClips(urls,()=>{if(my!==tok)return;clearTimeout(autoT);autoT=setTimeout(go,700)},()=>{if(my!==tok)return;clearTimeout(autoT);synthThen(text,go,my)},1,onStep);
     return}
   synthThen(text,go,my);
 }
@@ -833,6 +876,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('.fix');if(!b)ret
 // ---- word-part tips: a quick teaching moment after an answer (prefix, suffix, root or spelling trick).
 // Each tip shows at most twice in 7 days (tracked across devices); Skip moves straight on.
 const TIP={"TIPS":{"ab":{"p":"ab","k":"pre","m":"away from"},"ad":{"p":"ad","k":"pre","m":"to or toward"},"com":{"p":"com / con","k":"pre","m":"together or with"},"de":{"p":"de","k":"pre","m":"down or away"},"dis":{"p":"dis","k":"pre","m":"not or apart"},"ex":{"p":"ex / e","k":"pre","m":"out of"},"in_not":{"p":"in / im / ir","k":"pre","m":"not"},"in_into":{"p":"in","k":"pre","m":"into"},"un":{"p":"un","k":"pre","m":"not"},"uni":{"p":"uni / un","k":"pre","m":"one"},"ob":{"p":"ob","k":"pre","m":"against or in the way"},"pre":{"p":"pre","k":"pre","m":"before"},"pro":{"p":"pro","k":"pre","m":"forward or for"},"re":{"p":"re","k":"pre","m":"again or back"},"mis":{"p":"mis","k":"pre","m":"badly or wrongly"},"trans":{"p":"trans","k":"pre","m":"across, or into a new form"},"ful":{"p":"ful","k":"suf","m":"full of (only one l)"},"less":{"p":"less","k":"suf","m":"without"},"ous":{"p":"ous","k":"suf","m":"full of"},"able":{"p":"able / ible","k":"suf","m":"can be"},"tion":{"p":"tion / sion","k":"suf","m":"the \"shun\" sound at the end"},"ity":{"p":"ity","k":"suf","m":"the state of being"},"ly":{"p":"ly","k":"suf","m":"in that way"},"ist":{"p":"ist","k":"suf","m":"a person who does it"},"ive":{"p":"ive","k":"suf","m":"tends to be"},"ness":{"p":"ness","k":"suf","m":"the state of being"},"ment":{"p":"ment","k":"suf","m":"the result of"},"rupt":{"p":"rupt","k":"root","m":"break"},"dict":{"p":"dict","k":"root","m":"say"},"spect":{"p":"spect","k":"root","m":"look"},"ject":{"p":"ject","k":"root","m":"throw"},"vor":{"p":"vor","k":"root","m":"eat"},"carn":{"p":"carn","k":"root","m":"meat"},"cred":{"p":"cred","k":"root","m":"believe"},"aud":{"p":"aud","k":"root","m":"hear"},"frag":{"p":"frag","k":"root","m":"break"},"ped":{"p":"ped","k":"root","m":"foot"},"manu":{"p":"manu","k":"root","m":"hand"},"mot":{"p":"mot","k":"root","m":"move"},"ven":{"p":"ven / vent","k":"root","m":"come"},"gen":{"p":"gen","k":"root","m":"birth or kind"},"ei":{"p":"ei after c","k":"pat","m":"i before e, except after c"},"gn":{"p":"silent g / w","k":"pat","m":"a silent letter at the start"}},"WT":{"abrupt":["rupt","ab"],"abundant":["ab"],"absurd":["ab"],"adapt":["ad"],"adequate":["ad"],"admire":["ad"],"admiring":["ad"],"adorn":["ad"],"adoring":["ad"],"companion":["com"],"compassion":["com","tion"],"commotion":["mot","com","tion"],"conflict":["com"],"consecutive":["com","ive"],"cooperate":["com"],"descend":["de"],"decline":["de"],"demolish":["de"],"dejected":["ject","de"],"detect":["de"],"devoured":["vor","de"],"disappointment":["dis","ment"],"disguise":["dis"],"exclaim":["ex"],"expelled":["ex"],"exhausted":["ex"],"expedition":["ped","ex","tion"],"extinct":["ex"],"emerge":["ex"],"immature":["in_not"],"impatient":["in_not"],"impolite":["in_not"],"incredible":["cred","in_not","able"],"independent":["in_not"],"involuntary":["in_not"],"immense":["in_not"],"irresistible":["in_not","able"],"inferior":["in_not"],"inhale":["in_into"],"inhabit":["in_into"],"inspire":["in_into"],"inquire":["in_into"],"unbearable":["un","able"],"uneasy":["un"],"unrestricted":["un"],"unruly":["un"],"unique":["uni"],"unanimous":["uni"],"obstacle":["ob"],"obstinate":["ob"],"predict":["dict","pre"],"previous":["pre","ous"],"preserved":["pre"],"protective":["pro","ive"],"prohibit":["pro"],"protest":["pro"],"protested":["pro"],"recede":["re"],"recall":["re"],"retreating":["re"],"replenish":["re"],"revive":["re"],"reassuring":["re"],"rejoice":["re"],"mischievous":["mis","ous","ei"],"transform":["trans"],"bashful":["ful"],"blissful":["ful"],"bountiful":["ful"],"eventful":["ven","ful"],"grateful":["ful"],"mournful":["ful"],"peaceful":["ful"],"plentiful":["ful"],"dauntlessly":["less","ly"],"anxious":["ous"],"cautious":["ous"],"courageous":["ous"],"enormous":["ous"],"envious":["ous"],"ferocious":["ous"],"furious":["ous"],"generous":["gen","ous"],"hazardous":["ous"],"hilarious":["ous"],"jealous":["ous"],"mysterious":["ous"],"nervous":["ous"],"numerous":["ous"],"ominous":["ous"],"precious":["ous"],"obvious":["ous"],"rebellious":["ous"],"carnivorous":["vor","carn","ous"],"treacherous":["ous"],"vicious":["ous"],"spacious":["ous"],"suspicious":["ous"],"scrumptious":["ous"],"dependable":["able"],"irritable":["able"],"flexible":["able"],"gullible":["able"],"contribution":["tion"],"interpretation":["tion"],"contraption":["tion"],"curiosity":["ity"],"equality":["ity"],"humility":["ity"],"necessity":["ity"],"authority":["ity"],"apparently":["ly"],"audibly":["aud","ly"],"considerably":["ly"],"deliberately":["ly"],"frequently":["ly"],"furiously":["ly"],"keenly":["ly"],"miraculously":["ly"],"occasionally":["ly"],"sternly":["ly"],"timidly":["ly"],"activist":["ist"],"botanist":["ist"],"apprehensive":["ive"],"attentive":["ive"],"expressive":["ive"],"inventive":["ven","ive"],"massive":["ive"],"awareness":["ness"],"spectacular":["spect"],"fragile":["frag"],"manufacturer":["manu"],"venture":["ven"],"genetics":["gen"],"deceive":["ei"],"fierce":["ei"],"gnaw":["gn"],"wrath":["gn"]}};
+// another everyday word with the same part, broken down the same way (shown, not spoken)
+const TIPEX={"ab":[{"w":"absent","p":[["ab","away",1],["sent","being",0]],"m":"away; not here"},{"w":"abnormal","p":[["ab","away from",1],["normal","",0]],"m":"away from normal"}],"ad":[{"w":"adjoin","p":[["ad","to",1],["join","",0]],"m":"joined to"},{"w":"adhere","p":[["ad","to",1],["here","stick",0]],"m":"to stick to"}],"com":[{"w":"connect","p":[["con","together",1],["nect","tie",0]],"m":"to tie together"},{"w":"combine","p":[["com","together",1],["bine","two",0]],"m":"to put together"}],"de":[{"w":"descend","p":[["de","down",1],["scend","climb",0]],"m":"to climb down"},{"w":"defrost","p":[["de","away",1],["frost","",0]],"m":"to take the frost away"}],"dis":[{"w":"disagree","p":[["dis","not",1],["agree","",0]],"m":"to not agree"},{"w":"dislike","p":[["dis","not",1],["like","",0]],"m":"to not like"}],"ex":[{"w":"exit","p":[["ex","out",1],["it","go",0]],"m":"the way out"},{"w":"export","p":[["ex","out",1],["port","carry",0]],"m":"to send goods out"}],"in_not":[{"w":"incorrect","p":[["in","not",1],["correct","",0]],"m":"not correct"},{"w":"impossible","p":[["im","not",1],["possible","",0]],"m":"not possible"}],"in_into":[{"w":"input","p":[["in","into",1],["put","",0]],"m":"what you put in"},{"w":"insert","p":[["in","into",1],["sert","join",0]],"m":"to put into"}],"un":[{"w":"unhappy","p":[["un","not",1],["happy","",0]],"m":"not happy"},{"w":"unkind","p":[["un","not",1],["kind","",0]],"m":"not kind"}],"uni":[{"w":"unicycle","p":[["uni","one",1],["cycle","wheel",0]],"m":"a bike with one wheel"},{"w":"uniform","p":[["uni","one",1],["form","look",0]],"m":"one look that all wear"}],"ob":[{"w":"obstruct","p":[["ob","in the way",1],["struct","build",0]],"m":"to block the way"},{"w":"obstacle","p":[["ob","in the way",1],["stacle","standing",0]],"m":"something standing in the way"}],"pre":[{"w":"preview","p":[["pre","before",1],["view","see",0]],"m":"to see before"},{"w":"preheat","p":[["pre","before",1],["heat","",0]],"m":"to heat before cooking"}],"pro":[{"w":"proceed","p":[["pro","forward",1],["ceed","go",0]],"m":"to go forward"},{"w":"propel","p":[["pro","forward",1],["pel","push",0]],"m":"to push forward"}],"re":[{"w":"rewrite","p":[["re","again",1],["write","",0]],"m":"to write again"},{"w":"return","p":[["re","back",1],["turn","",0]],"m":"to turn back"}],"mis":[{"w":"misspell","p":[["mis","wrongly",1],["spell","",0]],"m":"to spell wrongly"},{"w":"misbehave","p":[["mis","badly",1],["behave","",0]],"m":"to behave badly"}],"trans":[{"w":"transport","p":[["trans","across",1],["port","carry",0]],"m":"to carry across"},{"w":"transatlantic","p":[["trans","across",1],["atlantic","the ocean",0]],"m":"across the Atlantic Ocean"}],"ful":[{"w":"helpful","p":[["help","",0],["ful","full of",1]],"m":"full of help"},{"w":"joyful","p":[["joy","",0],["ful","full of",1]],"m":"full of joy"}],"less":[{"w":"fearless","p":[["fear","",0],["less","without",1]],"m":"without fear"},{"w":"careless","p":[["care","",0],["less","without",1]],"m":"without care"}],"ous":[{"w":"joyous","p":[["joy","",0],["ous","full of",1]],"m":"full of joy"},{"w":"dangerous","p":[["danger","",0],["ous","full of",1]],"m":"full of danger"}],"able":[{"w":"washable","p":[["wash","",0],["able","can be",1]],"m":"can be washed"},{"w":"visible","p":[["vis","see",0],["ible","can be",1]],"m":"can be seen"}],"tion":[{"w":"action","p":[["ac","act",0],["tion","\u201cshun\u201d",1]],"m":"the act of doing"},{"w":"vacation","p":[["vaca","free",0],["tion","\u201cshun\u201d",1]],"m":"free time away"}],"ity":[{"w":"reality","p":[["real","",0],["ity","being",1]],"m":"being real"},{"w":"purity","p":[["pur","pure",0],["ity","being",1]],"m":"being pure"}],"ly":[{"w":"quickly","p":[["quick","",0],["ly","in that way",1]],"m":"in a quick way"},{"w":"bravely","p":[["brave","",0],["ly","in that way",1]],"m":"in a brave way"}],"ist":[{"w":"artist","p":[["art","",0],["ist","person",1]],"m":"a person who makes art"},{"w":"dentist","p":[["dent","tooth",0],["ist","person",1]],"m":"a tooth doctor"}],"ive":[{"w":"active","p":[["act","",0],["ive","tends to",1]],"m":"tends to move a lot"},{"w":"creative","p":[["creat","make",0],["ive","tends to",1]],"m":"tends to make new things"}],"ness":[{"w":"kindness","p":[["kind","",0],["ness","being",1]],"m":"being kind"},{"w":"darkness","p":[["dark","",0],["ness","being",1]],"m":"being dark"}],"ment":[{"w":"enjoyment","p":[["enjoy","",0],["ment","result",1]],"m":"the result of enjoying"},{"w":"movement","p":[["move","",0],["ment","result",1]],"m":"the act of moving"}],"rupt":[{"w":"erupt","p":[["e","out",0],["rupt","break",1]],"m":"to break out"},{"w":"interrupt","p":[["inter","between",0],["rupt","break",1]],"m":"to break in"}],"dict":[{"w":"contradict","p":[["contra","against",0],["dict","say",1]],"m":"to say the opposite"},{"w":"dictate","p":[["dict","say",1],["ate","",0]],"m":"to say words for someone to write"}],"spect":[{"w":"inspect","p":[["in","into",0],["spect","look",1]],"m":"to look into closely"},{"w":"spectator","p":[["spect","look",1],["ator","person",0]],"m":"a person who watches"}],"ject":[{"w":"eject","p":[["e","out",0],["ject","throw",1]],"m":"to throw out"},{"w":"reject","p":[["re","back",0],["ject","throw",1]],"m":"to throw back; refuse"}],"vor":[{"w":"herbivore","p":[["herbi","plants",0],["vor","eat",1],["e","",0]],"m":"an animal that eats plants"},{"w":"omnivore","p":[["omni","all",0],["vor","eat",1],["e","",0]],"m":"eats plants and meat"}],"carn":[{"w":"carnivore","p":[["carn","meat",1],["ivore","eater",0]],"m":"a meat eater"},{"w":"carnivorous","p":[["carn","meat",1],["ivorous","eating",0]],"m":"meat-eating"}],"cred":[{"w":"credible","p":[["cred","believe",1],["ible","can be",0]],"m":"can be believed"},{"w":"credit","p":[["cred","believe",1],["it","",0]],"m":"trust that you will pay"}],"aud":[{"w":"audience","p":[["aud","hear",1],["ience","",0]],"m":"people who hear a show"},{"w":"audio","p":[["aud","hear",1],["io","",0]],"m":"sound you can hear"}],"frag":[{"w":"fragment","p":[["frag","break",1],["ment","result",0]],"m":"a broken piece"},{"w":"fragile","p":[["frag","break",1],["ile","easily",0]],"m":"easily broken"}],"ped":[{"w":"pedal","p":[["ped","foot",1],["al","",0]],"m":"a lever you push with your foot"},{"w":"pedestrian","p":[["ped","foot",1],["estrian","",0]],"m":"a person on foot"}],"manu":[{"w":"manual","p":[["manu","hand",1],["al","",0]],"m":"done by hand"},{"w":"manuscript","p":[["manu","hand",1],["script","written",0]],"m":"written by hand"}],"mot":[{"w":"motor","p":[["mot","move",1],["or","",0]],"m":"a machine that makes things move"},{"w":"motion","p":[["mot","move",1],["ion","",0]],"m":"moving"}],"ven":[{"w":"invent","p":[["in","upon",0],["vent","come",1]],"m":"to come upon a new idea"},{"w":"adventure","p":[["ad","to",0],["vent","come",1],["ure","",0]],"m":"something exciting that comes to you"}],"gen":[{"w":"generate","p":[["gen","birth",1],["erate","",0]],"m":"to bring into being"},{"w":"gentle","p":[["gen","kind",1],["tle","",0]],"m":"kind and soft"}],"ei":[{"w":"receive","p":[["rec","",0],["ei","after c",1],["ve","",0]],"m":"ei comes after c"},{"w":"ceiling","p":[["c","",0],["ei","after c",1],["ling","",0]],"m":"ei comes after c"}],"gn":[{"w":"gnome","p":[["g","silent",1],["nome","",0]],"m":"the g is silent"},{"w":"wrist","p":[["w","silent",1],["rist","",0]],"m":"the w is silent"}],"dbl":[{"w":"balloon","p":[["ba","",0],["ll","double",1],["oo","double",1],["n","",0]],"m":"two double pairs"},{"w":"happy","p":[["ha","",0],["pp","double",1],["y","",0]],"m":"double p"}]};
 const WEEK=7*864e5;
 let TIPLOG={};try{TIPLOG=JSON.parse(localStorage.getItem('iseeVocabTips')||'{}')}catch(e){TIPLOG={}}
 const tipRecent=id=>(TIPLOG[id]||[]).filter(t=>Date.now()-t<WEEK);
@@ -866,6 +911,11 @@ function tipText(x,id){
   const show=d.k==='pre'?`<b>${esc(part)}-</b> means “${esc(d.m)}”`:d.k==='suf'?`<b>-${esc(part)}</b> means “${esc(d.m)}”`:`<b>${esc(part)}</b> means “${esc(d.m)}”`;
   return {show,say:`${spell(part)} ${where}means ${d.m.replace(/\(.*?\)/g,'')}.`};
 }
+function tipExample(x,id){
+  const e=(TIPEX[id]||[]).find(e=>e.w!==x.w);if(!e)return'';
+  const parts=e.p.map(([t,g,k])=>`<span class="exp${k?' on':''}"><b>${esc(t)}</b><small>${esc(g)||'&nbsp;'}</small></span>`).join('<span class="explus">+</span>');
+  return `<div class="tipex"><div class="exlab">Same part in another word</div><div class="exrow">${parts}</div><div class="exm"><b>${esc(e.w)}</b> = ${esc(e.m)}</div></div>`;
+}
 function markWord(x,rg){let h='',i=0;for(const [a,b] of rg){h+=esc(x.w.slice(i,a))+`<mark>${esc(x.w.slice(a,b))}</mark>`;i=b}return h+esc(x.w.slice(i))}
 let tipSaving=Promise.resolve();
 function logTip(id){
@@ -883,11 +933,30 @@ function afterAns(){
   run.tipShown=true;logTip(id);
   const tt=tipText(x,id),rg=tipRanges(x,id);
   const fb=$('fb');if(!fb)return next();
-  const box=document.createElement('div');box.className='tipbox';
-  box.innerHTML=`<span class="tipi">💡</span><span class="tipt">${tt.show}<br><span class="tipw">${markWord(x,rg)}</span></span><button class="tipskip" id="tipskip">Skip ›</button>`;
+  const d=TIP.TIPS[id],kind=id==='dbl'||id==='ei'||id==='gn'?'SPELLING TRICK':d&&d.k==='pre'?'PREFIX':d&&d.k==='suf'?'SUFFIX':'ROOT';
+  // split the word into pieces; the taught part gets its own box with letters that light up as they are spoken
+  let pieces='',at=0;
+  for(const [a,b] of rg){if(a>at)pieces+=`<span class="ck">${esc(x.w.slice(at,a))}</span>`;
+    pieces+=`<span class="ck part">${x.w.slice(a,b).split('').map(c=>`<i>${esc(c)}</i>`).join('')}</span>`;at=b}
+  if(at<x.w.length)pieces+=`<span class="ck">${esc(x.w.slice(at))}</span>`;
+  const box=document.createElement('div');box.className='tip2';
+  box.innerHTML=`<div class="tiphead"><span class="tipbulb">💡</span><span>Word part</span><span class="kind">${kind}</span><button class="tipskip" id="tipskip">Skip ›</button></div>
+    <div class="tipword" id="tipword">${pieces}</div><div class="tipmean" id="tipmean">${tt.show}</div>${tipExample(x,id)}`;
   fb.appendChild(box);
+  try{box.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
   $('tipskip').onclick=()=>{hush();next()};
-  sayThen(tt.say.replace(/<[^>]+>/g,''),next);
+  const letters=[...box.querySelectorAll('.ck.part i')],tw=$('tipword'),tm=$('tipmean');
+  let li=0;const showAll=()=>{letters.forEach(l=>l.classList.add('lit'));tm.classList.add('show');tw.classList.add('all')};
+  // what to play: the part's letters, the teaching line, then the whole word
+  const part=rg.length?x.w.slice(rg[0][0],rg[0][1]):'';
+  const L=t=>t.split('').map(C.letter);
+  const urls=id==='dbl'?['p/tip-dbl',...L(part),C.word(x)]:id==='ei'?['p/tip-ei',C.word(x)]:id==='gn'?[...L(x.w[0]),'p/tip-gn',C.word(x)]:[...L(part),'p/tip-'+id,C.word(x)];
+  const onStep=(n,u)=>{
+    if(u.startsWith('l/')){const l=letters[li++];if(l){letters.forEach(z=>z.classList.remove('now'));l.classList.add('lit','now')}}
+    else if(u.startsWith('p/tip-')){letters.forEach(z=>z.classList.remove('now'));if(id==='dbl'||id==='ei')letters.forEach(l=>l.classList.add('lit'));tm.classList.add('show')}
+    else if(u.startsWith('w/')){letters.forEach(z=>{z.classList.remove('now');z.classList.add('lit')});tm.classList.add('show');tw.classList.add('all')}};
+  if(mute)setTimeout(showAll,350);else setTimeout(()=>{if(!tm.classList.contains('show'))showAll()},6000);
+  sayThen(tt.say.replace(/<[^>]+>/g,''),next,urls,onStep);
 }
 function next(){
   if(!run||!run.answered)return;hush();
@@ -947,10 +1016,10 @@ ui();idle();
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 <script>
 // When a new version is published, reload the app the next time it is opened or between words.
-const APPV='6';
+const APPV='7';
 function checkUpdate(){if(location.protocol!=='https:')return;fetch('version.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||String(j.v)===APPV)return;
-  const busy=(typeof DICT!=='undefined'&&DICT&&DICT.active())||(typeof run!=='undefined'&&run&&!run.answered&&run.typed);
+  const busy=window.__app&&window.__app.busy();
   if(busy){setTimeout(checkUpdate,15000);return}
   location.reload()}).catch(()=>{})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
